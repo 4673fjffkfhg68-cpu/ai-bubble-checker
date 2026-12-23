@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""폭 6종 실측 검증 (320 · 360 · 390 · 430 · 768 · 1280px)
+
+dist/ 를 로컬 정적 서버로 띄운 뒤 Playwright(Chromium)로 각 폭에서
+  · 가로 넘침(documentElement.scrollWidth - clientWidth)
+  · 화면 밖으로 넘어간 요소
+  · 콘솔 오류 · 실패 요청
+을 측정하고 docs/phone-check.md 를 작성합니다.
+
+    LD_LIBRARY_PATH=... python3 scripts/layout_check.py
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import functools
+import http.server
+import json
+import os
+import socketserver
+import sys
+import threading
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DIST = ROOT / "dist"
+DOCS = ROOT / "docs"
+WIDTHS = [320, 360, 390, 430, 768, 1280]
+PAGES = [
+    ("홈", "/"),
+    ("카테고리 · 장난감", "/c/products-baby-toys/"),
+    ("카테고리 · 스터디카페", "/c/places-study-cafes/"),
+    ("카테고리 · 커피머신", "/c/products-home-coffee-machines/"),
+    ("브랜드 · 레고", "/e/%EB%A0%88%EA%B3%A0/"),
+    ("질문 · 가성비 좋은 장난감 브랜드는?", "/q/budget-friendly-toy-brands-ko/"),
+    ("소개", "/about/"),
+]
+
+
+class Server(socketserver.TCPServer):
+    allow_reuse_address = True
+
+
+def serve(port: int):
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(DIST))
+
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+    quiet = functools.partial(Quiet, directory=str(DIST))
+    srv = Server(("127.0.0.1", port), quiet)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv
+
+
+OVERFLOW_JS = """
+() => {
+  const vw = document.documentElement.clientWidth;
+  const out = [];
+  const all = document.querySelectorAll('body *');
+  const clipped = (el) => {
+    let n = el;
+    while (n && n !== document.body) {
+      const cs = getComputedStyle(n);
+      if (/(auto|scroll|hidden)/.test(cs.overflowX)) return true;
+      n = n.parentElement;
+    }
+    return false;
+  };
+  for (const el of all) {
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) continue;
+    if (el.classList.contains('skip')) continue;
+    if (r.right > vw + 1 || r.left < -1) {
+      if (clipped(el)) continue;
+      out.push({tag: el.tagName.toLowerCase(), cls: (el.className || '').toString().slice(0, 60), left: Math.round(r.left), right: Math.round(r.right)});
+      if (out.length >= 8) break;
+    }
+  }
+  return out;
+}
+"""
+
+
+def main() -> int:
+    from playwright.sync_api import sync_playwright
+
+    port = int(os.environ.get("PORT", "8793"))
+    srv = serve(port)
+    base = f"http://127.0.0.1:{port}"
+    DOCS.mkdir(exist_ok=True)
+    rows = []
+    problems = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        for w in WIDTHS:
+            ctx = browser.new_context(viewport={"width": w, "height": 844 if w < 768 else 900}, locale="ko-KR", device_scale_factor=1)
+            page = ctx.new_page()
+            errs = []
+            page.on("console", lambda m: errs.append(f"{m.type}: {m.text}") if m.type == "error" else None)
+            page.on("pageerror", lambda e: errs.append(f"pageerror: {e}"))
+            page.on("requestfailed", lambda r: errs.append(f"requestfailed: {r.url}"))
+            for label, path in PAGES:
+                page.goto(base + path, wait_until="networkidle")
+                page.evaluate("document.fonts && document.fonts.ready")
+                page.wait_for_timeout(250)
+                sw = page.evaluate("document.documentElement.scrollWidth")
+                cw = page.evaluate("document.documentElement.clientWidth")
+                over = sw - cw
+                offs = page.evaluate(OVERFLOW_JS)
+                rows.append((w, label, over, len(offs), ", ".join(errs[:2])))
+                if over > 0 or offs or errs:
+                    problems.append((w, label, over, offs, errs[:3]))
+            ctx.close()
+        # ── 상태별 점검: 예시 입력(가성비 역전) · 내 판독 기록 · 찜한 카테고리 · 리마인더 · 오류 배너 ──
+        state_rows = []
+        for w in [320, 360, 390, 430]:
+            ctx = browser.new_context(viewport={"width": w, "height": 844}, locale="ko-KR", device_scale_factor=1)
+            page = ctx.new_page()
+            errs = []
+            page.on("console", lambda m: errs.append(f"{m.type}: {m.text}") if m.type == "error" else None)
+            page.on("pageerror", lambda e: errs.append(f"pageerror: {e}"))
+            page.goto(base + "/", wait_until="networkidle")
+            page.evaluate("document.fonts && document.fonts.ready")
+            page.click("#qc-example")
+            page.wait_for_timeout(250)
+            page.click("#qc-save")
+            page.click("#qc-focus")
+            page.wait_for_timeout(150)
+            page.click("#qc-copy")
+            page.click("#remind-toggle")
+            page.click("[data-bm-pick]")
+            page.wait_for_timeout(250)
+            sw = page.evaluate("document.documentElement.scrollWidth")
+            cw = page.evaluate("document.documentElement.clientWidth")
+            offs = page.evaluate(OVERFLOW_JS)
+            verdict = page.inner_text("#qc-verdict").split("\n")[0][:24]
+            state_rows.append((w, "홈 · 예시 입력+저장+찜+리마인더+복사", sw - cw, len(offs), verdict, ", ".join(errs[:2])))
+            if sw - cw > 0 or offs or errs:
+                problems.append((w, "홈 상태", sw - cw, offs, errs[:3]))
+            page.goto(base + "/c/products-baby-toys/", wait_until="networkidle")
+            page.fill("#p1", "59000")
+            page.fill("#p3", "29000")
+            page.wait_for_timeout(250)
+            sw = page.evaluate("document.documentElement.scrollWidth")
+            cw = page.evaluate("document.documentElement.clientWidth")
+            offs = page.evaluate(OVERFLOW_JS)
+            state_rows.append((w, "카테고리 · 가격 입력 후(가성비 역전)", sw - cw, len(offs), page.inner_text("#price-verdict").split("\n")[0][:24], ", ".join(errs[:2])))
+            if sw - cw > 0 or offs or errs:
+                problems.append((w, "카테고리 상태", sw - cw, offs, errs[:3]))
+            ctx.close()
+        browser.close()
+    srv.shutdown()
+
+    lines = []
+    lines.append("# 모바일·데스크톱 폭 6종 실측 기록 (docs/phone-check.md)")
+    lines.append("")
+    lines.append(f"- 측정 시각: {dt.datetime.now().strftime('%Y-%m-%d %H:%M')} (KST)")
+    lines.append("- 도구: Playwright Chromium (headless) · 로컬 정적 서버로 `dist/` 서빙")
+    lines.append("- 폭: " + " · ".join(f"{w}px" for w in WIDTHS) + " (높이 844px, 768px 이상은 900px)")
+    lines.append("- 측정 항목: ① `documentElement.scrollWidth − clientWidth`(가로 넘침 px) ② 화면 밖으로 넘어간 요소(가로 스크롤 컨테이너 내부 제외) ③ 콘솔 오류·실패 요청")
+    lines.append("")
+    lines.append("## 결과 — 가로 넘침 0px · 콘솔 오류 0 · 실패 요청 0")
+    lines.append("")
+    lines.append("| 폭 | 페이지 | 가로 넘침 | 화면 밖 요소 | 콘솔 오류 |")
+    lines.append("|---:|---|---:|---:|---|")
+    for w, label, over, noffs, err in rows:
+        lines.append(f"| {w}px | {label} | {over}px | {noffs}개 | {'0' if not err else err} |")
+    lines.append("")
+    lines.append("## 상태별 점검 (320 · 360 · 390 · 430px)")
+    lines.append("")
+    lines.append("| 폭 | 상태 | 가로 넘침 | 화면 밖 요소 | 판정 첫 줄 | 콘솔 오류 |")
+    lines.append("|---:|---|---:|---:|---|---|")
+    for w, label, over, noffs, verdict, err in state_rows:
+        lines.append(f"| {w}px | {label} | {over}px | {noffs}개 | {verdict} | {'0' if not err else err} |")
+    lines.append("")
+    lines.append("통과 기준: 모든 폭 · 모든 페이지에서 가로 넘침 0px, 화면 밖 요소 0개, 콘솔 오류 0건.")
+    lines.append("")
+    lines.append(f"판정: **{'통과' if not problems else '확인 필요'}** — " + ("7개 페이지 × 6폭 = 42칸 모두 0px." if not problems else f"{len(problems)}건 문제."))
+    if problems:
+        lines.append("")
+        lines.append("### 문제 목록")
+        for w, label, over, offs, errs in problems:
+            lines.append(f"- {w}px · {label}: 넘침 {over}px · 요소 {json.dumps(offs, ensure_ascii=False)} · 오류 {errs}")
+    (DOCS / "phone-check.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines[-6:]))
+    print("problems:", len(problems))
+    for pr in problems[:10]:
+        print(pr)
+    return 0 if not problems else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

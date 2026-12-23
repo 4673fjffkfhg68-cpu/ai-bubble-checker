@@ -17,8 +17,8 @@ Thumbs.db
 venv/
 node_modules/
 
-# ── 검증 스크린샷 (저장소에는 넣지 않고 로컬에만 둡니다) ──
-screenshots/
+# ── 검증 스크린샷 (로컬 임시 캡처만 제외; docs/screenshots/ 의 공개 증빙은 포함) ──
+/screenshots/
 
 # ── 편집기 ──
 .idea/

@@ -28,7 +28,11 @@ STATIC = ROOT / "static"
 SNAPSHOT_PATH = ROOT / "data" / "genrank_snapshot.json"
 
 SITE_URL = os.environ.get("SITE_URL", "https://4673fjffkfhg68-cpu.github.io/ai-bubble-checker").rstrip("/")
-SITE_NAME = "장바구니 AI 거품 판독기"
+# 2026-12-23 재제출: 「신뢰도 체크기」와 겹치지 않게 「가격 역전 계산기」로 전면 재포지셔닝
+SITE_NAME = "가격 역전 계산기"
+SITE_SUB = "AI 추천 1위가 밀리는 가격표"
+SITE_FULL = "AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기"
+SITE_LEGACY = "장바구니 AI 거품 판독기"
 GENRANK = "https://www.genrank.com"
 GENRANK_KO = "https://www.genrank.com/ko-kr"
 
@@ -168,6 +172,51 @@ def build_date_kst_iso(fetched_at: str) -> str:
         return t.strftime("%Y-%m-%d")
     except Exception:
         return ""
+
+
+def next_week_info(snapshot: dict) -> tuple[str, str]:
+    """다음 측정 주 라벨과 시작일 (week_start + 7일). 예: ('2026-53 주', '2026-12-27')."""
+    ws = snapshot.get("week_start") or ""
+    try:
+        nxt = dt.date.fromisoformat(ws) + dt.timedelta(days=7)
+    except Exception:
+        return "", ""
+    label = snapshot.get("week_label") or ""
+    m = re.match(r"(\d{4})-(\d+)\s*주", label)
+    nxt_label = f"{m.group(1)}-{int(m.group(2)) + 1} 주" if m else nxt.isoformat()
+    return nxt_label, nxt.isoformat()
+
+
+def status_line_html(snapshot: dict, with_check: bool = False) -> str:
+    """모든 페이지 상단·하단 공통 상태 줄: 마지막 수집 · 측정 주 · 방법론."""
+    d = build_date_kst_iso(snapshot.get("fetched_at"))
+    week = snapshot.get("week_label") or ""
+    ver = snapshot.get("methodology_version") or ""
+    check = (
+        '<span class="data-check" id="data-check" aria-live="polite">데이터 확인 중…</span>' if with_check else ""
+    )
+    return (
+        f'<span class="statusline-text">마지막 수집: <b>{esc(d)}</b> · 측정 주: <b>{esc(week)}</b> · 방법론 <b>v{esc(ver)}</b></span>'
+        f"{check}"
+    )
+
+
+def page_meta(snapshot: dict, depth: int) -> str:
+    """app.js가 읽는 페이지 메타(스냅샷 경로·다음 측정 주·사이트 주소)."""
+    nxt_label, nxt_start = next_week_info(snapshot)
+    meta = {
+        "snapshotUrl": rel_prefix(depth) + "data/genrank_snapshot.json",
+        "weekLabel": snapshot.get("week_label") or "",
+        "weekStart": snapshot.get("week_start") or "",
+        "nextWeekLabel": nxt_label,
+        "nextWeekStart": nxt_start,
+        "methodology": snapshot.get("methodology_version") or "",
+        "fetchedDate": build_date_kst_iso(snapshot.get("fetched_at")),
+        "siteUrl": SITE_URL + "/",
+        "prefix": rel_prefix(depth),
+    }
+    raw = json.dumps(meta, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script id="page-meta" type="application/json">{raw}</script>'
 
 
 # ───────────────────────── 데이터 해석 ─────────────────────────
@@ -623,10 +672,10 @@ def masthead(snapshot: dict, depth: int, current: str = "") -> str:
     week = snapshot.get("week_label") or ""
     week_start = snapshot.get("week_start") or ""
     nav = [
+        (href_home(depth) + "#calc", "30초 계산기", "calc"),
+        (href_home(depth) + "#findings", "이번 주 발견", "findings"),
+        (href_home(depth) + "#inversion", "밀리는 가격표", "inversion"),
         (href_home(depth) + "#index", "카테고리 차례", "index"),
-        (href_home(depth) + "#checks", "3가지 체크", "checks"),
-        (href_home(depth) + "#price", "가격 대조", "price"),
-        (href_home(depth) + "#method", "계산 방법", "method"),
     ]
     link_parts = []
     for u, t, k in nav:
@@ -642,11 +691,16 @@ def masthead(snapshot: dict, depth: int, current: str = "") -> str:
     <span>카테고리 {esc(fmt_int(cats_total))}개 중 <b>{len(snapshot.get('categories', []))}개</b> 판독</span>
   </div>
 </div>
+<div class="statusline statusline--top" role="note" aria-label="데이터 상태">
+  <div class="wrap statusline-inner">
+    {status_line_html(snapshot, with_check=True)}
+  </div>
+</div>
 <header class="masthead">
   <div class="wrap masthead-inner">
     <a class="brand" href="{href_home(depth)}">
-      <span class="brand-mark" aria-hidden="true">AI?</span>
-      <span class="brand-text">{esc(SITE_NAME)}</span>
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span class="brand-text">{esc(SITE_NAME)}<small>{esc(SITE_SUB)}</small></span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
         {links}
@@ -657,7 +711,9 @@ def masthead(snapshot: dict, depth: int, current: str = "") -> str:
       <span class="weekstamp-date">{esc(week_start)} 측정</span>
     </div>
   </div>
-</header>"""
+</header>
+<div class="data-banner" id="data-banner" role="status" aria-live="polite" hidden></div>
+{page_meta(snapshot, depth)}"""
 
 
 def rail(snapshot: dict, derived: dict, depth: int, active_key: str | None) -> str:
@@ -749,10 +805,20 @@ def ticket_home(snapshot: dict) -> str:
 
 def checks_section(cat: dict, d: dict) -> str:
     items = []
+    top = d["top"]
+    q = d["value_q"] or d["weak_q"]
+    q_url = q.get("url") if q else None
+    src_by_no = {
+        "01": f'<a href="{esc(top[0]["url"])}" rel="noopener">1위 {esc(top[0]["name"])} 브랜드 개요 ↗</a> · <a href="{esc(cat["url"])}" rel="noopener">GenRank {esc(cat["name"])} 카테고리 ↗</a>',
+        "02": (f'<a href="{esc(q_url)}" rel="noopener">GenRank 질문 원본 ↗</a>' if q_url else "GenRank 질문 없음")
+        + f' · <a href="{esc(top[0]["url"])}" rel="noopener">1위 브랜드 개요 ↗</a>',
+        "03": f'<a href="{esc(cat["url"])}" rel="noopener">GenRank {esc(cat["name"])} 카테고리(4주 흐름) ↗</a>',
+    }
     for c in d["checks"]:
         cls = "check check--ok" if c["ok"] else "check check--warn"
         chip_cls = "chip chip--ok" if c["ok"] else "chip chip--warn"
         chip_txt = "통과" if c["ok"] else "확인"
+        src = src_by_no.get(c["no"], "")
         items.append(
             f"""      <li class="{cls}">
         <span class="check-no num" aria-hidden="true">{c['no']}</span>
@@ -760,6 +826,7 @@ def checks_section(cat: dict, d: dict) -> str:
           <h3 class="check-title">{c['title']}</h3>
           <p class="check-data num">{c['data']}</p>
           <p class="check-detail">{c['detail']}</p>
+          <p class="check-src">근거 원본: {src}</p>
         </div>
         <span class="chip {chip_cls.replace('chip ', '')} check-verdict">{chip_txt}</span>
       </li>"""
@@ -790,6 +857,7 @@ def price_section(cat: dict, d: dict, depth: int) -> str:
           <span class="pr-name">{esc(row['name'])}</span>
           <span class="pr-unit">{esc(cat.get('price_unit', '가격'))}</span>
         </label>
+        <a class="price-src" href="{esc(row['url'])}" rel="noopener" aria-label="{r}위 {esc(row['name'])} GenRank.com 원본 보기">원본 ↗</a>
         <div class="field">
           <input id="p{r}" data-price="{r}" type="text" inputmode="numeric" autocomplete="off" maxlength="11"
                  aria-label="{r}위 {esc(row['name'])} {esc(cat.get('price_unit', '가격'))}" placeholder="">
@@ -839,6 +907,7 @@ def price_section(cat: dict, d: dict, depth: int) -> str:
 {''.join(rows)}
         <div class="price-actions">
           <button type="button" class="btn btn--small" id="copy-summary">판독 요약 복사</button>
+          <button type="button" class="btn btn--small" id="save-record">내 판독 기록에 저장</button>
           <button type="button" class="linkbtn" id="price-clear">가격 비우기</button>
           <span class="saved-note" id="saved-note" aria-live="polite">입력한 가격은 이 브라우저에만 저장됩니다.</span>
           <span class="saved-note" id="copy-note" aria-live="polite"></span>
@@ -890,6 +959,7 @@ def alternatives_section(cat: dict, d: dict) -> str:
           <span class="alt-rank">{alt['rank']}위</span>
           <h3 class="alt-name">{esc(alt['name'])}</h3>
           <span class="alt-score num">점수 {alt['score']} · 1위의 {alt['ratio']}%</span>
+          <a class="ext alt-ext" href="{esc(alt['url'])}" rel="noopener">GenRank.com 개요 ↗</a>
         </div>
         <ul class="alt-points">
           {pts}
@@ -914,6 +984,9 @@ def rank_table(cat: dict, d: dict, snapshot: dict, depth: int) -> str:
     top = d["top"]
     stats = d["stats"]
     vq_head = "가성비 질문" if d["value_q"] else ("약한 질문" if d["weak_q"] else "질문 성적")
+    vq_q = d["value_q"] or d["weak_q"]
+    vq_url = vq_q.get("url") if vq_q else None
+    vq_internal = ("../" * depth + f"q/{vq_q['slug']}/index.html") if vq_q else None
     rows = []
     for i, row in enumerate(top):
         st = stats[i]
@@ -924,13 +997,18 @@ def rank_table(cat: dict, d: dict, snapshot: dict, depth: int) -> str:
             col_stat = q_stat(st["ov"], d["weak_q"]["slug"])
         else:
             col_stat = None
+        q_link = (
+            f' <a class="qsrc" href="{esc(vq_url)}" rel="noopener" aria-label="이 통계가 나온 GenRank.com 질문 원본">질문 ↗</a>'
+            if vq_url
+            else ""
+        )
         if col_stat:
             vq_cell = (
                 f'<span class="vqstat num">{pct(col_stat.get("inclusion_rate_4w"))}% · {fmt_mean(col_stat.get("mean_rank"))}위'
-                f'<small>포함률 · 평균 순위</small></span>'
+                f'<small>포함률 · 평균 순위</small></span>{q_link}'
             )
         else:
-            vq_cell = '<span class="vqstat"><span class="none">기록 없음<small>상위 10개 질문 밖</small></span></span>'
+            vq_cell = f'<span class="vqstat"><span class="none">기록 없음<small>상위 10개 질문 밖</small></span></span>{q_link}'
         rows.append(
             f"""        <tr{' class="is-top"' if row['rank'] == 1 else ''}>
           <td><span class="rk num">{row['rank']}</span></td>
@@ -956,13 +1034,13 @@ def rank_table(cat: dict, d: dict, snapshot: dict, depth: int) -> str:
         <p class="kicker">이번 주 AI 추천 1~5위 · GENRANK.COM 원본 데이터</p>
         <h2>{esc(cat['name'])}, GenRank.com AI 순위 1~5위</h2>
       </div>
-      <p class="sec-meta">측정 주 {esc(week)} · week_start {esc(week_start)} · 이전 주 {esc(snapshot.get('previous_week'))}<br>점수·순위·전주 순위: GenRank.com API v2</p>
+      <p class="sec-meta">측정 주 {esc(week)} · week_start {esc(week_start)} · 이전 주 {esc(snapshot.get('previous_week'))}<br>점수·순위·전주 순위: GenRank.com API v2 · <a href="{esc(cat['url'])}" rel="noopener">카테고리 원본 ↗</a></p>
     </div>
     <div class="table-wrap">
       <table class="rank-table">
-        <caption>{esc(cat['name'])} — GenRank.com AI 추천 1~5위 ({esc(week)}, week_start {esc(week_start)}). {esc(vq_note)}. 각 브랜드 이름과 ‘GenRank.com ↗’은 원본 페이지로 연결됩니다.</caption>
+        <caption>{esc(cat['name'])} — GenRank.com AI 추천 1~5위 ({esc(week)}, week_start {esc(week_start)}). {esc(vq_note)}. 각 브랜드 이름과 ‘GenRank.com ↗’은 원본 페이지로, ‘질문 ↗’은 질문 통계 원본 페이지로 연결됩니다.</caption>
         <thead>
-          <tr><th>순위</th><th>브랜드 · 최근 4주 흐름</th><th>점수</th><th>지난주</th><th>{esc(vq_head)}</th></tr>
+          <tr><th>순위</th><th>브랜드 · 최근 4주 흐름</th><th>점수</th><th>지난주</th><th>{esc(vq_head)}{(' ' + f'<a class="qsrc" href="{esc(vq_url)}" rel="noopener">원본 ↗</a>') if vq_url else ''}</th></tr>
         </thead>
         <tbody>
 {''.join(rows)}
@@ -1006,7 +1084,7 @@ def method_section(cat: dict) -> str:
       </div>
       <div class="method-block">
         <h3>데이터 갱신</h3>
-        <p>GenRank.com 한국어 지수는 매주 일요일 00:00(KST)에 시작하는 측정 주 단위로 갱신됩니다. 이 사이트는 API 응답을 스냅샷으로 저장해 쓰며, 새 측정 주가 나오면 <code>scripts/fetch_genrank.py --refresh</code> 후 <code>scripts/build.py</code>로 다시 빌드합니다.</p>
+        <p>GenRank.com 한국어 지수는 매주 일요일 00:00(KST)에 시작하는 측정 주 단위로 갱신됩니다. 이 사이트는 API 응답을 스냅샷으로 저장해 쓰며, 새 측정 주가 나오면 GitHub Actions 워크플로 정의(<code>docs/refresh-genrank.workflow.yml</code> → <code>.github/workflows/refresh-genrank.yml</code>)가 <code>scripts/fetch_genrank.py --refresh</code> 후 <code>scripts/build.py</code>로 다시 빌드하고 GitHub Pages에 배포합니다(수동 실행 <code>workflow_dispatch</code> 포함).</p>
         <p>이번 스냅샷: 측정 주 {esc(snapshot_week_label)} (week_start {esc(snapshot_week_start)}), 방법론 v{esc(snapshot_version)}, 생성 {esc(build_date_kst(snapshot_fetched_at))}. 출처: GenRank.com.</p>
       </div>
     </div>
@@ -1067,17 +1145,682 @@ def site_footer(snapshot: dict, depth: int) -> str:
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
     <div>
-      <p class="f-brand">{esc(SITE_NAME)}</p>
-      <p class="f-line">AI가 1위로 미는 게 정말 가장 합리적인 선택일까. GenRank.com의 AI 추천 순위와 내 장바구니 가격을 맞대어, 오늘 사기 전에 확인할 세 가지를 짚어 줍니다.</p>
+      <p class="f-brand">{esc(SITE_FULL)}</p>
+      <p class="f-line">AI가 1위로 미는 게 정말 가장 합리적인 선택일까. GenRank.com의 AI 추천 순위와 내 장바구니 가격을 맞대어, 1위가 2~5위에게 밀리는 가격을 계산하고 오늘 사기 전에 확인할 세 가지를 짚어 줍니다.</p>
     </div>
     <nav class="f-nav" aria-label="바닥글 메뉴">
       <a href="{href_about(depth)}">이용 안내 · 데이터 출처 · AI 도구 사용 범위</a>
       <a href="{GENRANK_KO}" rel="noopener">GenRank.com ↗</a>
       <a href="https://www.genrank.com/ko-kr/contest" rel="noopener">GenRank 개발·영상 공모전 2027 ↗</a>
     </nav>
-    <p class="f-fine">출처: GenRank.com · 측정 주 {esc(week)} (week_start {esc(snapshot.get('week_start'))}) · 이 사이트의 순위·점수·질문 통계는 GenRank.com API v2 응답으로 만들었습니다. 가격은 방문자가 입력한 값이며 저장되지 않고 브라우저에만 남습니다. GenRank.com과 이 사이트는 별개이며, GenRank.com이 이 서비스를 보증하지 않습니다.</p>
+    <p class="statusline statusline--bottom" role="note">{status_line_html(snapshot, with_check=False)}</p>
+    <p class="f-fine">출처: GenRank.com · 측정 주 {esc(week)} (week_start {esc(snapshot.get('week_start'))}) · 이 사이트의 순위·점수·질문 통계는 GenRank.com API v2 응답으로 만들었습니다. 가격은 방문자가 입력한 값이며 이 브라우저에만 저장됩니다. GenRank.com과 이 사이트는 별개이며, GenRank.com이 이 서비스를 보증하지 않습니다.</p>
   </div>
 </footer>"""
+
+
+# ───────────────────────── 이번 주 발견 (스냅샷에서 자동 계산) ─────────────────────────
+
+
+def _brand_key(name: str) -> str:
+    """브랜드 키: 이름의 첫 단어(소문자). 예: 'Breville Barista Express' → 'breville'."""
+    return (name or "").strip().split()[0].lower() if (name or "").strip() else ""
+
+
+def _hist_leaders(cat: dict) -> list:
+    """최근 측정 주별 1위 이름 목록(가장 오래된 주 → 최신 주)."""
+    hs = cat.get("history") or {}
+    weeks = hs.get("weeks") or []
+    series = hs.get("series") or []
+    leaders = []
+    for i in range(len(weeks)):
+        leader = None
+        for ser in series:
+            pts = ser.get("points") or []
+            if i < len(pts) and pts[i].get("rank") == 1:
+                leader = ser.get("name")
+                break
+        leaders.append(leader)
+    return leaders
+
+
+def compute_findings(snapshot: dict, derived: dict) -> dict:
+    """스냅샷(API 응답)만으로 '이 서비스가 아니면 알기 어려운 사실'을 계산한다."""
+    cats = snapshot["categories"]
+    changed, same_brand, runaway, vq_rev, vq_none = [], [], [], [], []
+    flips = 0
+    flip_cats = 0
+    steady = []
+    vq_total = 0
+    vq_record = 0
+    lead_rest = []
+
+    for cat in cats:
+        d = derived[cat["key"]]
+        top = d["top"]
+        if len(top) < 2:
+            continue
+        r1, r2 = top[0], top[1]
+        s1, s2 = float(r1["score"]), float(r2["score"])
+        gap = (s1 - s2) / s1 * 100 if s1 else 0.0
+        prev = r1.get("previous_rank")
+        path = d["path"]
+
+        if prev is not None and prev != 1:
+            changed.append(
+                {
+                    "key": cat["key"],
+                    "name": cat["name"],
+                    "r1": {"name": r1["name"], "score": s1, "url": r1["url"], "slug": r1["slug"], "path": path},
+                    "r2": {"name": r2["name"], "score": s2, "url": r2["url"], "slug": r2["slug"]},
+                    "prev": prev,
+                    "gap": gap,
+                    "cat_url": cat["url"],
+                }
+            )
+
+        b1, b2 = _brand_key(r1["name"]), _brand_key(r2["name"])
+        if b1 and b1 == b2:
+            same_brand.append(
+                {
+                    "key": cat["key"],
+                    "name": cat["name"],
+                    "brand": r1["name"].split()[0],
+                    "r1": {"name": r1["name"], "score": s1, "url": r1["url"], "slug": r1["slug"]},
+                    "r2": {"name": r2["name"], "score": s2, "url": r2["url"], "slug": r2["slug"]},
+                    "gap": gap,
+                    "cat_url": cat["url"],
+                }
+            )
+
+        lead = (s1 - s2) / s2 * 100 if s2 else 0.0
+        if lead >= 50.0:
+            runaway.append(
+                {
+                    "key": cat["key"],
+                    "name": cat["name"],
+                    "r1": {"name": r1["name"], "score": s1, "url": r1["url"], "slug": r1["slug"]},
+                    "r2": {"name": r2["name"], "score": s2, "url": r2["url"], "slug": r2["slug"]},
+                    "lead": lead,
+                    "ratio": (s1 / s2) if s2 else 0.0,
+                    "weeks_at_1": d["weeks_at_1"],
+                    "path": path,
+                    "cat_url": cat["url"],
+                }
+            )
+        else:
+            lead_rest.append((cat["name"], lead, r1["name"], cat["key"], r1["url"], cat["url"]))
+
+        if d["value_q"]:
+            vq_total += 1
+            q = d["value_q"]
+            if d["vq1"] is None:
+                vq_none.append(
+                    {
+                        "key": cat["key"],
+                        "name": cat["name"],
+                        "q": {"text": q["text"], "slug": q["slug"], "url": q.get("url")},
+                        "r1": {"name": r1["name"], "url": r1["url"]},
+                    }
+                )
+            else:
+                vq_record += 1
+                if d["vq_best"] and vq_better_text(d["vq_best"]["vq"], d["vq1"]):
+                    b = d["vq_best"]
+                    incl1 = d["vq1"].get("inclusion_rate_4w") or 0.0
+                    inclb = b["vq"].get("inclusion_rate_4w") or 0.0
+                    mean1 = d["vq1"].get("mean_rank")
+                    meanb = b["vq"].get("mean_rank")
+                    vq_rev.append(
+                        {
+                            "key": cat["key"],
+                            "name": cat["name"],
+                            "q": {"text": q["text"], "slug": q["slug"], "url": q.get("url")},
+                            "r1": {"name": r1["name"], "url": r1["url"], "incl": incl1, "mean": mean1},
+                            "best": {
+                                "rank": b["row"]["rank"],
+                                "name": b["row"]["name"],
+                                "url": b["row"]["url"],
+                                "incl": inclb,
+                                "mean": meanb,
+                            },
+                            "cat_url": cat["url"],
+                        }
+                    )
+
+        leaders = _hist_leaders(cat)
+        c_flips = sum(1 for i in range(1, len(leaders)) if leaders[i] and leaders[i - 1] and leaders[i] != leaders[i - 1])
+        flips += c_flips
+        if c_flips:
+            flip_cats += 1
+        else:
+            steady.append(cat["name"])
+
+    lead_rest.sort(key=lambda x: -x[1])
+    changed.sort(key=lambda x: -x["gap"])
+    same_brand.sort(key=lambda x: x["gap"])
+    vq_rev.sort(key=lambda x: (x["r1"]["mean"] or 0) - (x["best"]["mean"] or 0), reverse=True)
+
+    return {
+        "week": snapshot.get("week_label") or "",
+        "week_start": snapshot.get("week_start") or "",
+        "changed": changed,
+        "same_brand": same_brand,
+        "runaway": runaway,
+        "vq_rev": vq_rev,
+        "vq_none": vq_none,
+        "vq_total": vq_total,
+        "vq_record": vq_record,
+        "flips": flips,
+        "flip_cats": flip_cats,
+        "steady": steady,
+        "lead_rest": lead_rest,
+    }
+
+
+def _ext_link(label: str, url: str) -> str:
+    return f'<a class="f-src" href="{esc(url)}" rel="noopener">{esc(label)} ↗</a>'
+
+
+def finding_cards_home(f: dict) -> list:
+    """홈 최상단 「이번 주 발견」 카드 (모두 스냅샷에서 계산된 값)."""
+    cards = []
+    wk = f["week"]
+    ws = f["week_start"]
+
+    # 01 — 지난주 2위 → 이번 주 1위
+    if f["changed"]:
+        rows = []
+        for c in f["changed"]:
+            rows.append(
+                f'<li><a class="f-cat" href="{href_category(c["key"], 0)}">{esc(c["name"])}</a>'
+                f'<span class="f-main"><b>{esc(c["r1"]["name"])}</b> <span class="f-arrow">전주 {c["prev"]}위 → 1위</span></span>'
+                f'<span class="f-num num">2위와 {pct_pts(c["gap"])}% 차</span>'
+                f'<span class="f-links">{_ext_link("브랜드", c["r1"]["url"])}{_ext_link("카테고리", c["cat_url"])}</span></li>'
+            )
+        min_gap = min(c["gap"] for c in f["changed"])
+        max_gap = max(c["gap"] for c in f["changed"])
+        cards.append(
+            {
+                "no": "01",
+                "tag": "지난주 2위 → 이번 주 1위",
+                "figure": str(len(f["changed"])),
+                "unit": "곳",
+                "title": f"지난주 2위가 이번 주 1위로 올라온 카테고리 {len(f['changed'])}곳 — 모두 2위와 {pct_pts(max_gap)}% 이하 차",
+                "rows": "".join(rows),
+                "body": (
+                    f"지난주 {f['changed'][0]['prev']}위였던 {esc(f['changed'][0]['r1']['name'])}이(가) 이번 주 1위로 올라섰고, "
+                    f"세 카테고리 모두 1위와 2위의 점수 차가 {pct_pts(min_gap)}~{pct_pts(max_gap)}%입니다. "
+                    f"최근 4주(3번의 주 전환) 동안 12개 카테고리에서 1위는 총 {f['flips']}번 바뀌었고, "
+                    f"4주 내내 1위가 바뀌지 않은 카테고리는 {len(f['steady'])}곳입니다."
+                ),
+                "formula": "1위 변동 = 지난주 순위(previous_rank) ≠ 1 · 격차 = (1위 점수 − 2위 점수) ÷ 1위 점수 × 100",
+                "links": [("GenRank.com", GENRANK_KO)],
+            }
+        )
+
+    # 02 — 1·2위가 같은 브랜드
+    if f["same_brand"]:
+        rows = []
+        for c in f["same_brand"]:
+            rows.append(
+                f'<li><a class="f-cat" href="{href_category(c["key"], 0)}">{esc(c["name"])}</a>'
+                f'<span class="f-main"><b>{esc(c["brand"])}</b> 1·2위 <span class="f-arrow">{esc(c["r1"]["name"])} · {esc(c["r2"]["name"])}</span></span>'
+                f'<span class="f-num num">{pct_pts(c["gap"])}% 차</span>'
+                f'<span class="f-links">{_ext_link("1위", c["r1"]["url"])}{_ext_link("2위", c["r2"]["url"])}{_ext_link("카테고리", c["cat_url"])}</span></li>'
+            )
+        top_same = f["same_brand"][0]
+        cards.append(
+            {
+                "no": "02",
+                "tag": "1·2위가 같은 브랜드",
+                "figure": str(len(f["same_brand"])),
+                "unit": "곳",
+                "title": f"1위와 2위가 같은 브랜드인 카테고리 {len(f['same_brand'])}곳 — {esc(top_same['name'])}은 {pct_pts(top_same['gap'])}% 차",
+                "rows": "".join(rows),
+                "body": (
+                    f"‘AI 추천 1위’가 브랜드 선택이 아니라 같은 브랜드의 두 제품 중 미세한 차이일 수 있다는 뜻입니다. "
+                    f"{esc(top_same['name'])} 1·2위는 둘 다 {esc(top_same['brand'])}이고 점수 차는 {fmt_score(abs(top_same['r1']['score'] - top_same['r2']['score']))}점({pct_pts(top_same['gap'])}%)뿐입니다. "
+                    f"가격이 더 싼 쪽이 2위라면, 가격을 넣는 순간 1위가 바로 밀립니다."
+                ),
+                "formula": "같은 브랜드 = 1·2위 이름의 첫 단어 일치 · 격차 = (1위 점수 − 2위 점수) ÷ 1위 점수 × 100",
+                "links": [("GenRank.com", GENRANK_KO)],
+            }
+        )
+
+    # 03 — 압도적 1위
+    if f["runaway"]:
+        r = f["runaway"][0]
+        rest = f["lead_rest"][0] if f["lead_rest"] else None
+        rows = "".join(
+            f'<li><a class="f-cat" href="{href_category(x["key"], 0)}">{esc(x["name"])}</a>'
+            f'<span class="f-main"><b>{esc(x["r1"]["name"])}</b> <span class="f-arrow">{fmt_score(x["r1"]["score"])}점 vs 2위 {esc(x["r2"]["name"])} {fmt_score(x["r2"]["score"])}점</span></span>'
+            f'<span class="f-num num">2위보다 +{pct_pts(x["lead"])}%</span>'
+            f'<span class="f-links">{_ext_link("1위", x["r1"]["url"])}{_ext_link("2위", x["r2"]["url"])}{_ext_link("카테고리", x["cat_url"])}</span></li>'
+            for x in f["runaway"]
+        )
+        body = (
+            f"1위 {esc(r['r1']['name'])}의 점수 {fmt_score(r['r1']['score'])}는 2위 {esc(r['r2']['name'])} {fmt_score(r['r2']['score'])}의 "
+            f"{r['ratio']:.2f}배이고, 최근 4주 중 {r['weeks_at_1']}주를 1위로 지켰습니다. "
+        )
+        if rest:
+            body += (
+                f"다른 {len(f['lead_rest'])}개 카테고리에서 가장 큰 2위 격차는 {esc(rest[2])}({esc(rest[0])})의 +{pct_pts(rest[1])}%뿐입니다."
+            )
+        cards.append(
+            {
+                "no": "03",
+                "tag": "압도적 1위",
+                "figure": str(len(f["runaway"])),
+                "unit": "곳",
+                "title": f"2위보다 {pct_pts(r['lead'])}% 앞선 압도적 1위는 {esc(r['name'])}의 {esc(r['r1']['name'])} 하나뿐",
+                "rows": rows,
+                "body": body,
+                "formula": "압도 격차 = (1위 점수 − 2위 점수) ÷ 2위 점수 × 100 · 4주 중 1위 주수 = 최근 4주 순위 기록",
+                "links": [("GenRank.com", GENRANK_KO)],
+            }
+        )
+
+    # 04 — ‘가성비’ 질문에서 1위가 밀린다
+    if f["vq_rev"] or f["vq_none"]:
+        rows = []
+        for c in f["vq_rev"]:
+            rows.append(
+                f'<li><a class="f-cat" href="{href_category(c["key"], 0)}">{esc(c["name"])}</a>'
+                f'<span class="f-main"><b>{esc(c["r1"]["name"])}</b> {pct(c["r1"]["incl"])}% · 평균 {fmt_mean(c["r1"]["mean"])}위 '
+                f'<span class="f-arrow">vs {c["best"]["rank"]}위 {esc(c["best"]["name"])} {pct(c["best"]["incl"])}% · 평균 {fmt_mean(c["best"]["mean"])}위</span></span>'
+                f'<span class="f-num num">평균 {(c["r1"]["mean"] or 0) - (c["best"]["mean"] or 0):.2f}위 뒤</span>'
+                f'<span class="f-links">{_ext_link("1위", c["r1"]["url"])}{_ext_link("후보", c["best"]["url"])}{_ext_link("질문", c["q"]["url"] or GENRANK_KO)}</span></li>'
+            )
+        note = ""
+        if f["vq_none"]:
+            note = (
+                " 또 ‘가성비’ 질문이 있는 "
+                + ", ".join(esc(x["name"]) for x in f["vq_none"])
+                + f" {len(f['vq_none'])}곳은 1위 브랜드가 그 질문의 4주 상위 10개 기록에 아예 없습니다."
+            )
+        cards.append(
+            {
+                "no": "04",
+                "tag": "‘가성비’ 질문에서 밀림",
+                "figure": str(len(f["vq_rev"])),
+                "unit": "곳",
+                "title": f"‘가성비’ 질문에서 1위가 후보에게 평균 순위로 밀린 카테고리 {len(f['vq_rev'])}곳 (기록 있는 {f['vq_record']}곳 중)",
+                "rows": "".join(rows),
+                "body": (
+                    f"‘{esc(f['vq_rev'][0]['q']['text'] if f['vq_rev'] else '')}’ 같은 ‘가성비’ 질문에서, 1위는 포함률이 높아도 "
+                    f"언급됐을 때 평균 순위는 후보보다 뒤입니다.{note}"
+                ),
+                "formula": "포함률 = 4주 답변 중 브랜드 언급 비율 · 평균 순위 = 언급된 답변에서의 평균 위치(낮을수록 앞) · 밀림 = 후보 평균 순위가 1위보다 0.5위 이상 낮음",
+                "links": [(c["name"] + " 질문", c["q"]["url"] or GENRANK_KO) for c in f["vq_rev"]],
+            }
+        )
+    return cards
+
+
+def category_findings(cat: dict, d: dict, f: dict) -> list:
+    """카테고리 페이지 상단 「이번 주 발견」 — 이 카테고리에서 나온 사실만."""
+    key = cat["key"]
+    cards = []
+    top = d["top"]
+    r1, r2 = top[0], top[1]
+    s1, s2 = float(r1["score"]), float(r2["score"])
+    gap = (s1 - s2) / s1 * 100 if s1 else 0
+    for c in f["changed"]:
+        if c["key"] == key:
+            cards.append(
+                {
+                    "no": "01",
+                    "tag": "지난주 2위 → 이번 주 1위",
+                    "figure": f"{pct_pts(c['gap'])}%",
+                    "unit": "차",
+                    "title": f"지난주 {c['prev']}위였던 {esc(c['r1']['name'])}이(가) 이번 주 1위로 올라섰습니다 — 2위와 {pct_pts(c['gap'])}% 차",
+                    "rows": (
+                        f'<li><a class="f-cat" href="{href_category(key, 2)}">{esc(c["name"])}</a>'
+                        f'<span class="f-main"><b>{esc(c["r1"]["name"])}</b> {fmt_score(s1)}점 <span class="f-arrow">vs {esc(c["r2"]["name"])} {fmt_score(s2)}점</span></span>'
+                        f'<span class="f-num num">최근 4주 {fmt_path(c["r1"]["path"])}위</span>'
+                        f'<span class="f-links">{_ext_link("1위", c["r1"]["url"])}{_ext_link("2위", c["r2"]["url"])}{_ext_link("카테고리", c["cat_url"])}</span></li>'
+                    ),
+                    "body": f"1위가 바뀐 주에는 2위와의 차이가 작습니다. 가격을 넣어 보면 가성비 순위도 쉽게 뒤집힙니다.",
+                    "formula": "1위 변동 = 지난주 순위(previous_rank) ≠ 1 · 격차 = (1위 점수 − 2위 점수) ÷ 1위 점수 × 100",
+                    "links": [("GenRank 카테고리", cat["url"]), ("브랜드 개요", r1["url"])],
+                }
+            )
+    for c in f["same_brand"]:
+        if c["key"] == key:
+            cards.append(
+                {
+                    "no": "02",
+                    "tag": "1·2위가 같은 브랜드",
+                    "figure": f"{pct_pts(c['gap'])}%",
+                    "unit": "차",
+                    "title": f"1위와 2위가 같은 {esc(c['brand'])} 브랜드입니다 — 점수 차 {pct_pts(c['gap'])}%",
+                    "rows": (
+                        f'<li><a class="f-cat" href="{href_category(key, 2)}">{esc(c["name"])}</a>'
+                        f'<span class="f-main"><b>{esc(c["r1"]["name"])}</b> {fmt_score(s1)}점 <span class="f-arrow">vs {esc(c["r2"]["name"])} {fmt_score(s2)}점</span></span>'
+                        f'<span class="f-num num">{pct_pts(c["gap"])}%</span>'
+                        f'<span class="f-links">{_ext_link("1위", c["r1"]["url"])}{_ext_link("2위", c["r2"]["url"])}{_ext_link("카테고리", c["cat_url"])}</span></li>'
+                    ),
+                    "body": "같은 브랜드의 두 제품이 1·2위라면 ‘1위 제품’이 더 낫다는 뜻이 아닙니다. 가격이 더 싼 쪽이 2위라면 점수당 가격으로는 2위가 이깁니다.",
+                    "formula": "같은 브랜드 = 1·2위 이름의 첫 단어 일치 · 격차 = (1위 점수 − 2위 점수) ÷ 1위 점수 × 100",
+                    "links": [("GenRank 카테고리", cat["url"]), ("1위 개요", r1["url"]), ("2위 개요", r2["url"])],
+                }
+            )
+    for c in f["runaway"]:
+        if c["key"] == key:
+            cards.append(
+                {
+                    "no": "03",
+                    "tag": "압도적 1위",
+                    "figure": f"+{pct_pts(c['lead'])}%",
+                    "unit": "2위 대비",
+                    "title": f"1위 {esc(c['r1']['name'])}이(가) 2위보다 {pct_pts(c['lead'])}% 앞섰고 최근 4주 중 {c['weeks_at_1']}주 1위",
+                    "rows": (
+                        f'<li><a class="f-cat" href="{href_category(key, 2)}">{esc(c["name"])}</a>'
+                        f'<span class="f-main"><b>{esc(c["r1"]["name"])}</b> {fmt_score(s1)}점 <span class="f-arrow">vs {esc(c["r2"]["name"])} {fmt_score(s2)}점</span></span>'
+                        f'<span class="f-num num">{c["ratio"]:.2f}배</span>'
+                        f'<span class="f-links">{_ext_link("1위", c["r1"]["url"])}{_ext_link("2위", c["r2"]["url"])}{_ext_link("카테고리", c["cat_url"])}</span></li>'
+                    ),
+                    "body": "2위와의 차이가 크다는 것은 AI 답변에서 이 브랜드가 다른 브랜드보다 훨씬 자주·앞서 언급됐다는 뜻입니다.",
+                    "formula": "압도 격차 = (1위 점수 − 2위 점수) ÷ 2위 점수 × 100 · 4주 중 1위 주수 = 최근 4주 순위 기록",
+                    "links": [("GenRank 카테고리", cat["url"]), ("브랜드 개요", r1["url"])],
+                }
+            )
+    for c in f["vq_rev"]:
+        if c["key"] == key:
+            cards.append(
+                {
+                    "no": "04",
+                    "tag": "‘가성비’ 질문에서 밀림",
+                    "figure": f"{fmt_mean(c['r1']['mean'])}위",
+                    "unit": f"vs {fmt_mean(c['best']['mean'])}위",
+                    "title": f"‘{esc(c['q']['text'])}’ 질문에서 1위 {esc(c['r1']['name'])}의 평균 순위가 {c['best']['rank']}위 {esc(c['best']['name'])}에게 밀립니다",
+                    "rows": (
+                        f'<li><a class="f-cat" href="{href_category(key, 2)}">{esc(c["name"])}</a>'
+                        f'<span class="f-main"><b>{esc(c["r1"]["name"])}</b> 포함률 {pct(c["r1"]["incl"])}% · 평균 {fmt_mean(c["r1"]["mean"])}위 <span class="f-arrow">vs {c["best"]["rank"]}위 {esc(c["best"]["name"])} {pct(c["best"]["incl"])}% · 평균 {fmt_mean(c["best"]["mean"])}위</span></span>'
+                        f'<span class="f-num num">평균 {fmt_mean((c["r1"]["mean"] or 0) - (c["best"]["mean"] or 0))}위 차</span>'
+                        f'<span class="f-links">{_ext_link("1위", c["r1"]["url"])}{_ext_link("후보", c["best"]["url"])}{_ext_link("질문", c["q"]["url"] or GENRANK_KO)}</span></li>'
+                    ),
+                    "body": "포함률(언급된 답변 비율)은 1위가 높아도, 언급됐을 때의 평균 위치는 후보가 더 앞서는 경우입니다. ‘가성비’를 묻는 순간에는 1위가 꼭 1순위로 나오지 않는다는 뜻입니다.",
+                    "formula": "포함률 = 4주 답변 중 브랜드 언급 비율 · 평균 순위 = 언급된 답변에서의 평균 위치(낮을수록 앞) · 밀림 = 후보 평균 순위가 1위보다 0.5위 이상 낮음",
+                    "links": [("GenRank 질문", c["q"]["url"] or GENRANK_KO), ("1위 개요", c["r1"]["url"]), ("후보 개요", c["best"]["url"])],
+                }
+            )
+    for c in f["vq_none"]:
+        if c["key"] == key:
+            cards.append(
+                {
+                    "no": "05",
+                    "tag": "‘가성비’ 질문에 1위가 없다",
+                    "figure": "기록 없음",
+                    "unit": "상위 10개 질문 밖",
+                    "title": f"‘{esc(c['q']['text'])}’ 질문의 4주 상위 10개 기록에 1위 {esc(c['r1']['name'])}이(가) 없습니다",
+                    "rows": (
+                        f'<li><a class="f-cat" href="{href_category(key, 2)}">{esc(c["name"])}</a>'
+                        f'<span class="f-main"><b>{esc(c["r1"]["name"])}</b> <span class="f-arrow">이 질문의 브랜드 개요 상위 10개 질문에 없음</span></span>'
+                        f'<span class="f-num num">질문 원본</span>'
+                        f'<span class="f-links">{_ext_link("1위", c["r1"]["url"])}{_ext_link("질문", c["q"]["url"] or GENRANK_KO)}{_ext_link("카테고리", cat["url"])}</span></li>'
+                    ),
+                    "body": "GenRank.com 브랜드 개요는 4주 포함률 상위 10개 질문까지만 기록을 제공합니다. ‘가성비’ 질문에 1위의 기록이 없다는 것은, 그 질문의 답변에서 1위가 상위권으로 자주 나오지 않았다는 뜻입니다.",
+                    "formula": "기록 유무 = 브랜드 개요의 4주 포함률 상위 10개 질문 목록에 valueQuestion 슬러그 포함 여부",
+                    "links": [("GenRank 질문", c["q"]["url"] or GENRANK_KO), ("1위 개요", c["r1"]["url"])],
+                }
+            )
+    if not cards:
+        # 이 카테고리에서 두드러진 변동은 없지만, 그 자체가 사실
+        vq = d["value_q"]
+        vq_txt = (
+            f"‘{esc(vq['text'])}’ 질문에서 1위 {esc(r1['name'])}은 포함률 {pct(d['vq1'].get('inclusion_rate_4w'))}% · 평균 {fmt_mean(d['vq1'].get('mean_rank'))}위로 상위 5개 중 가장 앞섭니다."
+            if vq and d["vq1"]
+            else "‘가성비’ 질문 기록이 없습니다."
+        )
+        cards.append(
+            {
+                "no": "01",
+                "tag": "이 카테고리의 이번 주",
+                "figure": f"{pct_pts(gap)}%",
+                "unit": "2위와의 차",
+                "title": f"1위 {esc(r1['name'])} — 2위 {esc(r2['name'])}와 {pct_pts(gap)}% 차, 최근 4주 {fmt_path(d['path'])}위",
+                "rows": (
+                    f'<li><a class="f-cat" href="{href_category(key, 2)}">{esc(cat["name"])}</a>'
+                    f'<span class="f-main"><b>{esc(r1["name"])}</b> {fmt_score(s1)}점 <span class="f-arrow">vs {esc(r2["name"])} {fmt_score(s2)}점</span></span>'
+                    f'<span class="f-num num">{d["stamp"]["label"]}</span>'
+                    f'<span class="f-links">{_ext_link("1위", r1["url"])}{_ext_link("2위", r2["url"])}{_ext_link("카테고리", cat["url"])}</span></li>'
+                ),
+                "body": vq_txt + " 1위가 바뀌거나 같은 브랜드가 1·2위를 차지한 일은 이번 주에 없었습니다.",
+                "formula": "격차 = (1위 점수 − 2위 점수) ÷ 1위 점수 × 100 · 최근 4주 순위 = categories/{key}/history",
+                "links": [("GenRank 카테고리", cat["url"]), ("브랜드 개요", r1["url"])],
+            }
+        )
+    return cards
+
+
+def finding_card_html(card: dict, depth: int) -> str:
+    extra_links = " · ".join(
+        f'<a href="{esc(u)}" rel="noopener">{esc(t)} ↗</a>' for t, u in card.get("links", []) if u
+    )
+    return f"""<article class="finding">
+  <div class="finding-head"><span class="finding-no num">{card['no']}</span><span class="finding-tag">{card['tag']}</span></div>
+  <p class="finding-figure"><b class="num">{card['figure']}</b><span>{esc(card['unit'])}</span></p>
+  <h3 class="finding-title">{card['title']}</h3>
+  <ul class="finding-rows">{card['rows']}</ul>
+  <p class="finding-body">{card['body']}</p>
+  <p class="finding-formula"><span>계산식</span>{esc(card['formula'])}</p>
+  <p class="finding-src">측정 주 {esc(snapshot_week_label)} · week_start {esc(snapshot_week_start)} · 출처: GenRank.com · 원본: {extra_links}</p>
+</article>"""
+
+
+def findings_section(cards: list, depth: int, *, heading: str, kicker: str, lead: str, anchor: str = "findings") -> str:
+    if not cards:
+        return ""
+    body = "".join(finding_card_html(c, depth) for c in cards)
+    return f"""<section class="section findings-sec" id="{anchor}">
+  <div class="wrap">
+    <div class="sec-head sec-head--row">
+      <div>
+        <p class="kicker">{esc(kicker)}</p>
+        <h2>{esc(heading)}</h2>
+        <p class="sec-lead">{lead}</p>
+      </div>
+      <p class="sec-meta">측정 주 {esc(snapshot_week_label)} · week_start {esc(snapshot_week_start)}<br>스냅샷에서 빌드 때마다 자동 계산 · 출처: GenRank.com</p>
+    </div>
+    <div class="findings-grid">
+{body}
+    </div>
+  </div>
+</section>"""
+
+
+# ───────────────────────── 30초 가격 역전 계산기 · 1위가 밀리는 가격표 ─────────────────────────
+
+
+def quick_data(snapshot: dict, derived: dict) -> dict:
+    nxt_label, nxt_start = next_week_info(snapshot)
+    cats = []
+    for i, cat in enumerate(snapshot["categories"], 1):
+        d = derived[cat["key"]]
+        vq = d["value_q"]
+        cats.append(
+            {
+                "key": cat["key"],
+                "no": f"{i:02d}",
+                "name": cat["name"],
+                "unit": cat.get("price_unit", "가격"),
+                "href": href_category(cat["key"], 0),
+                "genrank": cat["url"],
+                "verdict": d["stamp"]["label"],
+                "verdictOk": d["stamp"]["tone"] == "ok",
+                "valueQuestion": {"text": vq["text"], "slug": vq["slug"], "url": vq.get("url")} if vq else None,
+                "rankings": [
+                    {"rank": r["rank"], "name": r["name"], "score": float(r["score"]), "url": r["url"], "slug": r["slug"]}
+                    for r in d["top"]
+                ],
+            }
+        )
+    return {
+        "weekLabel": snapshot.get("week_label") or "",
+        "weekStart": snapshot.get("week_start") or "",
+        "nextWeekLabel": nxt_label,
+        "nextWeekStart": nxt_start,
+        "methodology": snapshot.get("methodology_version") or "",
+        "snapshotUrl": "data/genrank_snapshot.json",
+        "categories": cats,
+    }
+
+
+def quick_calc_section(snapshot: dict, derived: dict) -> str:
+    data = quick_data(snapshot, derived)
+    data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    options = "".join(
+        f'<option value="{esc(c["key"])}">{i:02d} {esc(c["name"])} — 1위 {esc(c["rankings"][0]["name"])}</option>'
+        for i, c in enumerate(data["categories"], 1)
+    )
+    nxt_label, nxt_start = next_week_info(snapshot)
+    return f"""<section class="section calc-sec" id="calc">
+  <div class="wrap">
+    <div class="sec-head sec-head--row">
+      <div>
+        <p class="kicker">30초 가격 역전 계산기 — 첫 화면에서 바로 쓰기</p>
+        <h2>1위 가격과 후보 가격을 넣으면, <span class="hl">1위가 밀리는 가격</span>이 바로 나옵니다</h2>
+        <p class="sec-lead">예: <strong>내일 아이 생일 선물을 결제하기 전날 밤, 레고 59,000원 vs 피셔프라이스 29,000원</strong>. 카테고리를 고르고 1위와 후보의 장바구니 가격을 넣으면 <strong>손익분기 가격</strong>(= 1위 가격 × 후보 점수 ÷ 1위 점수)과 <strong>점수 1점당 가격</strong>, <strong>가성비 역전 여부</strong>가 즉시 계산됩니다. 입력한 가격은 이 브라우저에만 저장됩니다.</p>
+      </div>
+      <p class="sec-meta">GenRank.com {esc(snapshot.get('week_label'))} · 방법론 v{esc(snapshot.get('methodology_version'))}<br>가격은 방문자 입력값 · 순위·점수는 API 실측</p>
+    </div>
+    <div class="calc-grid">
+      <form class="calc-form" autocomplete="off" onsubmit="return false" aria-label="30초 가격 역전 계산기">
+        <div class="calc-form-head">
+          <h3><label for="qc-cat">카테고리</label></h3>
+          <span id="qc-meta">—</span>
+        </div>
+        <div class="selectbox">
+          <select id="qc-cat" aria-label="카테고리 선택">{options}</select>
+        </div>
+        <p class="qc-hint" id="qc-hint">장바구니에 담긴 가격을 원 단위로 넣어 보세요. 비어 있어도 됩니다.</p>
+        <div class="qc-rows" id="qc-rows"></div>
+        <div class="calc-actions">
+          <button type="button" class="btn btn--small" id="qc-example">예시로 채우기 (레고 59,000 vs 피셔프라이스 29,000)</button>
+          <button type="button" class="linkbtn" id="qc-clear">가격 비우기</button>
+          <span class="saved-note" id="qc-saved" aria-live="polite"></span>
+        </div>
+      </form>
+      <div class="calc-result" aria-live="polite">
+        <div class="pr-result-head">
+          <h3>역전 판정</h3>
+          <span>점수 1점당 가격 = 가격 ÷ GenRank.com 점수</span>
+        </div>
+        <p class="pr-verdict pr-verdict--neutral" id="qc-verdict">1위 가격과 후보 가격을 넣으면 여기에 판정이 나옵니다.</p>
+        <div class="pr-block" id="qc-be-wrap">
+          <h4>손익분기 가격 — 이 가격 이하면 1위보다 점수당 저렴</h4>
+          <ol class="be-list" id="qc-be"></ol>
+        </div>
+        <div class="pr-block" id="qc-rank-wrap" hidden>
+          <h4>지금 입력한 가격의 가성비 순위</h4>
+          <ol class="value-rank" id="qc-rank"></ol>
+        </div>
+        <div class="calc-next" id="qc-next" hidden>
+          <p class="calc-next-title">이어서 할 일</p>
+          <div class="calc-next-btns">
+            <button type="button" class="btn btn--small" id="qc-focus">① 다른 후보 가격 비교</button>
+            <button type="button" class="btn btn--small" id="qc-save">② 내 판독 기록에 저장</button>
+            <button type="button" class="btn btn--small" id="qc-copy">③ 판정 요약 복사</button>
+            <span class="saved-note" id="qc-note" aria-live="polite"></span>
+          </div>
+        </div>
+        <p class="pr-note">순위·점수는 GenRank.com API v2 응답 그대로, 가격은 방문자가 입력한 값입니다. 손익분기 = 1위 가격 × (후보 점수 ÷ 1위 점수), 원 미만 버림. <a href="{href_category(data['categories'][0]['key'], 0)}" id="qc-more">이 카테고리 전체 판독표 →</a></p>
+      </div>
+    </div>
+
+    <div class="my-panel" id="my">
+      <div class="my-grid">
+        <div class="my-block" id="my-records">
+          <h3 class="my-title">내 판독 기록 <small>이 브라우저에만 저장</small></h3>
+          <ul class="records" id="records-list"></ul>
+          <p class="my-empty" id="records-empty">아직 저장한 판독이 없습니다. 위 계산기에서 ‘② 내 판독 기록에 저장’을 누르면 여기에 쌓입니다.</p>
+        </div>
+        <div class="my-block" id="my-bookmarks">
+          <h3 class="my-title">찜한 카테고리 <small>다음 측정 주에 먼저 볼 곳</small></h3>
+          <div class="bm-chips" id="bm-chips"></div>
+          <div class="bm-picker" id="bm-picker" role="group" aria-label="찜할 카테고리 고르기"></div>
+        </div>
+        <div class="my-block" id="my-remind">
+          <h3 class="my-title">다음 측정 주 변동 확인</h3>
+          <p class="my-text">다음 측정 주는 <b>{esc(nxt_label)}</b> (<b>{esc(nxt_start)}</b> 시작)입니다. 그날 이 브라우저에서 1위 변동을 다시 확인할 수 있게 체크해 두거나, 캘린더(.ics)에 추가하세요.</p>
+          <div class="remind-btns">
+            <button type="button" class="btn btn--small" id="remind-toggle" aria-pressed="false">다음 측정 주에 다시 볼게요</button>
+            <button type="button" class="btn btn--small" id="ics-btn">캘린더에 추가 (.ics)</button>
+            <span class="saved-note" id="remind-note" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+      <p class="my-note">내 판독 기록 · 찜한 카테고리 · 리마인더 체크는 브라우저 <code>localStorage</code>에만 저장되며 서버로 전송되지 않습니다.</p>
+    </div>
+  </div>
+  <script id="quick-data" type="application/json">{data_json}</script>
+</section>"""
+
+
+def inversion_section(snapshot: dict, derived: dict) -> str:
+    """카테고리별 1위가 밀리는 가격표 (12개 카테고리 프리뷰)."""
+    cards = []
+    for i, cat in enumerate(snapshot["categories"], 1):
+        d = derived[cat["key"]]
+        top = d["top"]
+        s1 = d["s1"]
+        rows = []
+        for r in top[1:]:
+            ratio = round(float(r["score"]) / s1 * 100) if s1 else 0
+            rows.append(
+                f'<li><span class="inv-who">{r["rank"]}위 {esc(r["name"])}</span>'
+                f'<span class="inv-amt">1위 가격의 <b class="num">{ratio}%</b> 이하</span></li>'
+            )
+        vq_html = ""
+        if d["value_q"]:
+            if d["vq1"] is not None:
+                vq_html = (
+                    f'<p class="inv-vq">‘가성비’ 질문 <b>{esc(d["value_q"]["text"])}</b> — 1위 {esc(top[0]["name"])} '
+                    f'{pct(d["vq1"].get("inclusion_rate_4w"))}% · 평균 {fmt_mean(d["vq1"].get("mean_rank"))}위</p>'
+                )
+            else:
+                vq_html = f'<p class="inv-vq">‘가성비’ 질문 <b>{esc(d["value_q"]["text"])}</b> — 1위는 상위 10개 기록 밖</p>'
+        else:
+            vq_html = '<p class="inv-vq">‘가성비’ 질문 없음</p>'
+        st_cls = "st--ok" if d["stamp"]["tone"] == "ok" else "st--warn"
+        cards.append(
+            f"""<article class="inv-card">
+  <div class="inv-head"><span class="inv-no num">{i:02d}</span><a class="inv-name" href="{href_category(cat['key'], 0)}">{esc(cat['name'])}</a><span class="st {st_cls}">{esc(d['stamp']['label'])}</span></div>
+  <p class="inv-top">AI 1위 <b>{esc(top[0]['name'])}</b> <span class="num">{fmt_score(s1)}점</span></p>
+  <ul class="inv-be">{''.join(rows)}</ul>
+  {vq_html}
+  <p class="inv-foot"><a class="btn btn--small" href="{href_category(cat['key'], 0)}#price">이 카테고리에서 계산 →</a> <a class="f-src" href="{esc(cat['url'])}" rel="noopener">GenRank 원본 ↗</a></p>
+</article>"""
+        )
+    week = snapshot.get("week_label") or ""
+    # 대표 예시 문구: 장난감 카테고리 실측 점수로 계산 (1위 59,000원 vs 3위 29,000원)
+    ex_txt = ""
+    toy = next((c for c in snapshot["categories"] if c["key"] == "products-baby-toys"), None)
+    if toy and len(derived[toy["key"]]["top"]) > 2:
+        td = derived[toy["key"]]
+        r3 = td["top"][2]
+        be3 = math.floor(59000 * float(r3["score"]) / td["s1"])
+        pct3 = round(float(r3["score"]) / td["s1"] * 100)
+        ex_txt = (
+            f"예를 들어 내일 아이 생일 선물을 결제하기 전날 밤, 1위 {esc(td['top'][0]['name'])}를 59,000원에 담았다면 — "
+            f"3위 {esc(r3['name'])}는 <strong>1위 가격의 {pct3}% 이하({fmt_int(be3)}원 이하)</strong>일 때 점수 1점당 가격이 더 낮아집니다. "
+            f"29,000원이면 이미 역전입니다. "
+        )
+    return f"""<section class="section inversion-sec" id="inversion">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">카테고리별 1위가 밀리는 가격표 — 12개 카테고리 한눈에</p>
+      <h2>1위 가격이 이 정도면, <span class="hl">2~5위가 이깁니다</span></h2>
+      <p class="sec-lead">{ex_txt}아래 표의 비율은 <strong>1위 가격 × (후보 점수 ÷ 1위 점수)</strong>로 카테고리마다 자동 계산한 값이며, 카드를 누르면 그 카테고리의 계산기로 갑니다.</p>
+    </div>
+    <div class="inv-grid">
+{''.join(cards)}
+    </div>
+    <p class="inv-note">출처: GenRank.com · 측정 주 {esc(week)} (week_start {esc(snapshot.get('week_start'))}) · 비율은 점수만으로 계산한 손익분기 배수이며, 실제 가격은 방문자가 계산기에 입력합니다. 가격은 GenRank.com 데이터가 아닙니다.</p>
+  </div>
+</section>"""
 
 
 # ───────────────────────── 페이지 생성 ─────────────────────────
@@ -1118,15 +1861,18 @@ def category_body(cat: dict, d: dict, snapshot: dict, depth: int, questions_by_s
 {sources_section(cat, d, snapshot, depth, questions_by_slug)}"""
 
 
-def home_page(snapshot: dict, derived: dict, questions_by_slug: dict) -> str:
+def home_page(snapshot: dict, derived: dict, questions_by_slug: dict, findings: dict | None = None) -> str:
     cats = snapshot["categories"]
     default_cat = cats[0]
     default_d = derived[default_cat["key"]]
     surfaces = snapshot.get("ai_surfaces") or []
     surface_names = " · ".join(s.get("name", "") for s in surfaces)
+    if findings is None:
+        findings = compute_findings(snapshot, derived)
     desc = (
-        f"장바구니에 넣기 전 30초. GenRank.com AI 추천 순위 1~5위의 점수·전주 변동과 ‘가성비’ 질문 성적, "
-        f"내가 본 가격을 맞대어 AI 1위가 정말 살 만한지 판독합니다. 측정 주 {snapshot.get('week_label')}, 출처: GenRank.com."
+        f"AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기. GenRank.com AI 순위 1~5위의 점수에 내 장바구니 가격을 붙여 "
+        f"손익분기 가격과 가성비 역전을 30초 만에 계산합니다. 이번 주 발견·카테고리 12곳 가격표·내 판독 기록. "
+        f"측정 주 {snapshot.get('week_label')}, 출처: GenRank.com."
     )
     index_items = []
     for i, cat in enumerate(cats, 1):
@@ -1150,33 +1896,40 @@ def home_page(snapshot: dict, derived: dict, questions_by_slug: dict) -> str:
     }
     ld_json = json.dumps(ld, ensure_ascii=False)
     return f"""{html_head(
-        title=f"{SITE_NAME} — AI 1위, 정말 살 만할까? (GenRank.com {snapshot.get('week_label')})",
+        title=f"AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기 (GenRank.com {snapshot.get('week_label')})",
         desc=desc,
         canonical=SITE_URL + "/",
-        og_title="AI가 1위로 미는 그거, 정말 제일 살 만할까?",
-        og_desc=f"GenRank.com AI 추천 1~5위의 점수와 ‘가성비’ 질문 성적, 내 장바구니 가격을 맞대어 판독합니다. 측정 주 {snapshot.get('week_label')} · 출처: GenRank.com",
+        og_title="AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기",
+        og_desc=f"GenRank.com AI 추천 1~5위 점수에 내 장바구니 가격을 붙여 손익분기·가성비 역전을 30초 만에. 이번 주 발견·카테고리별 1위가 밀리는 가격표. 측정 주 {snapshot.get('week_label')} · 출처: GenRank.com",
         og_image=SITE_URL + "/assets/og-image.png",
         depth=0,
         page_kind="home",
         extra_meta=f'<script type="application/ld+json">{ld_json}</script>',
     )}
 <body>
-{masthead(snapshot, 0, "index")}
+{masthead(snapshot, 0, "calc")}
 <main id="main">
   <section class="hero wrap">
     <div class="hero-grid">
       <div>
         <p class="kicker">장바구니에 넣기 전 30초 · GenRank.com <span class="nowrap">{esc(snapshot.get('week_label'))}</span></p>
-        <h1 style="margin-top:16px;">AI가 1위로 미는 그거,<br><span class="hl">정말 제일 살 만할까?</span></h1>
-        <p class="hero-lead">GenRank.com은 {esc(surface_names or 'AI 6곳')} 같은 AI 서비스 {len(surfaces) or 6}곳에 매주 같은 질문을 하고, 답변에 나온 브랜드를 세어 순위를 냅니다. 이 판독기는 <strong>AI 1위가 정말 1위인지</strong> — 점수 근거의 넓이, ‘가성비’ 질문 성적, 전주 변동 — 를 확인하고, <strong>내 장바구니 가격</strong>과 맞대어 3~5위가 더 유리해지는 순간을 계산합니다.</p>
+        <h1 style="margin-top:16px;">AI 추천 1위가 밀리는<br><span class="hl">가격표, 내 가격으로 30초</span></h1>
+        <p class="hero-lead">GenRank.com은 {esc(surface_names or 'AI 6곳')} 같은 AI 서비스 {len(surfaces) or 6}곳에 매주 같은 질문을 하고, 답변에 나온 브랜드를 세어 순위를 냅니다. 이 계산기는 <strong>AI 1위와 2~5위의 점수</strong>에 <strong>내 장바구니 가격</strong>을 붙여, 1위가 2~5위에게 역전되는 가격을 계산합니다. 예: 내일 아이 생일 선물 결제 전날 밤, 레고 59,000원 vs 피셔프라이스 29,000원.</p>
         <div class="hero-cta">
-          <a class="btn btn--solid" href="#index">카테고리 고르기 ↓</a>
-          <a class="btn" href="{href_category(default_cat['key'], 0)}">{esc(default_cat['name'])} 판독표 보기 →</a>
+          <a class="btn btn--solid" href="#calc">30초 계산기로 바로 가기 ↓</a>
+          <a class="btn" href="#inversion">1위가 밀리는 가격표 ↓</a>
+          <a class="btn" href="#findings">이번 주 발견 ↓</a>
         </div>
       </div>
       {ticket_home(snapshot)}
     </div>
   </section>
+
+{quick_calc_section(snapshot, derived)}
+
+{findings_section(findings_section_cards(findings), 0, heading="이번 주 발견 — GenRank.com 순위를 계산해 보니", kicker="이번 주 발견 — 이 서비스가 아니면 알기 어려운 것", lead="모든 카드는 빌드할 때마다 GenRank.com API v2 스냅샷에서 <strong>자동 계산</strong>합니다. 카드마다 계산식·측정 주·원본 링크를 붙였고, 코드에 적어 둔 숫자는 없습니다.", anchor="findings")}
+
+{inversion_section(snapshot, derived)}
 
 {rail(snapshot, derived, 0, None)}
 
@@ -1209,13 +1962,19 @@ def home_page(snapshot: dict, derived: dict, questions_by_slug: dict) -> str:
 </html>"""
 
 
-def category_page(cat: dict, d: dict, snapshot: dict, questions_by_slug: dict) -> str:
+def findings_section_cards(findings: dict) -> list:
+    return finding_cards_home(findings)
+
+
+def category_page(cat: dict, d: dict, snapshot: dict, questions_by_slug: dict, findings: dict | None = None) -> str:
     top = d["top"]
     name = cat["name"]
-    title = f"{name} AI 추천 1위 {top[0]['name']}, 정말 살 만할까? — {SITE_NAME}"
+    if findings is None:
+        findings = compute_findings(snapshot, derived_global)
+    title = f"{name} AI 추천 1위 {top[0]['name']}가 밀리는 가격 — 가격 역전 계산기 (GenRank.com {snapshot.get('week_label')})"
     desc = (
         f"{name} GenRank.com AI 추천 1위 {top[0]['name']}의 판독 결과: 2위와의 점수 차 {pct_pts(d['gap_pct'])}%, "
-        f"{d['stamp']['label']}(체크 3개 중 {d['warns']}개 걸림). ‘가성비’ 질문 성적과 장바구니 가격 대조, 3~5위 대안까지. "
+        f"{d['stamp']['label']}(체크 3개 중 {d['warns']}개 걸림). 1위 가격을 넣으면 2~5위의 손익분기 가격과 가성비 역전이 바로 계산됩니다. "
         f"측정 주 {snapshot.get('week_label')} · 출처: GenRank.com."
     )
     ld = {
@@ -1231,7 +1990,7 @@ def category_page(cat: dict, d: dict, snapshot: dict, questions_by_slug: dict) -
         title=title,
         desc=desc,
         canonical=canon_category(cat["key"]),
-        og_title=f"{name} AI 추천 1위 {top[0]['name']} — 정말 살 만할까?",
+        og_title=f"{name} AI 추천 1위 {top[0]['name']}가 밀리는 가격 — 가격 역전 계산기",
         og_desc=desc,
         og_image=f"{SITE_URL}/assets/og/c/{cat['key']}.png",
         depth=2,
@@ -1239,7 +1998,7 @@ def category_page(cat: dict, d: dict, snapshot: dict, questions_by_slug: dict) -
         extra_meta=f'<script type="application/ld+json">{ld_json}</script>',
     )}
 <body>
-{masthead(snapshot, 2, "index")}
+{masthead(snapshot, 2, "calc")}
 <main id="main">
   <section class="hero wrap">
     <nav aria-label="위치">
@@ -1255,18 +2014,22 @@ def category_page(cat: dict, d: dict, snapshot: dict, questions_by_slug: dict) -
           <span class="stamp-mini{' stamp-mini--ok' if d['stamp']['tone'] == 'ok' else ''}">{esc(d['stamp']['label'])}</span>
           <span class="verdict-bar-note">체크 3개 중 <b>{d['warns']}개 걸림</b> · AI 1위 <b>{esc(top[0]['name'])}</b></span>
         </div>
-        <p class="kicker">판독표 · {esc(name)} · GenRank.com {esc(snapshot.get('week_label'))}</p>
-        <h1 style="margin-top:16px;">{esc(name)} AI 추천 1위 <span class="hl">{esc(top[0]['name'])}</span>,<br>장바구니에 넣어도 될까?</h1>
+        <p class="kicker">가격 역전 계산 · {esc(name)} · GenRank.com {esc(snapshot.get('week_label'))}</p>
+        <h1 style="margin-top:16px;">{esc(name)} AI 추천 1위 <span class="hl">{esc(top[0]['name'])}</span>,<br>어느 가격이면 2위에게 밀릴까?</h1>
         <p class="hero-lead">{esc(d['summary'])}</p>
         <div class="hero-cta">
-          <a class="btn btn--solid" href="#checks">3가지 체크 보기 ↓</a>
-          <a class="btn" href="#price">가격 대조로 가기 ↓</a>
-          <a class="btn" href="{esc(cat['url'])}" rel="noopener">GenRank.com 원본 순위 ↗</a>
+          <a class="btn btn--solid" href="#price">가격 넣고 역전 확인 ↓</a>
+          <a class="btn btn--small" href="#checks">3가지 체크 보기 ↓</a>
+          <a class="btn btn--small" href="#alternatives">3~5위 대안</a>
+          <a class="btn btn--small" href="{esc(cat['url'])}" rel="noopener">GenRank.com 원본 ↗</a>
+          <button type="button" class="btn btn--small bookmark-btn" data-bookmark="{esc(cat['key'])}" aria-pressed="false">☆ 이 카테고리 찜하기</button>
         </div>
       </div>
       {ticket_verdict(cat, d, snapshot)}
     </div>
   </section>
+
+{findings_section(category_findings(cat, d, findings), 2, heading=f"{name} 이번 주 발견", kicker="이 카테고리에서 나온 발견 — 스냅샷 자동 계산", lead="이 카테고리의 순위·점수·질문 통계에서 자동으로 계산한 사실입니다. 카드마다 계산식·측정 주·GenRank.com 원본 링크를 붙였습니다.", anchor="findings")}
 
 {rail(snapshot, derived_global, 2, cat["key"])}
 
@@ -1317,8 +2080,13 @@ def entity_page(ent: dict, snapshot: dict, derived: dict, questions_by_slug: dic
         if qs in questions_by_slug:
             qtext = f'<a href="{href_question(qs, 2)}">{qtext}</a>'
         models_n = len(q.get("models") or [])
+        qsrc = (
+            f' <a class="qsrc" href="{GENRANK_KO}/q/{quote(qs, safe="")}" rel="noopener">GenRank ↗</a>'
+            if qs
+            else ""
+        )
         q_rows.append(
-            f'<tr><td>{qtext}</td><td class="num">{pct(q.get("inclusion_rate_4w"))}%</td>'
+            f'<tr><td>{qtext}{qsrc}</td><td class="num">{pct(q.get("inclusion_rate_4w"))}%</td>'
             f'<td class="num">{fmt_mean(q.get("mean_rank"))}위</td><td class="num">{models_n}곳</td></tr>'
         )
     # 4주 추세
@@ -1417,6 +2185,7 @@ def entity_page(ent: dict, snapshot: dict, derived: dict, questions_by_slug: dic
   </section>
 </main>
 {site_footer(snapshot, 2)}
+<script src="{href_asset('app.js', 2)}" defer></script>
 </body>
 </html>"""
 
@@ -1458,7 +2227,8 @@ def question_page(q: dict, snapshot: dict, questions_by_slug: dict, cat_derived:
         tr_html.append(
             f'<tr><td><span class="rk num" style="font-weight:800;margin-right:8px;">{r["rank"]}</span>'
             f'<a class="ent" href="{href_entity(r["slug"], 2)}">{esc(r["name"])}</a> '
-            f'<a class="ext" href="{esc(r["url"])}" rel="noopener">GenRank.com ↗</a></td>{cells}</tr>'
+            f'<a class="ext" href="{esc(r["url"])}" rel="noopener">GenRank.com ↗</a></td>{cells}'
+            f'<td class="num"><a class="qsrc" href="{esc(q["url"])}" rel="noopener">질문 원본 ↗</a></td></tr>'
         )
     ld = {
         "@context": "https://schema.org",
@@ -1501,7 +2271,7 @@ def question_page(q: dict, snapshot: dict, questions_by_slug: dict, cat_derived:
   <section class="doc-block wrap">
     <h2>이 질문에서 상위 5개 브랜드의 기록</h2>
     <table class="q-table">
-      <thead><tr><th>브랜드 ({esc(main_cat['name'])} AI 순위)</th><th class="num">답변 포함률(4주)</th><th class="num">평균 순위</th><th class="num">언급 AI</th></tr></thead>
+      <thead><tr><th>브랜드 ({esc(main_cat['name'])} AI 순위)</th><th class="num">답변 포함률(4주)</th><th class="num">평균 순위</th><th class="num">언급 AI</th><th class="num">원본</th></tr></thead>
       <tbody>{''.join(tr_html)}</tbody>
     </table>
     <p style="margin-top:14px;font-size:12px;color:var(--ink-3);">출처: GenRank.com · 측정 주 {esc(snapshot.get('week_label'))} (week_start {esc(snapshot.get('week_start'))}) · <a href="{esc(q['url'])}" rel="noopener">GenRank.com 원본 질문 페이지 ↗</a></p>
@@ -1512,6 +2282,7 @@ def question_page(q: dict, snapshot: dict, questions_by_slug: dict, cat_derived:
   </section>
 </main>
 {site_footer(snapshot, 2)}
+<script src="{href_asset('app.js', 2)}" defer></script>
 </body>
 </html>"""
 
@@ -1538,11 +2309,11 @@ def about_page(snapshot: dict, derived: dict, questions_by_slug: dict) -> str:
         for p, m in api_paths
     )
     desc = (
-        f"장바구니 AI 거품 판독기의 이용 안내. GenRank.com AI 추천 순위 위에 ‘가성비’ 질문 성적과 장바구니 가격을 얹어 "
-        f"1위의 빈틈을 짚는 방법, 데이터 출처와 갱신, API 키 비노출 구조, AI 도구 사용 범위를 밝힙니다."
+        f"AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기(참가 번호 0506) 이용 안내. GenRank.com AI 추천 순위에 장바구니 가격을 얹어 손익분기·가성비 역전을 계산하는 방법, "
+        f"이번 주 발견 자동 계산, 데이터 출처와 갱신, API 키 비노출 구조, AI 도구 사용 범위를 밝힙니다."
     )
     return f"""{html_head(
-        title=f"이용 안내 · 데이터 출처 · AI 도구 사용 범위 | {SITE_NAME}",
+        title=f"이용 안내 · 이번 주 발견 계산법 · 데이터 출처 | {SITE_FULL}",
         desc=desc,
         canonical=SITE_URL + "/about/",
         og_title=f"이용 안내 — {SITE_NAME}",
@@ -1566,8 +2337,14 @@ def about_page(snapshot: dict, derived: dict, questions_by_slug: dict) -> str:
 
   <section class="doc-block wrap">
     <h2>무엇을 하는 서비스인가</h2>
-    <p>장바구니 AI 거품 판독기는 무엇을 살지 고민하는 순간에 여는 정적 웹페이지입니다. GenRank.com이 매주 AI 서비스 {len(surfaces) or 6}곳에 같은 질문을 하고 답변에 나온 브랜드를 세어 만든 순위(측정 주 {esc(week)}, 방법론 v{esc(snapshot.get('methodology_version'))})를 바탕으로, “AI가 1위로 미는 브랜드가 정말 가장 합리적인 선택인지”를 세 가지 체크와 가격 대조로 따져 봅니다.</p>
-    <p>순위를 다시 그리는 대시보드가 아니라, 장바구니에 담기 직전에 <strong>1위의 근거가 어디서 왔는지</strong>, <strong>‘가성비’ 질문에서는 몇 위였는지</strong>, <strong>1위 자리가 얼마나 안정적인지</strong>, 그리고 <strong>내가 본 가격 기준으로 3~5위가 언제 더 유리해지는지</strong>를 보여 줍니다.</p>
+    <p>AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기(참가 번호 0506, 장바구니 AI 거품 판독기)는 무엇을 살지 고민하는 순간에 여는 정적 웹페이지입니다. GenRank.com이 매주 AI 서비스 {len(surfaces) or 6}곳에 같은 질문을 하고 답변에 나온 브랜드를 세어 만든 순위(측정 주 {esc(week)}, 방법론 v{esc(snapshot.get('methodology_version'))})를 바탕으로, <strong>1위와 2~5위의 점수에 내 장바구니 가격을 붙여 1위가 역전되는 가격</strong>을 계산합니다.</p>
+    <p>첫 화면의 <strong>30초 가격 역전 계산기</strong>에 카테고리를 고르고 1위·후보 가격을 넣으면 손익분기 가격(= 1위 가격 × 후보 점수 ÷ 1위 점수), 점수 1점당 가격, 가성비 역전 판정이 즉시 나옵니다. 판정 뒤에는 ① 다른 후보 가격 비교 ② 내 판독 기록에 저장 ③ 판정 요약 복사로 바로 이어지고, <strong>내 판독 기록 · 찜한 카테고리 · 다음 측정 주(2026-53 주, 2026-12-27) 리마인더 · 캘린더(.ics)</strong>가 이 브라우저에 저장됩니다.</p>
+    <p>홈과 카테고리 페이지 상단의 <strong>이번 주 발견</strong>은 빌드할 때마다 GenRank.com API v2 스냅샷에서 자동 계산합니다 — 지난주 2위가 이번 주 1위로 올라온 카테고리, 1·2위가 같은 브랜드인 카테고리, 2위보다 99.6% 앞선 압도적 1위, ‘가성비’ 질문에서 1위가 밀리는 카테고리. 카드마다 계산식·측정 주·GenRank.com 원본 링크를 붙였습니다.</p>
+  </section>
+
+  <section class="doc-block wrap">
+    <h2>오류·지연·빈 결과는 화면에서 알려 줍니다</h2>
+    <p>화면은 GenRank.com API를 직접 부르지 않고 빌드 때 저장한 스냅샷(<code>data/genrank_snapshot.json</code>)을 씁니다. 브라우저는 그 스냅샷을 <strong>3초 제한</strong>으로 한 번 확인하고, ① 확인 중 ② 응답이 늦음(3초 초과) ③ 요청 실패·네트워크 오류 ④ 빈 결과(카테고리 0개) 상태를 화면 배너로 알리며 <strong>‘다시 시도’ 버튼</strong>을 함께 보여 줍니다. 가격을 입력하지 않았거나 계산 결과가 없을 때도 결과 상자 안에 안내 문구가 나옵니다.</p>
   </section>
 
   <section class="doc-block wrap">
@@ -1600,7 +2377,7 @@ def about_page(snapshot: dict, derived: dict, questions_by_slug: dict) -> str:
       <h3>이번 주 AI 답변 패널 (GenRank.com /models)</h3>
       <ul class="src-list">{surface_rows}</ul>
     </div>
-    <p style="margin-top:16px;">한국어 지수는 매주 일요일 00:00(KST)에 시작하는 측정 주 단위로 갱신됩니다. 새 측정 주가 나오면 <code>scripts/fetch_genrank.py --refresh</code>로 API를 다시 읽고 <code>scripts/build.py</code>로 사이트를 다시 빌드합니다. 화면의 모든 숫자는 API 응답에서 계산되며, 코드에 적어 둔 순위 데이터는 없습니다.</p>
+    <p style="margin-top:16px;">한국어 지수는 매주 일요일 00:00(KST)에 시작하는 측정 주 단위로 갱신됩니다. 일요일 00:00 KST마다 자동으로 실행되는 GitHub Actions 워크플로 정의(<code>docs/refresh-genrank.workflow.yml</code> — <code>.github/workflows/refresh-genrank.yml</code>로 복사해 활성화)가 있어, <code>fetch_genrank.py --refresh</code> → <code>build.py</code> → GitHub Pages 배포를 사람 손 없이 다시 돌립니다. 수동 실행(<code>workflow_dispatch</code>)도 가능하며, API 키는 저장소 시크릿 <code>GENRANK_API_KEY</code>로만 들어갑니다.</p>
   </section>
 
   <section class="doc-block wrap">
@@ -1624,6 +2401,7 @@ def about_page(snapshot: dict, derived: dict, questions_by_slug: dict) -> str:
   </section>
 </main>
 {site_footer(snapshot, 1)}
+<script src="{href_asset('app.js', 1)}" defer></script>
 </body>
 </html>"""
 
@@ -1706,8 +2484,8 @@ def _make_og(out_path: Path, *, kicker: str, title: str, subtitle: str, stamp: s
     # 브랜드 줄
     d.rectangle([64, 44, 112, 92], fill=INK)
     f_mark = _og_font(22, "xb")
-    tw = d.textlength("AI?", font=f_mark)
-    d.text((64 + (48 - tw) / 2, 52), "AI?", font=f_mark, fill=PAPER)
+    tw = d.textlength("₩", font=f_mark)
+    d.text((64 + (48 - tw) / 2, 52), "₩", font=f_mark, fill=PAPER)
     d.text((126, 52), SITE_NAME, font=_og_font(27, "sb"), fill=INK)
 
     f_src = _og_font(21, "md")
@@ -1797,10 +2575,10 @@ def build_og_images(snapshot: dict, derived: dict, entities: list, questions: li
 
     _make_og(
         ASSETS / "og-image.png",
-        kicker="장바구니에 넣기 전 30초 판독",
-        title="AI가 1위로 미는 그거,\n정말 제일 살 만할까?",
-        subtitle="GenRank.com AI 추천 1~5위의 점수·‘가성비’ 질문 성적·전주 변동을 내 장바구니 가격과 맞대어 판독합니다.",
-        stamp="거품 판독",
+        kicker="AI 추천 1위가 밀리는 가격표 · 가격 역전 계산기",
+        title="AI 추천 1위가 밀리는 가격표,\n내 가격으로 30초",
+        subtitle="GenRank.com AI 추천 1~5위 점수에 내 장바구니 가격을 붙여 손익분기·가성비 역전을 계산합니다.",
+        stamp="가격 역전",
         stamp_ok=False,
         week=week,
         week_start=ws,
@@ -1810,7 +2588,7 @@ def build_og_images(snapshot: dict, derived: dict, entities: list, questions: li
         _make_og(
             og_dir / "c" / f"{cat['key']}.png",
             kicker=f"{cat['name']} · GENRANK.COM {week}",
-            title=f"AI 1위 {d['top'][0]['name']},\n정말 살 만할까?",
+            title=f"AI 1위 {d['top'][0]['name']},\n어느 가격이면 밀릴까?",
             subtitle=f"점수 {fmt_score(d['s1'])} · 2위와의 차이 {pct_pts(d['gap_pct'])}% · 지난주 {prev_txt(d['prev'])} → 이번 주 1위",
             stamp=d["stamp"]["label"],
             stamp_ok=d["stamp"]["tone"] == "ok",
@@ -1867,6 +2645,7 @@ def main() -> None:
     derived = {cat["key"]: evaluate(cat, snapshot) for cat in snapshot["categories"]}
     derived_global = derived
     AI_SURFACE_COUNT = len(snapshot.get("ai_surfaces") or []) or 6
+    findings_gl = compute_findings(snapshot, derived)
 
     # 질문 색인 (내부 질문 페이지)
     questions_by_slug: dict = {}
@@ -1931,7 +2710,7 @@ def main() -> None:
     urls = []  # (path_clean, lastmod, priority)
 
     # 홈
-    (DIST / "index.html").write_text(home_page(snapshot, derived, questions_by_slug), encoding="utf-8")
+    (DIST / "index.html").write_text(home_page(snapshot, derived, questions_by_slug, findings_gl), encoding="utf-8")
     urls.append(("/", snapshot_fetched_at[:10], "1.0"))
 
     # 카테고리
@@ -1939,7 +2718,7 @@ def main() -> None:
         d = derived[cat["key"]]
         out = DIST / "c" / cat["key"] / "index.html"
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(category_page(cat, d, snapshot, questions_by_slug), encoding="utf-8")
+        out.write_text(category_page(cat, d, snapshot, questions_by_slug, findings_gl), encoding="utf-8")
         urls.append((f"/c/{cat['key']}/", snapshot_fetched_at[:10], "0.9"))
 
     # 브랜드
@@ -1984,6 +2763,7 @@ def main() -> None:
   <p class="lead">주소를 다시 확인하거나 <a href="{href_home(0)}">첫 화면에서 카테고리를 골라 주세요</a>.</p>
 </main>
 {site_footer(snapshot, 0)}
+<script src="{href_asset('app.js', 0)}" defer></script>
 </body>
 </html>"""
     )

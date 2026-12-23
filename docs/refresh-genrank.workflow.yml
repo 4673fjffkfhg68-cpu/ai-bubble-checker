@@ -1,0 +1,85 @@
+# GenRank.com 새 측정 주 자동 갱신 — 사람 손 없이
+#   1) fetch_genrank.py --refresh 로 API v2 에서 다시 읽기
+#   2) build.py 로 정적 사이트(158+ 페이지) 다시 빌드
+#   3) main 커밋·푸시 + GitHub Pages(gh-pages 브랜치) 배포
+#
+# 필요한 것: 저장소 Settings → Secrets and variables → Actions → New repository secret
+#   이름: GENRANK_API_KEY   값: GenRank.com API v2 키 (이 저장소 어디에도 파일로 저장하지 않습니다)
+#
+# 측정 주: 한국어 지수는 매주 일요일 00:00(KST)에 새 측정 주가 시작됩니다.
+# cron 은 UTC 기준이라 "UTC 일요일 15:00 = KST 월요일 00:00"으로 잡았습니다.
+# (새 측정 주가 시작된 직후의 첫 갱신)
+name: GenRank 스냅샷 자동 갱신
+
+on:
+  schedule:
+    - cron: "0 15 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-genrank
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    name: fetch --refresh → build → main · gh-pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Python 3.12 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 의존성 설치
+        run: pip install -r requirements.txt
+
+      - name: GenRank.com API v2 에서 새 측정 주 읽기
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          if [ -z "$GENRANK_API_KEY" ]; then
+            echo "::error::저장소 시크릿 GENRANK_API_KEY 가 없습니다. Settings → Secrets and variables → Actions 에서 추가하세요."
+            exit 1
+          fi
+          python3 scripts/fetch_genrank.py --refresh
+
+      - name: 정적 사이트 다시 빌드 (이번 주 발견 · 가격표 · sitemap · OG)
+        run: python3 scripts/build.py
+
+      - name: API 키 값이 저장소 파일에 들어갔는지 검사 (있으면 중단)
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
+        run: |
+          if grep -rIlF "$GENRANK_API_KEY" --exclude-dir=.git --exclude-dir=demo . ; then
+            echo "::error::API 키 값이 저장소 파일에 남아 있어 커밋을 중단합니다."
+            exit 1
+          fi
+          echo "API 키 값 노출 0건"
+
+      - name: main 커밋·푸시 (스냅샷 · raw_api · dist · docs)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+          else
+            git commit -m "chore: GenRank 스냅샷 자동 갱신 ($(date -u +%Y-%m-%d))"
+            git push origin main
+          fi
+
+      - name: GitHub Pages(gh-pages 브랜치)에 dist 배포
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          commit_message: "deploy: GenRank 스냅샷 자동 갱신 (${{ github.run_number }})"
