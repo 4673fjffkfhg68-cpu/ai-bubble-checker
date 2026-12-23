@@ -17,104 +17,18 @@ GenRank 개발·영상 공모전 2027 · **개발 트랙** 참가 번호 `0506` 
 | **실제 가격 입력 결과** | 장난감 **레고 59,000원 vs 3위 피셔프라이스 29,000원 → 점수 1점당 491원 vs 330원 · 3위 손익분기 43,161원 이하 · 1위를 그대로 믿으면 잃는 돈 15,839원 · 가성비 역전** |
 | **이번 주 발견 (자동 계산)** | 홈·카테고리 상단 카드 5장. 05번 **「AI 추천 1위를 그대로 믿으면 잃는 돈(원)」** 표 — 카테고리 12곳 × 1위/3위 점수 · 손익분기 % · 잃는 돈(원), 수치마다 GenRank.com 원본 링크(D절) |
 | **다시 찾아올 이유** | `내 판독 기록`(저장/불러오기/삭제) · `찜한 카테고리` · `다음 측정 주 2026-53 주(2026-12-27)` 리마인더 체크 · 캘린더(.ics) — 모두 브라우저 `localStorage` |
-| **디자인 실측(텍스트)** | 색 HEX · 글꼴 px/줄간격/자간 · 컨테이너 폭/여백/테두리 · 최소 터치 타깃 **44px** · 폭 6종 넘침 **0px** · 흔한 AI 디자인 미사용 체크리스트 (A절 + [`docs/design-evidence.md`](docs/design-evidence.md)) |
-| **안정성** | API 키 `grk_` **0건**(빌드 타임 캐싱 정적 HTML) · 스냅샷 3초 timeout → 응답 늦음/요청 실패/빈 결과 배너 + `다시 시도` · `python3 scripts/build.py` (C절) |
+| **디자인 실측(텍스트)** | 색 HEX · 글꼴 px/줄간격/자간 · 컨테이너 폭/여백/테두리 · 최소 터치 타깃 **44px** · 폭 6종 넘침 **0px** · 흔한 AI 디자인 미사용 체크리스트 (C절 + [`docs/design-evidence.md`](docs/design-evidence.md)) |
+| **안정성** | API 키 `grk_` **0건**(빌드 타임 캐싱 정적 HTML) · 스냅샷 3초 timeout → 응답 늦음/요청 실패/빈 결과 배너 + `다시 시도` · `python3 scripts/build.py` (A절) |
 | **검색 노출** | 158페이지 SSG · 159개 HTML 전부 canonical · og:url · og:image · twitter:card · JSON-LD(WebApplication/Dataset/BreadcrumbList) · sitemap 158 URL · robots.txt (B절 + [`docs/seo-check.md`](docs/seo-check.md)) |
 | **GenRank.com 연결** | 데이터 행마다 원본 링크(`/c/…`·`/e/…`·`/q/…`) · 측정 주 표기 · `docs/refresh-genrank.workflow.yml`(5절 — 자동 실행 설정은 아직 저장소에 복사 전, 정직하게 기재) |
 
-> 스크린샷 **17장**은 `docs/screenshots/`에 실제 빌드(`dist/`)를 Playwright Chromium으로 조작해 찍은 것입니다. 폭 6종(320·360·390·430·768·1280px) 실측은 [`docs/phone-check.md`](docs/phone-check.md), 배치 설계는 [`docs/phone-layout.md`](docs/phone-layout.md), 토큰 실측은 [`docs/design-evidence.md`](docs/design-evidence.md), 태그 점검은 [`docs/seo-check.md`](docs/seo-check.md).
+**GenRank.com API v2 경로(요약)**: `GET /api/v2/categories` · `/api/v2/runs` · `/api/v2/models` · `/api/v2/categories/{key}/rankings` · `/api/v2/categories/{key}/history` · `/api/v2/categories/{key}/questions` · `/api/v2/entities/{id}/overview` — 응답 필드·용도 표는 바로 아래 A절.
+
+> 스크린샷 **17장**은 `docs/screenshots/`에 실제 빌드(`dist/`)를 Playwright Chromium으로 조작해 찍은 것입니다. 폭 6종(320·360·390·430·768·1280px) 실측은 [`docs/phone-check.md`](docs/phone-check.md), 배치 설계는 [`docs/phone-layout.md`](docs/phone-layout.md), 토큰 실측은 [`docs/design-evidence.md`](docs/design-evidence.md) (실제 CSS: [`static/styles.css`](static/styles.css) · [`static/app.js`](static/app.js)), 태그 점검은 [`docs/seo-check.md`](docs/seo-check.md).
 
 ---
 
-## A. 디자인 실측 표 (텍스트 증빙 — 색 · 글꼴 · 여백 · 터치 타깃 · 넘침)
-
-### A-1. 색 (HEX)
-
-| 토큰 | HEX | 쓰는 곳 |
-|---|---|---|
-| 바탕 | `#F6F4EE` | 오프화이트 종이 + 옅은 SVG 종이 결 (실측 `html` background) |
-| 패널 | `#FCFAF4` | 티켓 · 계산기 상자 · 발견 카드 · 1줄 계산기 |
-| 강조면 | `#EFE9D8` | 표 머리 · 1위 행 |
-| 먹색 | `#1B1B18` | 본문 · 제목 · 1px 보더 |
-| 보조 / 흐린 글자 | `#56534A` / `#837E70` | 라벨 / 각주 |
-| 점선 | `#D5CFC0` / `#BDB6A5` | 구분선 · placeholder |
-| 세일 레드 | `#C83E2B` | 역전 판정 · 거품 주의 도장 · 링크 밑줄 · h1 강조 · 결과 배너 좌측 띠 |
-| 검증 그린 | `#1D6B45` | 근거 있음 · 1위 유지 · 결과 배너 좌측 띠 |
-| 틴트 | `#F4E0DA` / `#DCE8DE` | 레드 / 그린 강조 배경 |
-| 입력칸 | `#FFFDF8` | `.field` input 배경 |
-
-### A-2. 글꼴 (px · 줄간격 · 자간)
-
-| 요소 | 글꼴 크기 (1280 / 390) | 줄간격 | 자간 | 굵기 |
-|---|---:|---|---|---:|
-| 본문 `body` | 16px / 16px | 1.62 | −0.011em | 400 |
-| `h1` 히어로 | 66.4px / 36.7px | 1.04 | −0.045em | 800 |
-| `.hero-lead` 설명 | 17.3px / 16px | 1.68 | −0.011em | 400 |
-| 1줄 계산 입력 `#fc-p1` | 20px / 17px | normal | −0.02em | 800 |
-| 카테고리 선택 `#fc-cat` | 15px / 14px | 1.62 | −0.02em | 800 |
-| 결과 배너 `#fc-verdict` | 18.9px / 15.5px | 1.42 | −0.03em | 800 |
-| 섹션 `h2` | 41.6px / 26.4px | 1.16 | −0.04em | 800 |
-| 발견 제목 `.finding-title` | 19.5px / 16.8px | 1.36 | −0.03em | 800 |
-| 발견 숫자 `.finding-figure b` | 49.6px / 35.2px | 1.00 | −0.05em | 800 |
-
-글꼴은 **Pretendard**(woff2 400·500·600·800) 자체 호스팅(`assets/fonts/`), 숫자는 `tabular-nums`.
-
-### A-3. 컨테이너 · 여백 · 테두리 · 터치 타깃 (실측)
-
-| 항목 | 값 |
-|---|---|
-| 컨테이너 `.wrap` | 1280px: **1160px** · 390px: **356px** · 320px: 286px (`min(1160px, 100% − 48px)`, ≤430px `100% − 34px`) |
-| 1줄 계산 상자 `.fast-calc` | max-width **980px** · padding `14px 16px 16px` · 1px 먹 보더 · 섀도 `6px 6px 0 rgba(27,27,24,.08)` · radius **0px** |
-| 결과 배너 `.fc-verdict` | padding `12px 14px` · 1px 먹 보더 + 좌측 **6px 색 띠** |
-| 입력칸 `.fc-field` | 높이 46px (input 자체 44px) · 390px: 48px (input 46px) · 1px 먹 보더 · radius 0 |
-| 측정표 티켓 `.ticket` | padding `22px 22px 18px` · 섀도 `8px 8px 0 rgba(27,27,24,.1)` |
-| 카드 `.finding` / `.inv-card` | padding `18px 18px 14px` / `14px 14px 12px` · 1px 먹 보더 · radius 0 |
-| 히어로 2열 | `grid-template-columns: 1.18fr 0.82fr; gap: 48px` (≤980px 1열 · gap 30px) |
-| **최소 터치 타깃** | **44px** (390px 실측: 입력칸 46px · select 48px · 버튼 44px · 칩 44px; 문장 안 인라인 밑줄 링크만 24~30px) |
-
-### A-4. 폭 6종 가로 넘침 실측 — 전부 0px
-
-| 폭 | 홈 | 카테고리 | 브랜드 | 질문 | 소개 | 최대 넘침 |
-|---:|---:|---:|---:|---:|---:|---:|
-| 320px | 0px | 0px | 0px | 0px | 0px | **0px** |
-| 360px | 0px | 0px | 0px | 0px | 0px | **0px** |
-| 390px | 0px | 0px | 0px | 0px | 0px | **0px** |
-| 430px | 0px | 0px | 0px | 0px | 0px | **0px** |
-| 768px | 0px | 0px | 0px | 0px | 0px | **0px** |
-| 1280px | 0px | 0px | 0px | 0px | 0px | **0px** |
-
-7페이지 × 6폭 = **42칸 모두 0px** · 화면 밖 요소 0개 · 콘솔 오류 0건. 1줄 계산기 예시 입력 상태도 6폭 0px이며 모든 폭에서 `h1 → 1줄 계산 → 결과 배너 → 설명 → 측정표` 순서입니다(390px 실측 y: 362 → 460 → 655 → 862 → 1232). 전체 표: [`docs/phone-check.md`](docs/phone-check.md).
-
-### A-5. 흔한 AI 디자인 미사용 체크리스트 (실측)
-
-| 흔한 AI 디자인 | 이 사이트 |
-|---|---|
-| 보라/파란 그라데이션 | **없음** — `styles.css`에 `gradient(` **0건**, 단색 `#F6F4EE` + SVG 종이 결 |
-| 이모지 아이콘 | **없음** — 159개 HTML의 컬러 이모지 **0개** (₩ ↗ ▾ ★ ☆ ✓ ① 텍스트 문자만) |
-| 둥근 글래스모피즘 | **없음** — `backdrop` 0건 · 0이 아닌 `border-radius` **0건**(전부 0px) |
-| 빛나는 글로우 섀도 | **없음** — Offset 하드 섀도만 (`6~8px 0 rgba(27,27,24,.08~.1)`) |
-| 색 띠 카드 · 똑같은 카드 격자 | **대신 인쇄물 문법** — 1px 먹 보더, 점선 구분선 `#D5CFC0`, 영수증 티켓·도장(`rotate(-1.2deg)`), 세일 레드 1색 |
-
----
-
-## B. 검색 노출 — URL 4종의 실제 메타 값 (실측)
-
-| URL | `<title>` | `<meta name="description">` | `<meta property="og:image">` |
-|---|---|---|---|
-| 홈 `/` | AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기 (GenRank.com 2026-52 주) | AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기. GenRank.com AI 순위 1~5위의 점수에 내 장바구니 가격을 붙여 손익분기 가격과 가성비 역전을 30초 만에 계산합니다. 이번 주 발견·카테고리 12곳 가격표·내 판독 기록. 측정 주 2026-52 주, 출처: GenRank.com. | `…/assets/og-image.png` |
-| 카테고리 `/c/products-baby-toys/` | 장난감 AI 추천 1위 레고가 밀리는 가격 — 가격 역전 계산기 (GenRank.com 2026-52 주) | 장난감 GenRank.com AI 추천 1위 레고의 판독 결과: 2위와의 점수 차 3.6%, 거품 주의(체크 3개 중 3개 걸림). 1위 가격을 넣으면 2~5위의 손익분기 가격과 가성비 역전이 바로 계산됩니다. 측정 주 2026-52 주 · 출처: GenRank.com. | `…/assets/og/c/products-baby-toys.png` |
-| 브랜드 `/e/레고/` | 레고 — 장난감 AI 추천 1위 (GenRank.com 2026-52 주) \| 가격 역전 계산기 | GenRank.com 장난감 AI 추천에서 2026-52 주 1위에 오른 레고의 기록. 점수 120.17, 지난주 2위. 4주 포함률 24.2%, 점수를 받은 질문 4개. AI가 어떤 질문에서 이 브랜드를 뽑았는지 봅니다. | `…/assets/og/e/01.png` |
-| 질문 `/q/budget-friendly-toy-brands-ko/` | ‘가성비 좋은 장난감 브랜드는?’ — GenRank.com AI 답변에서 장난감 상위 5개 브랜드는? \| 가격 역전 계산기 | GenRank.com이 AI 6곳에 묻는 장난감 질문 ‘가성비 좋은 장난감 브랜드는?’. 4주 답변에서 각 브랜드가 언급된 비율과 평균 순위를 GenRank.com 브랜드 개요에서 옮겼습니다. 측정 주 2026-52 주, 출처: GenRank.com. | `…/assets/og/q/06.png` |
-
-(og:image의 `…`는 `https://4673fjffkfhg68-cpu.github.io/ai-bubble-checker` — 전체 값은 [`docs/seo-check.md`](docs/seo-check.md) 5절.)
-
-- **159개 HTML(158페이지 + 404) 전부**: `<title>` · `meta description` · `canonical` · `og:url == canonical` · `og:title` · `og:description` · `og:image`(1200×630) · `og:image:alt` · `twitter:card=summary_large_image` · `robots`(404만 noindex) · JSON-LD `@graph` · 첫 HTML 본문(SSG) — **통과** ([`docs/seo-check.md`](docs/seo-check.md))
-- **JSON-LD**: `WebApplication` 159 · `BreadcrumbList` 157 · `Dataset` 13 (홈 + 카테고리 12) · `WebSite` 1 · `AboutPage` 1
-- **sitemap.xml 158 URL** (canonical 대조 누락 0 · 불필요 0) · **robots.txt** `Allow: /` + `Sitemap: …/sitemap.xml` · 내부 링크 3,084개 깨짐 **0** · `noindex`는 404만
-
----
-
-## C. 사용한 GenRank.com API v2 경로 (실제 호출)
+## A. 사용한 GenRank.com API v2 경로 (실제 호출)
 
 모든 요청은 `GET https://www.genrank.com/api/v2…?language=ko` + `Authorization: Bearer $GENRANK_API_KEY`, **빌드 전에 서버 쪽에서 `scripts/fetch_genrank.py`가 한 번만** 호출합니다(이번 수집 총 95회 · 개발 트랙 한도 분당 30 · 하루 1,000 · 월 10,000건).
 
@@ -139,6 +53,94 @@ python3 scripts/seo_check.py      # 태그 · JSON-LD · sitemap · 링크 · AP
 
 - **키 비노출**: 키는 셸 환경변수 `GENRANK_API_KEY`로만 읽고 어떤 파일에도 쓰지 않습니다. 사이트는 **빌드 타임 캐싱한 정적 HTML/JSON**이라 방문자 브라우저는 GenRank.com API를 부르지 않고 키가 들어갈 자리도 없습니다. `.gitignore`가 `.env` · `*.key` · `secrets*`를 막고, 저장소 전체 `grk_…` 패턴 검색 **0건**.
 - **3초 타임아웃 오류 UI**: 모든 페이지의 `app.js`가 `data/genrank_snapshot.json`을 `AbortController` 3초 제한으로 한 번 확인 → ① 확인 중 ② **응답 늦음**(3초 초과) ③ **요청 실패**(네트워크 · HTTP 오류) ④ **빈 결과**(카테고리 0개)를 상단 배너 + **`다시 시도` 버튼**으로 안내합니다. 실동작 검증: 요청 차단 → `요청 실패` 배너([`docs/screenshots/mobile-390-error-banner.png`](docs/screenshots/mobile-390-error-banner.png)), 3초 지연 → `응답 늦음`, 빈 스냅샷 → `빈 결과` → `다시 시도` → `스냅샷 연결됨` 복귀.
+
+---
+
+## B. 검색 노출 — URL 4종의 실제 메타 값 (실측)
+
+| URL | `<title>` | `<meta name="description">` | `<meta property="og:image">` |
+|---|---|---|---|
+| 홈 `/` | AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기 (GenRank.com 2026-52 주) | AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기. GenRank.com AI 순위 1~5위의 점수에 내 장바구니 가격을 붙여 손익분기 가격과 가성비 역전을 30초 만에 계산합니다. 이번 주 발견·카테고리 12곳 가격표·내 판독 기록. 측정 주 2026-52 주, 출처: GenRank.com. | `…/assets/og-image.png` |
+| 카테고리 `/c/products-baby-toys/` | 장난감 AI 추천 1위 레고가 밀리는 가격 — 가격 역전 계산기 (GenRank.com 2026-52 주) | 장난감 GenRank.com AI 추천 1위 레고의 판독 결과: 2위와의 점수 차 3.6%, 거품 주의(체크 3개 중 3개 걸림). 1위 가격을 넣으면 2~5위의 손익분기 가격과 가성비 역전이 바로 계산됩니다. 측정 주 2026-52 주 · 출처: GenRank.com. | `…/assets/og/c/products-baby-toys.png` |
+| 브랜드 `/e/레고/` | 레고 — 장난감 AI 추천 1위 (GenRank.com 2026-52 주) \| 가격 역전 계산기 | GenRank.com 장난감 AI 추천에서 2026-52 주 1위에 오른 레고의 기록. 점수 120.17, 지난주 2위. 4주 포함률 24.2%, 점수를 받은 질문 4개. AI가 어떤 질문에서 이 브랜드를 뽑았는지 봅니다. | `…/assets/og/e/01.png` |
+| 질문 `/q/budget-friendly-toy-brands-ko/` | ‘가성비 좋은 장난감 브랜드는?’ — GenRank.com AI 답변에서 장난감 상위 5개 브랜드는? \| 가격 역전 계산기 | GenRank.com이 AI 6곳에 묻는 장난감 질문 ‘가성비 좋은 장난감 브랜드는?’. 4주 답변에서 각 브랜드가 언급된 비율과 평균 순위를 GenRank.com 브랜드 개요에서 옮겼습니다. 측정 주 2026-52 주, 출처: GenRank.com. | `…/assets/og/q/06.png` |
+
+(og:image의 `…`는 `https://4673fjffkfhg68-cpu.github.io/ai-bubble-checker` — 전체 값은 [`docs/seo-check.md`](docs/seo-check.md) 5절.)
+
+- **159개 HTML(158페이지 + 404) 전부**: `<title>` · `meta description` · `canonical` · `og:url == canonical` · `og:title` · `og:description` · `og:image`(1200×630) · `og:image:alt` · `twitter:card=summary_large_image` · `robots`(404만 noindex) · JSON-LD `@graph` · 첫 HTML 본문(SSG) — **통과** ([`docs/seo-check.md`](docs/seo-check.md))
+- **JSON-LD**: `WebApplication` 159 · `BreadcrumbList` 157 · `Dataset` 13 (홈 + 카테고리 12) · `WebSite` 1 · `AboutPage` 1
+- **sitemap.xml 158 URL** (canonical 대조 누락 0 · 불필요 0) · **robots.txt** `Allow: /` + `Sitemap: …/sitemap.xml` · 내부 링크 3,084개 깨짐 **0** · `noindex`는 404만
+
+---
+
+## C. 디자인 실측 표 (텍스트 증빙 — 색 · 글꼴 · 여백 · 터치 타깃 · 넘침)
+
+### C-1. 색 (HEX)
+
+| 토큰 | HEX | 쓰는 곳 |
+|---|---|---|
+| 바탕 | `#F6F4EE` | 오프화이트 종이 + 옅은 SVG 종이 결 (실측 `html` background) |
+| 패널 | `#FCFAF4` | 티켓 · 계산기 상자 · 발견 카드 · 1줄 계산기 |
+| 강조면 | `#EFE9D8` | 표 머리 · 1위 행 |
+| 먹색 | `#1B1B18` | 본문 · 제목 · 1px 보더 |
+| 보조 / 흐린 글자 | `#56534A` / `#837E70` | 라벨 / 각주 |
+| 점선 | `#D5CFC0` / `#BDB6A5` | 구분선 · placeholder |
+| 세일 레드 | `#C83E2B` | 역전 판정 · 거품 주의 도장 · 링크 밑줄 · h1 강조 · 결과 배너 좌측 띠 |
+| 검증 그린 | `#1D6B45` | 근거 있음 · 1위 유지 · 결과 배너 좌측 띠 |
+| 틴트 | `#F4E0DA` / `#DCE8DE` | 레드 / 그린 강조 배경 |
+| 입력칸 | `#FFFDF8` | `.field` input 배경 |
+
+### C-2. 글꼴 (px · 줄간격 · 자간)
+
+| 요소 | 글꼴 크기 (1280 / 390) | 줄간격 | 자간 | 굵기 |
+|---|---:|---|---|---:|
+| 본문 `body` | 16px / 16px | 1.62 | −0.011em | 400 |
+| `h1` 히어로 | 66.4px / 36.7px | 1.04 | −0.045em | 800 |
+| `.hero-lead` 설명 | 17.3px / 16px | 1.68 | −0.011em | 400 |
+| 1줄 계산 입력 `#fc-p1` | 20px / 17px | normal | −0.02em | 800 |
+| 카테고리 선택 `#fc-cat` | 15px / 14px | 1.62 | −0.02em | 800 |
+| 결과 배너 `#fc-verdict` | 18.9px / 15.5px | 1.42 | −0.03em | 800 |
+| 섹션 `h2` | 41.6px / 26.4px | 1.16 | −0.04em | 800 |
+| 발견 제목 `.finding-title` | 19.5px / 16.8px | 1.36 | −0.03em | 800 |
+| 발견 숫자 `.finding-figure b` | 49.6px / 35.2px | 1.00 | −0.05em | 800 |
+
+글꼴은 **Pretendard**(woff2 400·500·600·800) 자체 호스팅(`assets/fonts/`), 숫자는 `tabular-nums`.
+
+### C-3. 컨테이너 · 여백 · 테두리 · 터치 타깃 (실측)
+
+| 항목 | 값 |
+|---|---|
+| 컨테이너 `.wrap` | 1280px: **1160px** · 390px: **356px** · 320px: 286px (`min(1160px, 100% − 48px)`, ≤430px `100% − 34px`) |
+| 1줄 계산 상자 `.fast-calc` | max-width **980px** · padding `14px 16px 16px` · 1px 먹 보더 · 섀도 `6px 6px 0 rgba(27,27,24,.08)` · radius **0px** |
+| 결과 배너 `.fc-verdict` | padding `12px 14px` · 1px 먹 보더 · 배지(`.fc-tag`) 배경색으로 판정 구분(한쪽 색 띠 없음) |
+| 입력칸 `.fc-field` | 높이 46px (input 자체 44px) · 390px: 48px (input 46px) · 1px 먹 보더 · radius 0 |
+| 측정표 티켓 `.ticket` | padding `22px 22px 18px` · 섀도 `8px 8px 0 rgba(27,27,24,.1)` |
+| 발견 칼럼 `.finding` / 가격표 카드 `.inv-card` | `.finding`: 상단 **2px 먹 선** + dotted 구분선의 인쇄물 칼럼(상자·섀도 없음) · padding `14px 0 0` / `.inv-card`: 1px 먹 보더 · padding `14px 14px 12px` · radius 0 |
+| 히어로 2열 | `grid-template-columns: 1.18fr 0.82fr; gap: 48px` (≤980px 1열 · gap 30px) |
+| **최소 터치 타깃** | **44px** (390px 실측: 입력칸 46px · select 48px · 버튼 44px · 칩 44px; 문장 안 인라인 밑줄 링크만 24~30px) |
+
+### C-4. 폭 6종 가로 넘침 실측 — 전부 0px
+
+| 폭 | 홈 | 카테고리 | 브랜드 | 질문 | 소개 | 최대 넘침 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 320px | 0px | 0px | 0px | 0px | 0px | **0px** |
+| 360px | 0px | 0px | 0px | 0px | 0px | **0px** |
+| 390px | 0px | 0px | 0px | 0px | 0px | **0px** |
+| 430px | 0px | 0px | 0px | 0px | 0px | **0px** |
+| 768px | 0px | 0px | 0px | 0px | 0px | **0px** |
+| 1280px | 0px | 0px | 0px | 0px | 0px | **0px** |
+
+7페이지 × 6폭 = **42칸 모두 0px** · 화면 밖 요소 0개 · 콘솔 오류 0건. 1줄 계산기 예시 입력 상태도 6폭 0px이며 모든 폭에서 `h1 → 1줄 계산 → 결과 배너 → 설명 → 측정표` 순서입니다(390px 실측 y: 362 → 460 → 655 → 862 → 1232). 전체 표: [`docs/phone-check.md`](docs/phone-check.md).
+
+### C-5. 흔한 AI 디자인 미사용 체크리스트 (실측)
+
+| 흔한 AI 디자인 | 이 사이트 |
+|---|---|
+| 보라/파란 그라데이션 | **없음** — `styles.css`에 `gradient(` **0건**, 단색 `#F6F4EE` + SVG 종이 결 |
+| 이모지 아이콘 | **없음** — 159개 HTML의 컬러 이모지 **0개** (₩ ↗ ▾ ★ ☆ ✓ ① 텍스트 문자만) |
+| 둥근 글래스모피즘 | **없음** — `backdrop` 0건 · 0이 아닌 `border-radius` **0건**(전부 0px) |
+| 빛나는 글로우 섀도 | **없음** — Offset 하드 섀도만 (`6~8px 0 rgba(27,27,24,.08~.1)`) |
+| 색 띠 카드 · 똑같은 카드 격자 | **대신 인쇄물 문법** — 1px 먹 보더, 점선 구분선 `#D5CFC0`, 영수증 티켓·도장(`rotate(-1.2deg)`), 세일 레드 1색 |
 
 ---
 

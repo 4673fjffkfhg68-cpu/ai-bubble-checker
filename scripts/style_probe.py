@@ -194,7 +194,7 @@ def main() -> None:
         ("--ink-3", "#837E70", "흐린 글자(각주·메타)"),
         ("--hair", "#D5CFC0", "점선 구분선(연함)"),
         ("--hair-2", "#BDB6A5", "점선 구분선(진함)·placeholder"),
-        ("--red", "#C83E2B", "세일 레드 — 역전 판정·거품 주의 도장·링크 밑줄·h1 강조"),
+        ("--red", "#C83E2B", "세일 레드 — 역전 판정 배지(.fc-tag)·거품 주의 도장·링크 밑줄·h1 강조"),
         ("--red-tint", "#F4E0DA", "역전 강조 배경(연한 레드)"),
         ("--green", "#1D6B45", "검증 그린 — 근거 있음·1위 유지"),
         ("--green-tint", "#DCE8DE", "통과 강조 배경(연한 그린)"),
@@ -208,7 +208,7 @@ def main() -> None:
         + rgb_hex(d1280["body"]["background"])
         + "` · `body` color = `"
         + rgb_hex(d1280["body"]["color"])
-        + "` · `.fc-verdict--reversal` 좌측 띠 = `#C83E2B` · `.fc-verdict--keep` 좌측 띠 = `#1D6B45` · 링크 밑줄 = `#C83E2B`."
+        + "` · `.fc-verdict--reversal .fc-tag` 배경 = `#C83E2B` · `.fc-verdict--keep .fc-tag` 배경 = `#1D6B45` · 링크 밑줄 = `#C83E2B`."
     )
     lines.append("")
     lines.append("## 2. 글꼴 실측 — 크기(px) · 줄간격 · 자간 · 굵기")
@@ -250,7 +250,7 @@ def main() -> None:
     row("hero container", "`.wrap = min(1160px, 100% − 48px)`; ≤430px `100% − 34px` → 390px에서 356px, 320px에서 286px")
     row("fast-calc box", "1px 먹 보더 · 하드 섀도 `6px 6px 0 rgba(27,27,24,.08)` · `max-width: 980px`")
     row("fc-field box", "입력칸 1px 먹 보더 · radius 0")
-    row("fc-verdict", "결과 배너: 1px 먹 보더 + 좌측 6px 색 띠")
+    row("fc-verdict", "결과 배너: 1px 먹 보더 · 배지(.fc-tag) 배경색으로 판정 구분(색 띠 없음)")
     row("ticket", "측정표 티켓: 1px 먹 보더 · `22px 22px 18px` 여백 · 섀도 `8px 8px 0 rgba(27,27,24,.1)`")
     row("finding box", "발견 카드: 1px 먹 보더 · 섀도 `6px 6px 0 rgba(27,27,24,.08)`")
     row("inv card", "가격표 카드: 1px 먹 보더 · radius 0")

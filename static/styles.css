@@ -356,6 +356,17 @@ button {
   gap: 10px 12px;
   margin-top: 26px;
 }
+.hero-moment {
+  margin-top: 14px;
+  font-size: clamp(1rem, 1.35vw, 1.13rem);
+  line-height: 1.55;
+  color: var(--ink-2);
+  word-break: keep-all;
+}
+.hero-moment b {
+  color: var(--ink);
+  font-weight: 800;
+}
 
 /* ───────────────────────── 히어로 1줄 즉시 계산 (설명·측정표보다 먼저) ───────────────────────── */
 .hero-grid--after {
@@ -417,7 +428,6 @@ button {
   margin-top: 12px;
   max-width: 980px;
   border: 1px solid var(--ink);
-  border-left: 6px solid var(--ink);
   background: var(--paper-2);
   padding: 12px 14px 12px;
   font-size: clamp(1rem, 1.5vw, 1.18rem);
@@ -447,16 +457,24 @@ button {
   line-height: 1.55;
 }
 .fc-verdict--reversal {
-  border-left-color: var(--red);
+  color: var(--ink);
 }
 .fc-verdict--reversal .fc-tag {
   background: var(--red);
 }
-.fc-verdict--keep {
-  border-left-color: var(--green);
-}
 .fc-verdict--keep .fc-tag {
   background: var(--green);
+}
+.fc-return {
+  margin-top: 6px;
+  max-width: 980px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.fc-return b {
+  color: var(--ink);
 }
 .fc-foot {
   margin-top: 8px;
@@ -2288,27 +2306,28 @@ code {
   }
 }
 
-/* 이번 주 발견 */
+/* 이번 주 발견 — 카드 상자가 아니라 인쇄물 칼럼(상단 2px 먹 선 + 점선)으로 */
 .findings-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 30px 38px;
 }
 .finding {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  border: 1px solid var(--ink);
-  background: var(--paper-2);
-  padding: 18px 18px 14px;
-  box-shadow: 6px 6px 0 rgba(27, 27, 24, 0.08);
+  border: 0;
+  border-top: 2px solid var(--ink);
+  background: transparent;
+  padding: 14px 0 0;
+  box-shadow: none;
   min-width: 0;
 }
 .finding-head {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  border-bottom: 1px solid var(--ink);
+  border-bottom: 1px dashed var(--hair-2);
   padding-bottom: 8px;
 }
 .finding-no {
@@ -2931,8 +2950,8 @@ code {
     padding: 14px 12px 12px;
   }
   .finding {
-    padding: 14px 13px 12px;
-    box-shadow: 4px 4px 0 rgba(27, 27, 24, 0.08);
+    padding: 12px 0 0;
+    box-shadow: none;
   }
   .brand-text small {
     font-size: 9.5px;

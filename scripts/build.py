@@ -1833,7 +1833,8 @@ def fast_calc_section(snapshot: dict, derived: dict) -> str:
   </div>
 </form>
 <p class="fc-verdict fc-verdict--neutral" id="fc-verdict" role="status" aria-live="polite"><span class="fc-tag">바로 계산</span>카테고리를 고르고 <b>1위 가격</b>과 <b>후보 가격</b>을 넣으면 여기에 즉시 판정이 나옵니다.<small>예: 장난감 — 레고 59,000원 vs 3위 피셔프라이스 29,000원 → 가성비 역전.</small></p>
-<p class="fc-foot"><button type="button" class="linkbtn" id="fc-example">예시 채우기 — 레고 59,000원 vs 피셔프라이스 29,000원</button> · 손익분기 = 1위 가격 × 후보 점수 ÷ 1위 점수 · 점수 1점당 가격 = 가격 ÷ GenRank.com 점수 · 입력값은 이 브라우저에만 저장 · <a href="#calc">2~5위 전체 계산기 ↓</a></p>"""
+<p class="fc-foot"><button type="button" class="linkbtn" id="fc-example">예시 채우기 — 레고 59,000원 vs 피셔프라이스 29,000원</button> · 손익분기 = 1위 가격 × 후보 점수 ÷ 1위 점수 · 점수 1점당 가격 = 가격 ÷ GenRank.com 점수 · 입력값은 이 브라우저에만 저장 · <a href="#calc">2~5위 전체 계산기 ↓</a></p>
+<p class="fc-return">다음 측정 주 <b>2026-53 주 (2026-12-27)</b>에 1위가 바뀌었는지 다시 확인하세요 — <a href="#my">내 판독 기록 · 찜한 카테고리 · 캘린더(.ics)</a></p>"""
 
 
 def quick_calc_section(snapshot: dict, derived: dict) -> str:
@@ -2085,10 +2086,11 @@ def home_page(snapshot: dict, derived: dict, questions_by_slug: dict, findings: 
   <section class="hero hero--fast wrap" id="top">
     <p class="kicker">장바구니에 넣기 전 30초 · GenRank.com <span class="nowrap">{esc(snapshot.get('week_label'))}</span></p>
     <h1 style="margin-top:16px;">AI 추천 1위가 밀리는<br><span class="hl">가격표, 내 가격으로 30초</span></h1>
+    <p class="hero-moment">내일 아이 생일 선물을 <b>결제하기 전날 밤</b>, <b>레고 59,000원 vs 피셔프라이스 29,000원</b>을 붙여 보는 계산기</p>
     {fast_calc_section(snapshot, derived)}
     <div class="hero-grid hero-grid--after">
       <div>
-        <p class="hero-lead">GenRank.com은 {esc(surface_names or 'AI 6곳')} 같은 AI 서비스 {len(surfaces) or 6}곳에 매주 같은 질문을 하고, 답변에 나온 브랜드를 세어 순위를 냅니다. 이 계산기는 <strong>AI 1위와 2~5위의 점수</strong>에 <strong>내 장바구니 가격</strong>을 붙여, 1위가 2~5위에게 역전되는 가격을 계산합니다. 예: 내일 아이 생일 선물 결제 전날 밤, 레고 59,000원 vs 피셔프라이스 29,000원.</p>
+        <p class="hero-lead">GenRank.com은 {esc(surface_names or 'AI 6곳')} 같은 AI 서비스 {len(surfaces) or 6}곳에 매주 같은 질문을 하고, 답변에 나온 브랜드를 세어 순위를 냅니다. 이 계산기는 <strong>AI 1위와 2~5위의 점수</strong>에 <strong>내 장바구니 가격</strong>을 붙여, 1위가 2~5위에게 역전되는 가격을 계산합니다.</p>
         <div class="hero-cta">
           <a class="btn btn--solid" href="#calc">2~5위 전체 계산기 ↓</a>
           <a class="btn" href="#findings">이번 주 발견 ↓</a>
