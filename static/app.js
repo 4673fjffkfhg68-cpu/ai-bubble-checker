@@ -316,6 +316,12 @@
     );
     renderRecords();
   }
+  function updateRecCount() {
+    var n = getRecords().length;
+    $$(".fc-act-count").forEach(function (el) {
+      el.textContent = "내 판독 기록 " + n + "건";
+    });
+  }
   function recordTimeText(rec) {
     var list = [];
     if (rec.unit) list.push(rec.unit);
@@ -1070,46 +1076,6 @@
         renderBudget();
       });
     }
-    var budSaveBtn = document.getElementById("bud-save");
-    if (budSaveBtn) {
-      budSaveBtn.addEventListener("click", function () {
-        var cat = qcat();
-        if (!cat) return;
-        var note = document.getElementById("bud-note");
-        if (budAmount === null || budAmount === undefined || budAmount <= 0) {
-          setNote(note, "예산을 먼저 넣어 주세요.", 2600);
-          return;
-        }
-        var v = document.getElementById("bud-verdict");
-        var tone = "budget";
-        if (v && v.className.indexOf("reversal") >= 0) tone = "reversal";
-        else if (v && v.className.indexOf("keep") >= 0) tone = "keep";
-        var names = {};
-        (cat.rankings || []).forEach(function (r) {
-          names[String(r.rank)] = r.name;
-        });
-        var r1 = (cat.rankings || [])[0] || null;
-        var extra = r1 ? "1위 " + r1.name + " " + wpsText(r1.score, budAmount) + "/점 기준" : "";
-        var ok = saveRecord({
-          id: "b" + Date.now() + "-" + Math.floor(Math.random() * 1000),
-          ts: Date.now(),
-          mode: "budget",
-          budget: budAmount,
-          extra: extra,
-          cat: cat.key,
-          catName: cat.name,
-          href: cat.href,
-          unit: cat.unit || "가격",
-          names: names,
-          prices: { "1": qPrices["1"], "2": qPrices["2"], "3": qPrices["3"], "4": qPrices["4"], "5": qPrices["5"] },
-          verdict: verdictTextOf(v),
-          tone: tone,
-        });
-        setNote(note, ok ? "② 내 판독 기록에 저장했습니다 (총 " + getRecords().length + "건)." : "저장소에 저장하지 못했습니다.", 3200);
-        var recEl = document.getElementById("my-records");
-        if (recEl && recEl.scrollIntoView) recEl.scrollIntoView({ block: "center" });
-      });
-    }
     $$("[data-fcprice]").forEach(function (inp) {
       inp.addEventListener("input", function () {
         qFormatInput(inp);
@@ -1250,6 +1216,199 @@
         });
       });
     }
+
+    /* ── 결과 배너 바로 아래 3버튼: 다른 후보 비교 · 내 판독 기록 저장 · 판정 요약 복사 ── */
+    function currentBaseUrl() {
+      return (window.location.origin + window.location.pathname).replace(/index\.html$/, "");
+    }
+    function verdictParts(el) {
+      var out = { tag: "", main: "", sub: "" };
+      if (!el) return out;
+      Array.prototype.forEach.call(el.childNodes, function (n) {
+        var t = (n.textContent || "").replace(/\s+/g, " ").trim();
+        if (!t) return;
+        if (n.nodeType === 1 && n.className && String(n.className).indexOf("fc-tag") >= 0) out.tag = t;
+        else if (n.nodeType === 1 && n.tagName === "SMALL") out.sub = t;
+        else out.main = out.main ? out.main + " " + t : t;
+      });
+      return out;
+    }
+    function fastCopyLines() {
+      var cat = qcat();
+      var v = verdictParts(document.getElementById("fc-verdict"));
+      var lines = [];
+      lines.push("[" + cat.no + " " + cat.name + "] " + (v.tag ? v.tag + " — " : "") + v.main);
+      lines.push((v.sub ? v.sub + " · " : "") + "GenRank.com " + (QUICK.weekLabel || "") + " 측정 · 출처: GenRank.com");
+      lines.push(currentBaseUrl() + "#top");
+      return lines.join("\n");
+    }
+    function budgetCopyLines() {
+      var cat = qcat();
+      var v = verdictParts(document.getElementById("bud-verdict"));
+      var lines = [];
+      lines.push(
+        "[" + cat.no + " " + cat.name + " · 내 예산 " + (budAmount ? formatWon(budAmount) + "원" : "—") + "] " + (v.tag ? v.tag + " — " : "") + v.main
+      );
+      lines.push((v.sub ? v.sub + " · " : "") + "GenRank.com " + (QUICK.weekLabel || "") + " 측정 · 출처: GenRank.com");
+      lines.push(currentBaseUrl() + "#top");
+      return lines.join("\n");
+    }
+    function flashAct(btn, text) {
+      if (!btn) return;
+      if (!btn.getAttribute("data-fc-label")) btn.setAttribute("data-fc-label", btn.textContent);
+      btn.textContent = text;
+      btn.classList.add("is-done");
+      window.setTimeout(function () {
+        btn.textContent = btn.getAttribute("data-fc-label") || btn.textContent;
+        btn.classList.remove("is-done");
+      }, 1800);
+    }
+    function setActNote(el, text, tone, ms) {
+      if (!el) return;
+      el.textContent = text;
+      el.className = "fc-act-note" + (tone ? " is-" + tone : "");
+      if (ms) {
+        window.setTimeout(function () {
+          if (el.textContent === text) {
+            el.textContent = "";
+            el.className = "fc-act-note";
+          }
+        }, ms);
+      }
+    }
+    function goCompare() {
+      var calc = document.getElementById("calc");
+      var target = null;
+      [2, 3, 4, 5].forEach(function (k) {
+        if (target) return;
+        var el = document.getElementById("qc-p" + k);
+        if (el && !el.value) target = el;
+      });
+      if (!target) {
+        var p1 = document.getElementById("qc-p1");
+        if (p1 && !p1.value) target = p1;
+      }
+      if (!target) target = document.getElementById("qc-cat");
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (calc) {
+        calc.classList.add("is-target");
+        window.setTimeout(function () {
+          calc.classList.remove("is-target");
+        }, 1800);
+      }
+      if (target && target.scrollIntoView) target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      if (target && target.focus) {
+        try {
+          target.focus({ preventScroll: true });
+        } catch (e) {
+          target.focus();
+        }
+      }
+      setNote(document.getElementById("qc-note"), "2~5위 후보의 장바구니 가격을 넣어 비교해 보세요.", 3200);
+    }
+    function saveFast(kind, btn, noteEl) {
+      var cat = qcat();
+      if (!cat) return;
+      if (kind === "budget") {
+        if (budAmount === null || budAmount === undefined || budAmount <= 0) {
+          setActNote(noteEl, "예산을 먼저 넣어 주세요.", "warn", 2600);
+          return;
+        }
+        var bv = document.getElementById("bud-verdict");
+        var bTone = "budget";
+        if (bv && bv.className.indexOf("reversal") >= 0) bTone = "reversal";
+        else if (bv && bv.className.indexOf("keep") >= 0) bTone = "keep";
+        var bNames = {};
+        (cat.rankings || []).forEach(function (r) {
+          bNames[String(r.rank)] = r.name;
+        });
+        var bR1 = (cat.rankings || [])[0] || null;
+        var bExtra = bR1 ? "1위 " + bR1.name + " " + wpsText(bR1.score, budAmount) + "/점 기준" : "";
+        var bOk = saveRecord({
+          id: "b" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          ts: Date.now(),
+          mode: "budget",
+          budget: budAmount,
+          extra: bExtra,
+          cat: cat.key,
+          catName: cat.name,
+          href: cat.href,
+          unit: cat.unit || "가격",
+          names: bNames,
+          prices: { "1": qPrices["1"], "2": qPrices["2"], "3": qPrices["3"], "4": qPrices["4"], "5": qPrices["5"] },
+          verdict: verdictTextOf(bv),
+          tone: bTone,
+        });
+        if (bOk) {
+          flashAct(btn, "저장됨 ✓");
+          setActNote(noteEl, "내 판독 기록에 저장했습니다 · 총 " + getRecords().length + "건", "ok", 3200);
+        } else setActNote(noteEl, "저장소에 저장하지 못했습니다.", "warn", 3200);
+        updateRecCount();
+        return;
+      }
+      var any = ["1", "2", "3", "4", "5"].some(function (k) {
+        return qPrices[k] !== null && qPrices[k] !== undefined;
+      });
+      if (!any) {
+        setActNote(noteEl, "1위 가격을 먼저 넣으면 저장됩니다.", "warn", 2600);
+        return;
+      }
+      var fv = document.getElementById("fc-verdict");
+      var fTone = "single";
+      if (fv && fv.className.indexOf("reversal") >= 0) fTone = "reversal";
+      else if (fv && fv.className.indexOf("keep") >= 0) fTone = "keep";
+      var fNames = {};
+      (cat.rankings || []).forEach(function (r) {
+        fNames[String(r.rank)] = r.name;
+      });
+      var fOk = saveRecord({
+        id: "f" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+        ts: Date.now(),
+        mode: "fast",
+        cat: cat.key,
+        catName: cat.name,
+        href: cat.href,
+        unit: cat.unit || "가격",
+        names: fNames,
+        prices: { "1": qPrices["1"], "2": qPrices["2"], "3": qPrices["3"], "4": qPrices["4"], "5": qPrices["5"] },
+        verdict: verdictTextOf(fv),
+        tone: fTone,
+      });
+      if (fOk) {
+        flashAct(btn, "저장됨 ✓");
+        setActNote(noteEl, "내 판독 기록에 저장했습니다 · 총 " + getRecords().length + "건", "ok", 3200);
+      } else setActNote(noteEl, "저장소에 저장하지 못했습니다.", "warn", 3200);
+      updateRecCount();
+    }
+    function copyFast(kind, btn, noteEl) {
+      var text = kind === "budget" ? budgetCopyLines() : fastCopyLines();
+      copyText(text, function (ok) {
+        if (ok) {
+          flashAct(btn, "복사됨 ✓");
+          setActNote(noteEl, "복사됨 — 판정 2줄과 링크를 클립보드에 복사했습니다.", "ok", 2800);
+        } else {
+          setActNote(noteEl, "복사가 막혔습니다. 판정 문구를 직접 선택해 복사해 주세요.", "warn", 3200);
+        }
+      });
+    }
+    function wireAct(prefix, kind) {
+      var compareBtn = document.getElementById(prefix + "-act-compare");
+      var saveActBtn = document.getElementById(prefix + "-act-save");
+      var copyActBtn = document.getElementById(prefix + "-act-copy");
+      var noteEl = document.getElementById(prefix + "-act-note");
+      if (compareBtn) compareBtn.addEventListener("click", goCompare);
+      if (saveActBtn)
+        saveActBtn.addEventListener("click", function () {
+          saveFast(kind, saveActBtn, noteEl);
+        });
+      if (copyActBtn)
+        copyActBtn.addEventListener("click", function () {
+          copyFast(kind, copyActBtn, noteEl);
+        });
+    }
+    wireAct("fc", "price");
+    wireAct("bud", "budget");
+    updateRecCount();
   }
   initQuick();
 
@@ -1364,6 +1523,7 @@
         deleteRecord(btn.getAttribute("data-rec-del"));
       });
     });
+    updateRecCount();
   }
 
   function renderBookmarks() {

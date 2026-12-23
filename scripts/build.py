@@ -1593,7 +1593,7 @@ def finding_cards_home(f: dict) -> list:
     return cards
 
 
-# ───────────────────────── AI 교차 대역전 발견 3선 (스냅샷에서 자동 계산) ─────────────────────────
+# ───────────────────────── 조건 대역전 발견 3선 (스냅샷에서 자동 계산) ─────────────────────────
 
 CROSS_INCL_FLOOR = 0.10  # 질문별 1순위 판정에 쓰는 4주 포함률 하한
 
@@ -1649,8 +1649,31 @@ def _model_mentions(row: dict, model_id: str) -> tuple:
     return 0, 0
 
 
+def _first_place(row: dict) -> tuple:
+    """그 질문에서 이 브랜드가 '1순위로 불린' 응답 수와 전체 응답 수.
+
+    API는 응답별 순위를 주지 않고 모델별 평균 순위(models[].mean_rank)만 공개하므로,
+    평균 순위가 정확히 1.00인 항목의 mentions를 1순위 응답으로 센다(확인 가능한 최소값).
+    전체 응답 수 = models[].trials 합.
+    """
+    ms = row.get("models") or []
+    trials = sum(int(m.get("trials") or 0) for m in ms)
+    first = sum(
+        int(m.get("mentions") or 0)
+        for m in ms
+        if m.get("mean_rank") is not None and abs(float(m["mean_rank"]) - 1.0) < 1e-9
+    )
+    return first, trials
+
+
+def _mentions_trials(row: dict) -> tuple:
+    """이 질문에서 이 브랜드가 언급된 응답 수(mentions 합)와 전체 응답 수(trials 합)."""
+    ms = row.get("models") or []
+    return sum(int(m.get("mentions") or 0) for m in ms), sum(int(m.get("trials") or 0) for m in ms)
+
+
 def compute_cross(snapshot: dict) -> dict:
-    """스냅샷만으로 'AI 교차 대역전' 3가지를 찾는다. 숫자는 전부 빌드 때 계산한다."""
+    """스냅샷만으로 '조건 대역전' 3가지를 찾는다. 숫자는 전부 빌드 때 계산한다."""
     cats = snapshot["categories"]
     surfaces = snapshot.get("ai_surfaces") or []
     off = [
@@ -1666,7 +1689,7 @@ def compute_cross(snapshot: dict) -> dict:
     q_total = 0
     q_cat1_first = 0
     cat_best = None
-    engine_best = None
+    first_best = None
     freq_best = None
 
     for cat in cats:
@@ -1695,38 +1718,32 @@ def compute_cross(snapshot: dict) -> dict:
             }
             qrows.append(qrow)
 
-            # ── ② AI 엔진별 1순위 ──
-            by_model = {}
-            for r in rows:
-                for m in r["models"]:
-                    by_model.setdefault(m.get("model_id"), []).append(
-                        dict(m, brand=r["name"], brand_url=r["url"], brand_rank=r["rank"])
-                    )
-            picks = []
-            for s in off:
-                p = _model_pick(by_model, s["model_id"])
-                picks.append({"model": s, "pick": p})
-            picked = [p for p in picks if p["pick"]]
-            distinct = {}
-            for p in picked:
-                b = p["pick"]["row"]["brand"]
-                distinct.setdefault(b, []).append(p["model"])
-            if len(picked) == len(off) and len(distinct) >= 2:
-                ties = sum(1 for p in picked if p["pick"]["tied"])
-                cat1 = next((r for r in rows if r.get("rank") == 1), None)
-                cat1_models = len(distinct.get(cat1["name"], [])) if cat1 else 0
-                score = (len(distinct), -ties, -cat1_models)
-                if engine_best is None or score > engine_best["score"]:
-                    engine_best = {
-                        "score": score,
-                        "cat": cat,
-                        "q": qrow,
-                        "picks": picks,
-                        "distinct": distinct,
-                        "ties": ties,
-                        "cat1": cat1,
-                        "cat1_models": cat1_models,
-                    }
+            # ── ② 1순위 생존율 — 카테고리 전체 1위가 이 질문의 응답에서 1순위로 불린 비율 ──
+            # 자동 선택 조건: 카테고리의 대표 질문(‘가장 …’)이고 · 전체 1위가 그 질문의 1순위가 아니며 ·
+            # 포함률 ≥ 30%인데 평균 순위 ≥ 5위로 밀리고 · 질문별 1순위가 카테고리 3위 안의 브랜드인 곳 중 포함률 최대.
+            cat1row = next((r for r in rows if r.get("rank") == 1), None)
+            if (
+                "가장" in (q.get("text") or "")
+                and cat1row
+                and cat1row.get("mean") is not None
+                and cat1row is not winner
+                and (winner.get("rank") or 99) <= 3
+                and (cat1row.get("incl") or 0) >= 0.30
+                and cat1row["mean"] >= 5.0
+            ):
+                f_first, f_trials = _first_place(cat1row)
+                if f_trials:
+                    score = (round(cat1row.get("incl") or 0, 4), round(cat1row["mean"], 2))
+                    if first_best is None or score > first_best["score"]:
+                        first_best = {
+                            "score": score,
+                            "cat": cat,
+                            "q": qrow,
+                            "cat1row": cat1row,
+                            "winner": winner,
+                            "first": f_first,
+                            "trials": f_trials,
+                        }
 
             # ── ③ 포함률 1위 ↔ 평균 순위 1위 역전 ──
             if len(valid) >= 2:
@@ -1818,15 +1835,8 @@ def compute_cross(snapshot: dict) -> dict:
             cq = contrast["q"]
             r1 = contrast["r1"]
             w = contrast["winner"]
-            zero = []
-            full = []
-            for s in off:
-                m1, t1 = _model_mentions(r1, s["model_id"])
-                mw, tw = _model_mentions(w, s["model_id"])
-                if m1 == 0:
-                    zero.append(s["name"])
-                if tw > 0 and mw >= tw:
-                    full.append(s["name"])
+            m1, t1 = _mentions_trials(r1)
+            mw, tw = _mentions_trials(w)
             rows_html.append(
                 f'<li class="x-hot"><span class="x-rank">대조 질문</span> '
                 f'<b><a class="f-brandlink" href="{esc(w["url"])}" rel="noopener">{esc(w["name"])}</a></b> ({w.get("rank")}위) '
@@ -1835,10 +1845,10 @@ def compute_cross(snapshot: dict) -> dict:
                 f'<span class="f-links">{_ext_link("질문", cq["url"])}{_ext_link("1위", r1["url"])}{_ext_link("대안", w["url"])}</span></li>'
             )
             body += (
-                f" 가장 크게 뒤집힌 질문은 ‘{esc(cq['text'])}’ — 전체 1위 {esc(r1['name'])}는 포함률 {pct(r1.get('incl'))}%·평균 "
-                f"{_mean2(r1.get('mean'))}위로 떨어졌고, AI {len(off)}곳 중 {len(zero)}곳({', '.join(zero)})은 4번의 답변에서 이 브랜드를 "
-                f"한 번도 부르지 않았습니다. 반면 전체 {w.get('rank')}위 {esc(w['name'])}는 포함률 {pct(w.get('incl'))}%·평균 "
-                f"{_mean2(w.get('mean'))}위로, AI {len(off)}곳 중 {len(full)}곳이 4번 중 4번 언급했습니다."
+                f" 가장 크게 뒤집힌 질문은 ‘{esc(cq['text'])}’ — 전체 1위 {esc(r1['name'])}({fmt_score(cat_scores.get(1, {}).get('score'))}점)는 이 질문의 전체 응답 "
+                f"{t1}개 중 {m1}개({pct(r1.get('incl'))}%)에서만 불렸고, 불릴 때의 평균 순위는 {_mean2(r1.get('mean'))}위로 떨어졌습니다. "
+                f"반면 전체 {w.get('rank')}위 {esc(w['name'])}는 전체 응답 {tw}개 중 {mw}개({pct(w.get('incl'))}%)에서 불렸고 평균 순위는 "
+                f"{_mean2(w.get('mean'))}위였습니다."
             )
             links += [("GenRank 질문 ‘" + cq["text"] + "’", cq["url"]), ("1위 개요", r1["url"]), ("대안 개요", w["url"])]
         links.append(("GenRank 카테고리", cat.get("url")))
@@ -1865,73 +1875,78 @@ def compute_cross(snapshot: dict) -> dict:
             }
         )
 
-    # ── ② AI 엔진 교차 ──
-    if engine_best:
-        cat = engine_best["cat"]
-        q = engine_best["q"]
-        picks = engine_best["picks"]
-        distinct = engine_best["distinct"]
+    # ── ② 1순위 생존율 ──
+    if first_best:
+        cat = first_best["cat"]
+        q = first_best["q"]
+        cat1 = first_best["cat1row"]
+        winner = first_best["winner"]
+        first_n = first_best["first"]
+        trials = first_best["trials"]
+        rate = first_n / trials if trials else 0.0
         rk = cat.get("rankings", [])
-        r1 = rk[0] if rk else None
-        r2 = rk[1] if len(rk) > 1 else None
-        gap = ((float(r1["score"]) - float(r2["score"])) / float(r1["score"]) * 100.0) if r1 and r2 and r1["score"] else 0.0
+        rk_map = {r["name"]: r for r in rk}
+        r1rk = rk_map.get(cat1["name"], {})
+        rwrk = rk_map.get(winner["name"], {})
 
         rows_html = []
-        for p in picks:
-            s = p["model"]
-            pk = p["pick"]
-            if not pk:
-                continue
-            m = pk["row"]
-            tie_txt = " · 공동" if pk["tied"] else ""
-            rows_html.append(
-                f'<li><span class="x-rank">{esc(s["name"])}</span> '
-                f'<span class="f-arrow">가중치 {round(s["weight"] * 100)}% →</span> '
-                f'<b><a class="f-brandlink" href="{esc(m["brand_url"])}" rel="noopener">{esc(m["brand"])}</a></b> '
-                f'<span class="x-stat num">평균 {_mean2(m.get("mean_rank"))}위{tie_txt} · {m.get("mentions")}/{m.get("trials")}회 언급</span> '
-                f'<span class="f-links">{_ext_link("브랜드", m["brand_url"])}{_ext_link("질문", q["url"])}</span></li>'
-            )
-        # 같은 회사(provider)의 두 서비스가 서로 다른 브랜드를 1순위로 불렀는지
-        by_prov = {}
-        for p in picks:
-            if p["pick"]:
-                by_prov.setdefault(p["model"]["provider"], set()).add(p["pick"]["row"]["brand"])
-        split_prov = [pv for pv, bs in by_prov.items() if pv and len(bs) >= 2]
-
-        body = (
-            f"GenRank.com은 AI {len(off)}곳의 답을 가중 합산해 카테고리 순위를 냅니다 — {esc(cat['name'])} 전체 1위 "
-            f"{esc(r1['name'])} {fmt_score(r1['score'])}점, 2위 {esc(r2['name'])} {fmt_score(r2['score'])}점({pct_pts(gap)}% 차). "
-            f"그런데 같은 질문 ‘{esc(q['text'])}’에서 각 AI가 가장 앞선 순위로 부른 브랜드는 {len(distinct)}개로 갈렸습니다: "
-            + ", ".join(
-                f"{esc(b)} — {'·'.join(esc(m['name']) for m in ms)}" for b, ms in distinct.items()
-            )
-            + f". 전체 1위 {esc(engine_best['cat1']['name'] if engine_best['cat1'] else '')}를 1순위로 부른 AI는 {len(off)}곳 중 "
-            f"{engine_best['cat1_models']}곳뿐입니다."
-            + (
-                f" 같은 {esc(split_prov[0])}의 두 서비스도 서로 다른 브랜드를 1순위로 꼽았습니다."
-                if split_prov
-                else ""
-            )
+        order = sorted(
+            [r for r in q["rows"] if r.get("mean") is not None],
+            key=lambda r: (r.get("rank") or 99),
         )
+        for r in order[:5]:
+            fn, tr = _first_place(r)
+            fr = (fn / tr * 100.0) if tr else 0.0
+            hot = ' class="x-hot"' if (r.get("rank") == 1 or r["name"] == winner["name"]) else ""
+            badge = "전체 1위" if r.get("rank") == 1 else ("질문 1순위" if r["name"] == winner["name"] else f"전체 {r.get('rank')}위")
+            rows_html.append(
+                f'<li{hot}><span class="x-rank">{esc(badge)}</span> '
+                f'<b><a class="f-brandlink" href="{esc(r["url"])}" rel="noopener">{esc(r["name"])}</a></b> '
+                f'<span class="f-arrow">{fmt_score(rk_map.get(r["name"], {}).get("score"))}점 · 포함률 {pct(r.get("incl"))}% · 평균 {_mean2(r.get("mean"))}위</span> '
+                f'<span class="x-stat num">1순위로 불린 응답 {fn}/{tr} ({fr:.1f}%)</span> '
+                f'<span class="f-links">{_ext_link("질문", q["url"])}{_ext_link("브랜드", r["url"])}</span></li>'
+            )
+
+        m1, t1 = _mentions_trials(cat1)
+        body = (
+            f"{esc(cat['name'])} 카테고리 전체 1위 {esc(cat1['name'])}({fmt_score(r1rk.get('score'))}점)는 "
+            f"‘{esc(q['text'])}’ 질문의 전체 응답 {trials}개 가운데 {m1}개({pct(cat1.get('incl'))}%)에서 불렸지만, "
+            f"1순위로 불린 응답은 {first_n}개({pct(rate)}%)뿐이고 불릴 때의 평균 순위는 {_mean2(cat1.get('mean'))}위입니다. "
+            f"같은 질문의 질문별 1순위(4주 포함률 10% 이상 중 평균 순위가 가장 낮은 브랜드)는 카테고리 {winner.get('rank')}위 "
+            f"{esc(winner['name'])}({fmt_score(rwrk.get('score'))}점 · 포함률 {pct(winner.get('incl'))}% · 평균 {_mean2(winner.get('mean'))}위)입니다."
+        )
+        if len(rk) > 1 and rk[0].get("score") and rk[1].get("score"):
+            gap = (float(rk[0]["score"]) - float(rk[1]["score"])) / float(rk[0]["score"]) * 100.0
+            r2 = rk[1]
+            r2row = next((r for r in q["rows"] if r["name"] == r2["name"]), None)
+            if r2row is not None and r2row.get("mean") is not None:
+                f2, t2 = _first_place(r2row)
+                body += (
+                    f" 2위 {esc(r2['name'])}({fmt_score(r2['score'])}점)와는 점수 차 {pct_pts(gap)}%인데도 "
+                    f"이 질문에서 1순위로 불린 응답은 {f2}개(전체 {t2}개 중 {(f2 / t2 * 100.0 if t2 else 0):.1f}%)입니다."
+                )
         cards.append(
             {
                 "no": "02",
                 "anchor": "cross-02",
-                "tag": "AI 엔진 교차 — 같은 질문, AI 6곳이 서로 다른 1순위",
-                "figure": str(len(distinct)),
-                "unit": f"개 브랜드 — AI {len(off)}곳의 1순위",
-                "title": f"‘{esc(q['text'])}’ 질문 하나에 AI {len(off)}곳이 서로 다른 {len(distinct)}개 브랜드를 1순위로 꼽았다",
+                "tag": "1순위 생존율 — 전체 1위가 1순위로 불린 비율",
+                "figure": f"{rate * 100:.1f}%",
+                "unit": f"전체 응답 {trials}개 중 {first_n}개 — 전체 1위가 1순위로 불린 비율",
+                "title": (
+                    f"‘{esc(q['text'])}’ 전체 응답 {trials}개 중 카테고리 전체 1위 {esc(cat1['name'])}"
+                    f"({fmt_score(r1rk.get('score'))}점)가 1순위로 불린 응답은 {first_n}개({pct(rate)}%)뿐이다"
+                ),
                 "rows": "".join(rows_html),
                 "body": body,
                 "formula": (
-                    "AI별 1순위 = 그 모델이 이 질문의 4번 답변에서 언급한 브랜드 중 평균 순위(models[].mean_rank)가 가장 낮은 브랜드"
-                    " (동률은 언급 횟수가 많은 쪽) · 가중치 = /api/v2/models 의 ai_surfaces[].weight(합 1.00) · "
-                    "언급 = models[].mentions / models[].trials"
+                    "전체 응답 = 이 질문 models[].trials 합 · 1순위로 불린 응답 = models[].mean_rank가 1.00인 항목의 mentions 합 "
+                    "(API는 모델별 평균 순위만 공개하므로 평균 1.00인 항목만 셈 = 확인 가능한 최소값) · "
+                    "포함률 = mentions ÷ trials · 평균 순위 = mean_rank · 질문별 1순위 = 4주 포함률 ≥ 10% 중 평균 순위 최소"
                 ),
                 "links": [
                     ("GenRank 질문 ‘" + q["text"] + "’", q["url"]),
-                    ("1위 " + r1["name"], r1["url"]),
-                    ("2위 " + r2["name"], r2["url"]),
+                    ("1위 " + cat1["name"], cat1["url"]),
+                    ("질문 1순위 " + winner["name"], winner["url"]),
                     ("카테고리", cat.get("url")),
                 ],
             }
@@ -1986,7 +2001,7 @@ def compute_cross(snapshot: dict) -> dict:
             {
                 "no": "03",
                 "anchor": "cross-03",
-                "tag": "포함률 ↔ 평균 순위 교차 — 많이 부른 쪽이 더 앞은 아니다",
+                "tag": "포함률 ↔ 평균 순위 역전 — 많이 부른 쪽이 더 앞은 아니다",
                 "figure": f"{mean_gap:.2f}",
                 "unit": f"위 — 더 자주 불린 {a['name']} 쪽이 {b['name']}에 밀림",
                 "title": (
@@ -2018,7 +2033,7 @@ def compute_cross(snapshot: dict) -> dict:
 
 
 def cross_section(snapshot: dict, cross: dict) -> str:
-    """홈 최상단 「AI 교차 대역전 발견 3선」 섹션."""
+    """홈 최상단 「조건 대역전 발견 3선」 섹션."""
     if not cross or not cross.get("cards"):
         return ""
     cards = cross["cards"]
@@ -2026,18 +2041,18 @@ def cross_section(snapshot: dict, cross: dict) -> str:
     first = cross.get("q_cat1_first") or 0
     others = max(0, total - first)
     lead = (
-        f"스냅샷에서 빌드 때마다 자동으로 찾은 <strong>AI 교차 대역전 3선</strong>입니다. 데이터가 있는 질문 {total}개 중 "
+        f"스냅샷에서 빌드 때마다 자동으로 찾은 <strong>조건 대역전 3선</strong>입니다. 데이터가 있는 질문 {total}개 중 "
         f"카테고리 전체 1위 브랜드가 그 질문의 1순위인 곳은 <strong>{first}곳({first / total * 100:.1f}%)</strong>뿐이고, "
         f"<strong>{others}곳({others / total * 100:.1f}%)</strong>에서는 다른 브랜드가 1순위였습니다. "
         f"카드마다 실측 수치 · 계산식 · GenRank.com 원본 링크를 붙였습니다."
         if total
-        else "스냅샷에서 빌드 때마다 자동으로 찾은 AI 교차 대역전 3선입니다."
+        else "스냅샷에서 빌드 때마다 자동으로 찾은 조건 대역전 3선입니다."
     )
     return findings_section(
         cards,
         0,
-        heading="AI 교차 대역전 발견 3선 — 질문 조건 · AI 엔진 · 포함률이 서로 어긋나는 지점",
-        kicker="홈 최상단 — 검색으로는 알기 어려운, GenRank.com 데이터를 교차해야 보이는 사실",
+        heading="조건 대역전 발견 3선 — 질문 조건 · 1순위 생존율 · 포함률↔평균 순위가 서로 어긋나는 지점",
+        kicker="홈 최상단 — 검색으로는 알기 어려운, GenRank.com 데이터를 계산해야 보이는 사실",
         lead=lead,
         anchor="cross",
     )
@@ -2293,6 +2308,13 @@ def fast_calc_section(snapshot: dict, derived: dict) -> str:
   </div>
 </form>
 <p class="fc-verdict fc-verdict--neutral" id="fc-verdict" role="status" aria-live="polite"><span class="fc-tag">바로 계산</span>카테고리를 고르고 <b>1위 가격</b>과 <b>후보 가격</b>을 넣으면 여기에 즉시 판정이 나옵니다.<small>예: 장난감 — 레고 59,000원 vs 3위 피셔프라이스 29,000원 → 가성비 역전.</small></p>
+<div class="fc-actions" id="fc-actions" role="group" aria-label="판정 뒤 바로 할 일 — 다른 후보 비교 · 내 판독 기록 저장 · 판정 요약 복사">
+  <button type="button" class="btn fc-act" id="fc-act-compare">다른 후보 비교</button>
+  <button type="button" class="btn fc-act" id="fc-act-save">내 판독 기록 저장</button>
+  <button type="button" class="btn fc-act" id="fc-act-copy">판정 요약 복사</button>
+  <span class="fc-act-note" id="fc-act-note" role="status" aria-live="polite"></span>
+  <span class="fc-act-count num" id="fc-rec-count">내 판독 기록 0건</span>
+</div>
 <p class="fc-foot"><button type="button" class="linkbtn" id="fc-example">예시 채우기 — 레고 59,000원 vs 피셔프라이스 29,000원</button> · 손익분기 = 1위 가격 × 후보 점수 ÷ 1위 점수 · 점수 1점당 가격 = 가격 ÷ GenRank.com 점수 · 입력값은 이 브라우저에만 저장 · <a href="#calc">2~5위 전체 계산기 ↓</a></p>
 </div>
 <div class="fc-panel" id="fc-panel-budget" role="tabpanel" aria-labelledby="fc-tab-budget" hidden>
@@ -2310,8 +2332,15 @@ def fast_calc_section(snapshot: dict, derived: dict) -> str:
   </div>
 </form>
 <p class="fc-verdict fc-verdict--neutral" id="bud-verdict" role="status" aria-live="polite"><span class="fc-tag">내 예산 모드</span>예산을 넣으면 <b>예산 이하로 살 수 있는 1~5위 후보</b>와 <b>손익분기 기준 최고 점수 대안</b>이 여기에 바로 나옵니다.<small>예: 예산 50,000원 · 1위 59,000원은 예산 초과 → 3위 피셔프라이스 29,000원이 예산 안 최고 점수 · 점수당 330원 vs 1위 491원 → 점수당 161원 더 유리.</small></p>
+<div class="fc-actions" id="bud-actions" role="group" aria-label="예산 판정 뒤 바로 할 일 — 다른 후보 비교 · 내 판독 기록 저장 · 판정 요약 복사">
+  <button type="button" class="btn fc-act" id="bud-act-compare">다른 후보 비교</button>
+  <button type="button" class="btn fc-act" id="bud-act-save">내 판독 기록 저장</button>
+  <button type="button" class="btn fc-act" id="bud-act-copy">판정 요약 복사</button>
+  <span class="fc-act-note" id="bud-act-note" role="status" aria-live="polite"></span>
+  <span class="fc-act-count num" id="bud-rec-count">내 판독 기록 0건</span>
+</div>
 <ol class="bud-map" id="bud-map" aria-label="예산 50,000원 기준 손익분기 지도 (01 장난감)"><li class="bud-map-head">예산 50,000원을 1위 가격으로 놓으면 — 01 {esc(toy['name'])}</li>{map0}</ol>
-<p class="fc-foot"><button type="button" class="linkbtn" id="bud-save">② 내 판독 기록에 저장</button><span class="saved-note" id="bud-note" aria-live="polite"></span> · 예산은 이 브라우저에만 저장 · 1위·후보 가격(① 탭과 같은 값)을 넣으면 예산 안 후보를 실제 가격으로 가려냅니다 · 손익분기 = 예산 × 후보 점수 ÷ 1위 점수</p>
+<p class="fc-foot"><span class="saved-note" id="bud-note" aria-live="polite"></span>예산은 이 브라우저에만 저장 · 1위·후보 가격(① 탭과 같은 값)을 넣으면 예산 안 후보를 실제 가격으로 가려냅니다 · 손익분기 = 예산 × 후보 점수 ÷ 1위 점수</p>
 </div>
 <p class="fc-return">다음 측정 주 <b>2026-53 주 (2026-12-27)</b>에 1위가 바뀌었는지 다시 확인하세요 — <a href="#my">내 판독 기록 · 찜한 카테고리 · 캘린더(.ics)</a></p>"""
 
@@ -2540,7 +2569,7 @@ def home_page(snapshot: dict, derived: dict, questions_by_slug: dict, findings: 
     cross = compute_cross(snapshot)
     desc = (
         f"AI 추천 역전 · 내 예산 최고 점수 추천기. GenRank.com AI 순위 1~5위의 점수에 내 예산·장바구니 가격을 붙여 "
-        f"예산 이하 최고 점수 후보와 1위가 밀리는 손익분기 가격을 30초 만에 계산합니다. AI 교차 대역전 발견 3선·"
+        f"예산 이하 최고 점수 후보와 1위가 밀리는 손익분기 가격을 30초 만에 계산합니다. 조건 대역전 발견 3선·"
         f"이번 주 발견·카테고리 12곳 가격표·내 판독 기록. 측정 주 {snapshot.get('week_label')}, 출처: GenRank.com."
     )
     index_items = []
@@ -2574,7 +2603,7 @@ def home_page(snapshot: dict, derived: dict, questions_by_slug: dict, findings: 
         desc=desc,
         canonical=SITE_URL + "/",
         og_title="AI 추천 역전 · 내 예산 최고 점수 추천기 — AI 1위가 밀리는 가격표",
-        og_desc=f"GenRank.com AI 추천 1~5위 점수에 내 예산·장바구니 가격을 붙여 예산 이하 최고 점수 후보와 손익분기·가성비 역전을 30초 만에. AI 교차 대역전 발견 3선. 측정 주 {snapshot.get('week_label')} · 출처: GenRank.com",
+        og_desc=f"GenRank.com AI 추천 1~5위 점수에 내 예산·장바구니 가격을 붙여 예산 이하 최고 점수 후보와 손익분기·가성비 역전을 30초 만에. 조건 대역전 발견 3선. 측정 주 {snapshot.get('week_label')} · 출처: GenRank.com",
         og_image=SITE_URL + "/assets/og-image.png",
         depth=0,
         page_kind="home",
@@ -2590,10 +2619,10 @@ def home_page(snapshot: dict, derived: dict, questions_by_slug: dict, findings: 
     {fast_calc_section(snapshot, derived)}
     <div class="hero-grid hero-grid--after">
       <div>
-        <p class="hero-lead">GenRank.com은 {esc(surface_names or 'AI 6곳')} 같은 AI 서비스 {len(surfaces) or 6}곳에 매주 같은 질문을 하고, 답변에 나온 브랜드를 세어 순위를 냅니다. 이 계산기는 <strong>AI 1위와 2~5위의 점수</strong>에 <strong>내 예산·장바구니 가격</strong>을 붙여, 예산 이하 최고 점수 후보와 1위가 2~5위에게 역전되는 가격을 계산합니다.</p>
+        <p class="hero-lead">GenRank.com은 AI 서비스 {len(surfaces) or 6}곳에 매주 같은 질문을 하고, 답변에 나온 브랜드를 세어 순위를 냅니다. 이 계산기는 <strong>AI 1위와 2~5위의 점수</strong>에 <strong>내 예산·장바구니 가격</strong>을 붙여, 예산 이하 최고 점수 후보와 1위가 2~5위에게 역전되는 가격을 계산합니다.</p>
         <div class="hero-cta">
           <a class="btn btn--solid" href="#calc">2~5위 전체 계산기 ↓</a>
-          <a class="btn" href="#cross">AI 교차 대역전 3선 ↓</a>
+          <a class="btn" href="#cross">조건 대역전 3선 ↓</a>
           <a class="btn" href="#findings">이번 주 발견 ↓</a>
           <a class="btn" href="#inversion">1위가 밀리는 가격표 ↓</a>
         </div>
@@ -3046,8 +3075,8 @@ def about_page(snapshot: dict, derived: dict, questions_by_slug: dict) -> str:
   <section class="doc-block wrap">
     <h2>무엇을 하는 서비스인가</h2>
     <p>AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기(참가 번호 0506, 장바구니 AI 거품 판독기)는 무엇을 살지 고민하는 순간에 여는 정적 웹페이지입니다. GenRank.com이 매주 AI 서비스 {len(surfaces) or 6}곳에 같은 질문을 하고 답변에 나온 브랜드를 세어 만든 순위(측정 주 {esc(week)}, 방법론 v{esc(snapshot.get('methodology_version'))})를 바탕으로, <strong>1위와 2~5위의 점수에 내 장바구니 가격을 붙여 1위가 역전되는 가격</strong>을 계산합니다.</p>
-    <p>첫 화면 <strong>h1 바로 아래의 1줄 즉시 계산기</strong>는 <strong>① 가격 역전 계산</strong> 탭(카테고리·1위 가격·후보(3위) 가격 → 손익분기 가격 · 점수 1점당 가격 · 가성비 역전 판정 · 1위를 그대로 믿으면 잃는 돈)과 <strong>② 내 예산 모드</strong> 탭(<strong>예산 1칸</strong> + 카테고리 → 예산 이하로 살 수 있는 1~5위 후보 · 손익분기 기준 최고 점수 대안 · “예산이 X원일 때는 1위 대신 N위가 점수당 Y원 더 유리” 한 줄 판정)으로 되어 있습니다. 바로 아래 <strong>30초 가격 역전 계산기</strong>에서는 2~5위 5개 가격을 모두 넣어 비교합니다. 판정 뒤에는 ① 다른 후보 가격 비교 ② 내 판독 기록에 저장(예산 모드 결과 포함) ③ 판정 요약 복사로 바로 이어지고, <strong>내 판독 기록 · 찜한 카테고리 · 다음 측정 주(2026-53 주, 2026-12-27) 리마인더 · 캘린더(.ics)</strong>가 이 브라우저에 저장됩니다.</p>
-    <p>홈 최상단에는 빌드할 때마다 스냅샷에서 자동으로 찾는 <strong>「AI 교차 대역전 발견 3선」</strong>이 있습니다 — ① <strong>질문 조건 대역전</strong>(신용카드 7개 질문의 1순위가 카테고리 전체 1~5위를 한 번씩 나눠 가짐 · ‘주유 할인’ 질문에서 전체 1위 신한카드 Mr.Life는 포함률 11.5%·평균 4.33위, AI 6곳 중 4곳은 언급조차 안 함) ② <strong>AI 엔진 교차</strong>(‘가장 좋은 커피머신은?’ 한 질문에 AI 6곳이 서로 다른 4개 브랜드를 1순위로 꼽음) ③ <strong>포함률 ↔ 평균 순위 교차</strong>(‘소상공인에게 가장 좋은 웹사이트 빌더는?’에서 가장 자주 불린 Wix 88.5%·2.65위보다 덜 불린 아임웹 80.8%·1.24위가 평균 1.41위 앞섬). 이어지는 <strong>이번 주 발견</strong> 카드는 지난주 2위가 이번 주 1위로 올라온 카테고리, 1·2위가 같은 브랜드인 카테고리, 2위보다 99.6% 앞선 압도적 1위, ‘가성비’ 질문에서 1위가 밀리는 카테고리, 그리고 <strong>AI 추천 1위를 그대로 믿으면 잃는 돈(원)</strong> 표(카테고리 12곳의 3위 손익분기 %와 잃는 돈)입니다. 카드마다 실측 수치·계산식·측정 주·GenRank.com 원본 링크를 붙였습니다.</p>
+    <p>첫 화면 <strong>h1 바로 아래의 1줄 즉시 계산기</strong>는 <strong>① 가격 역전 계산</strong> 탭(카테고리·1위 가격·후보(3위) 가격 → 손익분기 가격 · 점수 1점당 가격 · 가성비 역전 판정 · 1위를 그대로 믿으면 잃는 돈)과 <strong>② 내 예산 모드</strong> 탭(<strong>예산 1칸</strong> + 카테고리 → 예산 이하로 살 수 있는 1~5위 후보 · 손익분기 기준 최고 점수 대안 · “예산이 X원일 때는 1위 대신 N위가 점수당 Y원 더 유리” 한 줄 판정)으로 되어 있습니다. 바로 아래 <strong>30초 가격 역전 계산기</strong>에서는 2~5위 5개 가격을 모두 넣어 비교합니다. 판정이 나오면 <strong>결과 배너 바로 아래 3버튼 — 다른 후보 비교 · 내 판독 기록 저장 · 판정 요약 복사</strong>로 바로 이어지고(두 탭 모두), <strong>내 판독 기록 · 찜한 카테고리 · 다음 측정 주(2026-53 주, 2026-12-27) 리마인더 · 캘린더(.ics)</strong>가 이 브라우저에 저장됩니다.</p>
+    <p>홈 최상단에는 빌드할 때마다 스냅샷에서 자동으로 찾는 <strong>「조건 대역전 발견 3선」</strong>이 있습니다 — ① <strong>질문 조건 대역전</strong>(신용카드 7개 질문의 1순위가 카테고리 전체 1~5위를 한 번씩 나눠 가짐 · ‘주유 할인’ 질문에서 전체 1위 신한카드 Mr.Life는 포함률 11.5%·평균 4.33위, 2위 Deep Oil은 100%·1.19위) ② <strong>1순위 생존율</strong>(‘가장 좋은 커피머신은?’ 전체 응답 26개 중 카테고리 전체 1위 Breville Barista Express가 1순위로 불린 응답은 1개=3.8%뿐 · 평균 5.11위, 질문별 1순위는 3위 필립스 1200 시리즈 평균 3.88위) ③ <strong>포함률 ↔ 평균 순위 역전</strong>(‘소상공인에게 가장 좋은 웹사이트 빌더는?’에서 가장 자주 불린 Wix 88.5%·2.65위보다 덜 불린 아임웹 80.8%·1.24위가 평균 1.41위 앞섬). 이어지는 <strong>이번 주 발견</strong> 카드는 지난주 2위가 이번 주 1위로 올라온 카테고리, 1·2위가 같은 브랜드인 카테고리, 2위보다 99.6% 앞선 압도적 1위, ‘가성비’ 질문에서 1위가 밀리는 카테고리, 그리고 <strong>AI 추천 1위를 그대로 믿으면 잃는 돈(원)</strong> 표(카테고리 12곳의 3위 손익분기 %와 잃는 돈)입니다. 카드마다 실측 수치·계산식·측정 주·GenRank.com 원본 링크를 붙였습니다.</p>
   </section>
 
   <section class="doc-block wrap">

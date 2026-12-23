@@ -121,6 +121,8 @@ def main() -> None:
         "fc-p1 input": "#fc-p1",
         "fc-field box": ".fc-field",
         "fc-verdict": "#fc-verdict",
+        "fc-actions": "#fc-actions",
+        "fc-act button": "#fc-act-compare",
         "fc-tag": ".fc-verdict .fc-tag",
         "fc-verdict small": ".fc-verdict small",
         "fc-foot": ".fc-foot",
@@ -179,7 +181,7 @@ def main() -> None:
     lines.append(f"- 측정 시각: {dt.datetime.now().strftime('%Y-%m-%d %H:%M')} (KST)")
     lines.append("- 도구: Playwright Chromium (headless) · 로컬 정적 서버로 `dist/` 서빙 · `getComputedStyle()` 실측")
     lines.append("- 화면: **1280×900** (데스크톱) · **390×844** (모바일) — 같은 `dist/index.html`")
-    lines.append("- 재현: `python3 scripts/style_probe.py` (이 문서를 다시 씀) · 스크린샷: `docs/screenshots/` 15장")
+    lines.append(f"- 재현: `python3 scripts/style_probe.py` (이 문서를 다시 씀) · 스크린샷: `docs/screenshots/` {len(list((DOCS / 'screenshots').glob('*.png')))}장")
     lines.append("")
     lines.append("## 1. 색 — CSS 사용자 지정 속성 그대로 (HEX)")
     lines.append("")
@@ -251,6 +253,8 @@ def main() -> None:
     row("fast-calc box", "1px 먹 보더 · 하드 섀도 `6px 6px 0 rgba(27,27,24,.08)` · `max-width: 980px`")
     row("fc-field box", "입력칸 1px 먹 보더 · radius 0")
     row("fc-verdict", "결과 배너: 1px 먹 보더 · 배지(.fc-tag) 배경색으로 판정 구분(색 띠 없음)")
+    row("fc-actions", "결과 배너 **바로 아래** 3버튼(다른 후보 비교·내 판독 기록 저장·판정 요약 복사): flex-wrap · gap 8px · max-width 980px")
+    row("fc-act button", "3버튼 각각 `.btn.fc-act` — 1px 먹 보더 · 하드 섀도 · **min-height 44px** · 13.5px/800")
     row("ticket", "측정표 티켓: 1px 먹 보더 · `22px 22px 18px` 여백 · 섀도 `8px 8px 0 rgba(27,27,24,.1)`")
     row("finding box", "발견 카드: 1px 먹 보더 · 섀도 `6px 6px 0 rgba(27,27,24,.08)`")
     row("inv card", "가격표 카드: 1px 먹 보더 · radius 0")
