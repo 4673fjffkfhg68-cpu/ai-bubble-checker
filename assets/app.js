@@ -329,6 +329,8 @@
   var qCatIdx = 0;
   var qPrices = { "1": null, "2": null, "3": null, "4": null, "5": null };
   var qReady = false;
+  var budAmount = null; /* 내 예산 모드 — 예산 1칸 */
+  var fcTab = "price"; /* "price" | "budget" */
 
   function qcat() {
     return QUICK && QUICK.categories ? QUICK.categories[qCatIdx] : null;
@@ -336,7 +338,7 @@
 
   function qSaveState() {
     var c = qcat();
-    storageSet(QKEY, { cat: c ? c.key : null, prices: qPrices });
+    storageSet(QKEY, { cat: c ? c.key : null, prices: qPrices, budget: budAmount, tab: fcTab });
   }
 
   function qFormatInput(inp) {
@@ -635,6 +637,7 @@
   function renderQuick() {
     renderQuickCore();
     renderFast();
+    renderBudget();
   }
 
   /* ── 1줄 즉시 계산 (히어로 첫 줄 바로 아래) — qc 계산기와 같은 qCatIdx·qPrices 상태를 공유 ── */
@@ -725,6 +728,208 @@
     }
   }
 
+  /* ── 내 예산 모드 (같은 히어로 1줄 계산기 옆 탭) — 예산 1칸 + 카테고리 → 예산 이하 최고 점수 후보 · 손익분기 기준 대안 ── */
+
+  function budVerdict(tone, tagText, mainText, subText) {
+    var el = document.getElementById("bud-verdict");
+    if (!el) return;
+    el.className = "fc-verdict fc-verdict--" + tone;
+    clearKids(el);
+    var tag = document.createElement("span");
+    tag.className = "fc-tag";
+    tag.textContent = tagText;
+    el.appendChild(tag);
+    el.appendChild(document.createTextNode(mainText || ""));
+    if (subText) {
+      var sm = document.createElement("small");
+      sm.textContent = subText;
+      el.appendChild(sm);
+    }
+  }
+
+  function renderBudgetMap(cat, rows, r1, b) {
+    var mapEl = document.getElementById("bud-map");
+    if (!mapEl) return;
+    clearKids(mapEl);
+    var head = document.createElement("li");
+    head.className = "bud-map-head";
+    head.textContent =
+      "예산 " + (b ? formatWon(b) + "원" : "—") + "을 1위 가격으로 놓으면 — " + (cat.no ? cat.no + " " : "") + cat.name;
+    mapEl.appendChild(head);
+    if (!b) {
+      var le = document.createElement("li");
+      le.className = "bud-map-empty";
+      le.textContent = "예산을 넣으면 2~5위의 손익분기 금액(예산 × 후보 점수 ÷ 1위 점수)이 여기에 나옵니다.";
+      mapEl.appendChild(le);
+      return;
+    }
+    rows.slice(1).forEach(function (r) {
+      var ratio = r1.score ? r.score / r1.score : 0;
+      var be = Math.floor(b * ratio);
+      var li = document.createElement("li");
+      var rk = document.createElement("span");
+      rk.className = "bud-map-rank";
+      rk.textContent = r.rank + "위";
+      var nm = document.createElement("b");
+      nm.textContent = r.name;
+      var amt = document.createElement("span");
+      amt.className = "bud-map-amt";
+      amt.textContent = formatWon(be) + "원 이하";
+      var pc = document.createElement("span");
+      pc.className = "bud-map-pct";
+      pc.textContent = "예산의 " + Math.round(ratio * 100) + "% · " + r.score.toFixed(2) + "점";
+      li.appendChild(rk);
+      li.appendChild(document.createTextNode(" "));
+      li.appendChild(nm);
+      li.appendChild(document.createTextNode(" "));
+      li.appendChild(amt);
+      li.appendChild(document.createTextNode(" "));
+      li.appendChild(pc);
+      mapEl.appendChild(li);
+    });
+  }
+
+  function renderBudget() {
+    if (!QUICK || !qReady) return;
+    var out = document.getElementById("bud-verdict");
+    if (!out) return;
+    var cat = qcat();
+    if (!cat) return;
+    var rows = (cat.rankings || []).slice(0, 5);
+    if (!rows.length) {
+      budVerdict("neutral", "빈 결과", "이 카테고리에는 순위 데이터가 없습니다", "다른 카테고리를 골라 주세요.");
+      renderBudgetMap(cat, rows, { score: 0 }, budAmount);
+      return;
+    }
+    var r1 = rows[0];
+    var b = budAmount;
+    renderBudgetMap(cat, rows, r1, b);
+    if (b === null || b === undefined || b <= 0) {
+      budVerdict(
+        "neutral",
+        "내 예산 모드",
+        "예산을 넣으면 예산 이하 최고 점수 후보가 여기에 나옵니다",
+        "예: 예산 50,000원 · 1위 59,000원은 예산 초과 → 3위 피셔프라이스 29,000원이 예산 안 최고 점수 · 점수당 330원 vs 491원."
+      );
+      return;
+    }
+    var priced = rows.filter(function (r) {
+      var p = qPrices[String(r.rank)];
+      return p !== null && p !== undefined && p > 0;
+    });
+    var p1 = qPrices["1"];
+    var p1known = p1 !== null && p1 !== undefined && p1 > 0;
+
+    /* 가격 입력이 없으면 예산만으로: 손익분기 기준 최고 점수 대안(2위) */
+    if (!priced.length) {
+      var r2 = rows[1];
+      if (!r2) {
+        budVerdict("neutral", "내 예산 모드", "이 카테고리에는 비교할 상위 후보가 없습니다", "");
+        return;
+      }
+      var ratio2 = r2.score / r1.score;
+      var be2 = Math.floor(b * ratio2);
+      budVerdict(
+        "keep",
+        "손익분기 기준 최고 점수 대안",
+        "예산 " + formatWon(b) + "원 → 2위 " + r2.name + " (" + r2.score.toFixed(2) + "점)가 예산 이하 " + formatWon(be2) + "원이면 1위를 이깁니다",
+        "1위 가격을 예산 " + formatWon(b) + "원으로 놓으면 1위 점수당 " + wpsText(r1.score, b) + " · 2위 손익분기 " + formatWon(be2) + "원 이하(예산의 " + Math.round(ratio2 * 100) + "%) · 1위·후보 가격을 넣으면 예산 안 후보를 실제 가격으로 가려냅니다."
+      );
+      return;
+    }
+
+    var afford = priced.filter(function (r) {
+      return qPrices[String(r.rank)] <= b;
+    });
+    var over = priced.filter(function (r) {
+      return qPrices[String(r.rank)] > b;
+    });
+    if (!afford.length) {
+      var cheapest = priced.slice().sort(function (a, c) {
+        return qPrices[String(a.rank)] - qPrices[String(c.rank)];
+      })[0];
+      budVerdict(
+        "neutral",
+        "예산 초과",
+        "예산 " + formatWon(b) + "원 이하로 살 수 있는 후보가 없습니다",
+        "가장 싼 입력 가격은 " + cheapest.rank + "위 " + cheapest.name + " " + formatWon(qPrices[String(cheapest.rank)]) + "원입니다. 카테고리를 바꾸거나 예산을 늘려 보세요."
+      );
+      return;
+    }
+    var rec = afford.slice().sort(function (a, c) {
+      return a.rank - c.rank;
+    })[0];
+    var recPrice = qPrices[String(rec.rank)];
+    var bestVal = afford.slice().sort(function (a, c) {
+      return qPrices[String(a.rank)] / a.score - qPrices[String(c.rank)] / c.score;
+    })[0];
+    var overTxt = "";
+    if (over.length) {
+      var o = over[0];
+      overTxt =
+        " · " + o.rank + "위 " + o.name + " " + formatWon(qPrices[String(o.rank)]) + "원은 예산 초과(+" + formatWon(qPrices[String(o.rank)] - b) + "원)";
+    }
+    var affordTxt = afford
+      .map(function (a) {
+        return a.rank + "위 " + a.name + " " + formatWon(qPrices[String(a.rank)]) + "원";
+      })
+      .join(", ");
+
+    if (p1known && p1 <= b) {
+      if (bestVal.rank === 1) {
+        budVerdict(
+          "keep",
+          "예산 안 최고 점수",
+          "1위 " + r1.name + " " + formatWon(p1) + "원이 예산 " + formatWon(b) + "원 안 최고 점수(" + r1.score.toFixed(2) + "점)이자 가성비 1등",
+          "점수 1점당 " + wpsText(r1.score, p1) + " · 예산 안 후보: " + affordTxt + overTxt
+        );
+      } else {
+        var y1 = p1 / r1.score - qPrices[String(bestVal.rank)] / bestVal.score;
+        budVerdict(
+          "reversal",
+          "가성비 역전",
+          "예산 " + formatWon(b) + "원 안에서는 1위 " + r1.name + " 대신 " + bestVal.rank + "위 " + bestVal.name + "가 점수당 " + formatWon(Math.round(y1)) + "원 더 유리",
+          bestVal.rank + "위 " + formatWon(qPrices[String(bestVal.rank)]) + "원 → 점수당 " + wpsText(bestVal.score, qPrices[String(bestVal.rank)]) + " vs 1위 " + wpsText(r1.score, p1) + " · 예산 안 후보: " + affordTxt + overTxt
+        );
+      }
+      return;
+    }
+    if (p1known && p1 > b) {
+      var y2 = p1 / r1.score - recPrice / rec.score;
+      var sub2 =
+        "1위 " + r1.name + " " + formatWon(p1) + "원은 예산을 " + formatWon(p1 - b) + "원 넘습니다 · 예산 안 후보: " + affordTxt + " · 점수당 " + wpsText(rec.score, recPrice) + " vs 1위 " + wpsText(r1.score, p1) + " · 손익분기(예산 기준) " + formatWon(Math.floor((b * rec.score) / r1.score)) + "원 이하";
+      if (y2 > 0) {
+        budVerdict(
+          "reversal",
+          "예산 안 최고 점수",
+          "예산 " + formatWon(b) + "원일 때는 1위 " + r1.name + " 대신 " + rec.rank + "위 " + rec.name + "가 예산 안 최고 점수 — 점수당 " + formatWon(Math.round(y2)) + "원 더 유리",
+          sub2
+        );
+      } else {
+        budVerdict("keep", "1위 유지", "예산 " + formatWon(b) + "원 안 최고 점수는 " + rec.rank + "위 " + rec.name + " (" + rec.score.toFixed(2) + "점)", sub2);
+      }
+      return;
+    }
+    /* 1위 가격은 모르고 후보 가격만 있는 경우 */
+    budVerdict(
+      "keep",
+      "예산 안 후보",
+      "예산 " + formatWon(b) + "원 이하 후보: " + affordTxt + " → 그중 최고 점수는 " + rec.rank + "위 " + rec.name + " (" + rec.score.toFixed(2) + "점)",
+      "점수당 " + wpsText(rec.score, recPrice) + " · 1위 가격을 넣으면 1위보다 점수당 싼지 비교합니다" + overTxt
+    );
+  }
+
+  function budgetSummary(cat) {
+    var v = document.getElementById("bud-verdict");
+    var r1 = (cat.rankings || [])[0] || { name: "—", score: 0 };
+    var lines = [];
+    lines.push("[내 예산 모드] " + cat.name + " — 예산 " + formatWon(budAmount || 0) + "원 · GenRank.com " + (QUICK.weekLabel || "") + " 측정");
+    lines.push("1위 " + r1.name + " (GenRank.com 점수 " + r1.score.toFixed(2) + ")");
+    lines.push("판정: " + verdictTextOf(v));
+    lines.push("출처: GenRank.com · 예산은 입력값");
+    return lines.join("\n");
+  }
+
   function mirrorPrice(k, exceptEl) {
     var v = qPrices[k];
     var text = v === null || v === undefined ? "" : formatWon(v);
@@ -762,11 +967,15 @@
         qPrices[k] = saved.prices[k] === undefined ? null : toNum(saved.prices[k]);
       });
     }
+    if (saved && saved.budget !== undefined && saved.budget !== null) budAmount = toNum(saved.budget);
+    if (saved && (saved.tab === "budget" || saved.tab === "price")) fcTab = saved.tab;
     select.value = QUICK.categories[qCatIdx].key;
     select.addEventListener("change", function () {
       setQuickCategory(select.value);
       var fcSel = document.getElementById("fc-cat");
       if (fcSel) fcSel.value = select.value;
+      var budSel0 = document.getElementById("bud-cat");
+      if (budSel0) budSel0.value = select.value;
       qPrices = { "1": null, "2": null, "3": null, "4": null, "5": null };
       qSaveState();
       renderQuickRows();
@@ -782,11 +991,123 @@
       fcCat.addEventListener("change", function () {
         setQuickCategory(fcCat.value);
         if (select) select.value = fcCat.value;
+        var bs = document.getElementById("bud-cat");
+        if (bs) bs.value = fcCat.value;
         qPrices = { "1": null, "2": null, "3": null, "4": null, "5": null };
         qSaveState();
         renderQuickRows();
         syncQuickInputs();
         renderQuick();
+      });
+    }
+    /* ── 내 예산 모드 입력 · 탭 (같은 qCatIdx·qPrices 상태 공유) ── */
+    var budCatEl = document.getElementById("bud-cat");
+    if (budCatEl) {
+      budCatEl.value = QUICK.categories[qCatIdx].key;
+      budCatEl.addEventListener("change", function () {
+        setQuickCategory(budCatEl.value);
+        if (select) select.value = budCatEl.value;
+        var fcs = document.getElementById("fc-cat");
+        if (fcs) fcs.value = budCatEl.value;
+        qPrices = { "1": null, "2": null, "3": null, "4": null, "5": null };
+        qSaveState();
+        renderQuickRows();
+        syncQuickInputs();
+        renderQuick();
+      });
+    }
+    var budInput = document.getElementById("bud-amount");
+    if (budInput) {
+      if (budAmount !== null && budAmount !== undefined) budInput.value = formatWon(budAmount);
+      budInput.addEventListener("input", function () {
+        qFormatInput(budInput);
+        budAmount = toNum(budInput.value);
+        qSaveState();
+        renderBudget();
+      });
+      budInput.addEventListener("blur", function () {
+        var n = toNum(budInput.value);
+        budInput.value = n === null ? "" : formatWon(n);
+      });
+      budInput.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          budInput.blur();
+        }
+      });
+    }
+    function setFcTab(name) {
+      fcTab = name === "budget" ? "budget" : "price";
+      var tp = document.getElementById("fc-tab-price");
+      var tb = document.getElementById("fc-tab-budget");
+      var pp = document.getElementById("fc-panel-price");
+      var pb = document.getElementById("fc-panel-budget");
+      if (tp) {
+        tp.classList.toggle("is-active", fcTab === "price");
+        tp.setAttribute("aria-selected", fcTab === "price" ? "true" : "false");
+      }
+      if (tb) {
+        tb.classList.toggle("is-active", fcTab === "budget");
+        tb.setAttribute("aria-selected", fcTab === "budget" ? "true" : "false");
+      }
+      if (pp) pp.hidden = fcTab !== "price";
+      if (pb) pb.hidden = fcTab !== "budget";
+      qSaveState();
+      renderBudget();
+    }
+    var tabPrice = document.getElementById("fc-tab-price");
+    if (tabPrice) tabPrice.addEventListener("click", function () { setFcTab("price"); });
+    var tabBudget = document.getElementById("fc-tab-budget");
+    if (tabBudget) tabBudget.addEventListener("click", function () { setFcTab("budget"); });
+    if (fcTab === "budget") setFcTab("budget");
+    var budExBtn = document.getElementById("bud-example");
+    if (budExBtn) {
+      budExBtn.addEventListener("click", function () {
+        if (exBtn) exBtn.click();
+        budAmount = 50000;
+        if (budInput) budInput.value = formatWon(50000);
+        qSaveState();
+        renderBudget();
+      });
+    }
+    var budSaveBtn = document.getElementById("bud-save");
+    if (budSaveBtn) {
+      budSaveBtn.addEventListener("click", function () {
+        var cat = qcat();
+        if (!cat) return;
+        var note = document.getElementById("bud-note");
+        if (budAmount === null || budAmount === undefined || budAmount <= 0) {
+          setNote(note, "예산을 먼저 넣어 주세요.", 2600);
+          return;
+        }
+        var v = document.getElementById("bud-verdict");
+        var tone = "budget";
+        if (v && v.className.indexOf("reversal") >= 0) tone = "reversal";
+        else if (v && v.className.indexOf("keep") >= 0) tone = "keep";
+        var names = {};
+        (cat.rankings || []).forEach(function (r) {
+          names[String(r.rank)] = r.name;
+        });
+        var r1 = (cat.rankings || [])[0] || null;
+        var extra = r1 ? "1위 " + r1.name + " " + wpsText(r1.score, budAmount) + "/점 기준" : "";
+        var ok = saveRecord({
+          id: "b" + Date.now() + "-" + Math.floor(Math.random() * 1000),
+          ts: Date.now(),
+          mode: "budget",
+          budget: budAmount,
+          extra: extra,
+          cat: cat.key,
+          catName: cat.name,
+          href: cat.href,
+          unit: cat.unit || "가격",
+          names: names,
+          prices: { "1": qPrices["1"], "2": qPrices["2"], "3": qPrices["3"], "4": qPrices["4"], "5": qPrices["5"] },
+          verdict: verdictTextOf(v),
+          tone: tone,
+        });
+        setNote(note, ok ? "② 내 판독 기록에 저장했습니다 (총 " + getRecords().length + "건)." : "저장소에 저장하지 못했습니다.", 3200);
+        var recEl = document.getElementById("my-records");
+        if (recEl && recEl.scrollIntoView) recEl.scrollIntoView({ block: "center" });
       });
     }
     $$("[data-fcprice]").forEach(function (inp) {
@@ -825,6 +1146,8 @@
           if (select) select.value = toy.key;
           var fcSel = document.getElementById("fc-cat");
           if (fcSel) fcSel.value = toy.key;
+          var budSelE = document.getElementById("bud-cat");
+          if (budSelE) budSelE.value = toy.key;
         }
         qPrices = { "1": 59000, "2": null, "3": 29000, "4": null, "5": null };
         qSaveState();
@@ -959,14 +1282,18 @@
       top.appendChild(vd);
       var pricesEl = document.createElement("div");
       pricesEl.className = "record-prices";
-      var bits = [];
-      ["1", "2", "3", "4", "5"].forEach(function (k) {
-        if (rec.prices && rec.prices[k] !== null && rec.prices[k] !== undefined) {
-          var nmk = rec.names && rec.names[k] ? " " + rec.names[k] : "";
-          bits.push(k + "위" + nmk + " " + formatWon(rec.prices[k]) + "원");
-        }
-      });
-      pricesEl.textContent = bits.join(" · ");
+      if (rec.mode === "budget") {
+        pricesEl.textContent = "예산 " + formatWon(rec.budget) + "원" + (rec.extra ? " · " + rec.extra : "");
+      } else {
+        var bits = [];
+        ["1", "2", "3", "4", "5"].forEach(function (k) {
+          if (rec.prices && rec.prices[k] !== null && rec.prices[k] !== undefined) {
+            var nmk = rec.names && rec.names[k] ? " " + rec.names[k] : "";
+            bits.push(k + "위" + nmk + " " + formatWon(rec.prices[k]) + "원");
+          }
+        });
+        pricesEl.textContent = bits.join(" · ");
+      }
       main.appendChild(top);
       main.appendChild(pricesEl);
       var btns = document.createElement("div");
@@ -1000,18 +1327,33 @@
           if (select) select.value = rec.cat;
           var fcSel2 = document.getElementById("fc-cat");
           if (fcSel2) fcSel2.value = rec.cat;
+          var budSel3 = document.getElementById("bud-cat");
+          if (budSel3) budSel3.value = rec.cat;
           qPrices = { "1": null, "2": null, "3": null, "4": null, "5": null };
           ["1", "2", "3", "4", "5"].forEach(function (k) {
             qPrices[k] = rec.prices && rec.prices[k] !== undefined ? toNum(rec.prices[k]) : null;
           });
+          if (rec.mode === "budget") {
+            budAmount = rec.budget === undefined || rec.budget === null ? null : toNum(rec.budget);
+            var bi = document.getElementById("bud-amount");
+            if (bi) bi.value = budAmount === null ? "" : formatWon(budAmount);
+            var tb = document.getElementById("fc-tab-budget");
+            if (tb) tb.click();
+            var topEl = document.getElementById("top");
+            if (topEl && topEl.scrollIntoView) topEl.scrollIntoView({ block: "start" });
+            var bnote = document.getElementById("bud-note");
+            setNote(bnote, "저장한 예산 판독을 불러왔습니다 (" + fmtTime(rec.ts) + ").", 3000);
+          }
           qSaveState();
           renderQuickRows();
           syncQuickInputs();
           renderQuick();
-          var calc = document.getElementById("calc");
-          if (calc && calc.scrollIntoView) calc.scrollIntoView({ block: "start" });
-          var note = document.getElementById("qc-note");
-          setNote(note, "저장한 판독을 불러왔습니다 (" + fmtTime(rec.ts) + ").", 3000);
+          if (rec.mode !== "budget") {
+            var calc = document.getElementById("calc");
+            if (calc && calc.scrollIntoView) calc.scrollIntoView({ block: "start" });
+            var note = document.getElementById("qc-note");
+            setNote(note, "저장한 판독을 불러왔습니다 (" + fmtTime(rec.ts) + ").", 3000);
+          }
         } else {
           window.location.href = (META.prefix || "") + "index.html#calc";
         }

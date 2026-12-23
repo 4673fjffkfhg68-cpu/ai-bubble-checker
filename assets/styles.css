@@ -487,6 +487,105 @@ button {
   font-size: 12px;
   margin-right: 4px;
 }
+
+/* ── 1줄 계산기 탭: ① 가격 역전 계산 · ② 내 예산 모드 ── */
+.fc-tabs {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 980px;
+}
+.fc-tab {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink-2);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  border-bottom: 0;
+  padding: 9px 13px 8px;
+  min-height: 44px;
+  cursor: pointer;
+  text-align: left;
+}
+.fc-tab small {
+  font-weight: 500;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  margin-left: 3px;
+}
+.fc-tab.is-active {
+  background: var(--paper-2);
+  color: var(--ink);
+  box-shadow: inset 0 3px 0 var(--ink);
+}
+.fc-tab:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.fc-panel > .fast-calc {
+  margin-top: 0;
+}
+.fast-calc--budget {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.82fr) auto;
+}
+.fc-item--budbtn {
+  align-self: end;
+}
+.fc-item--budbtn .btn {
+  white-space: nowrap;
+}
+.bud-map {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  max-width: 980px;
+  border: 1px dashed var(--hair-2);
+  background: var(--paper-2);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.bud-map li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--hair);
+}
+.bud-map li:last-child {
+  border-bottom: 0;
+}
+.bud-map-head {
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.bud-map-rank {
+  flex: none;
+  font-weight: 700;
+  color: var(--ink);
+}
+.bud-map li b {
+  color: var(--ink);
+  font-weight: 800;
+}
+.bud-map-amt {
+  flex: none;
+  font-weight: 800;
+  color: var(--red);
+  white-space: nowrap;
+}
+.bud-map-pct {
+  color: var(--ink-3);
+  font-size: 12px;
+}
+.bud-map-empty {
+  color: var(--ink-3);
+}
 .btn {
   display: inline-flex;
   align-items: center;
@@ -2407,6 +2506,36 @@ code {
   font-weight: 800;
   white-space: nowrap;
 }
+
+/* ── AI 교차 대역전 3선 카드 (#cross) ── */
+.x-rank {
+  flex: none;
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 1px 6px 2px;
+  white-space: nowrap;
+}
+.x-stat {
+  flex: none;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.finding-rows li.x-hot {
+  background: var(--paper);
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.finding-rows li.x-hot .x-rank {
+  background: var(--red);
+}
+.finding-rows li a.f-cat {
+  flex: none;
+}
 .f-links {
   flex: 0 0 100%;
   display: flex;
@@ -2691,6 +2820,9 @@ code {
 }
 .record-verdict--single {
   color: var(--ink-2);
+}
+.record-verdict--budget {
+  color: var(--ink);
 }
 .record-prices {
   color: var(--ink-2);
