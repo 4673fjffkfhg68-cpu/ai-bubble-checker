@@ -71,6 +71,22 @@ def main() -> None:
         page.screenshot(path=str(OUT / "desktop-1280-home-fastcalc.png"))
         made.append("desktop-1280-home-fastcalc.png")
 
+        # AI 교차 대역전 발견 3선 (홈 최상단)
+        scroll_to(page, "#cross", offset=-20)
+        page.screenshot(path=str(OUT / "desktop-1280-home-cross.png"))
+        made.append("desktop-1280-home-cross.png")
+
+        # 내 예산 모드 — 예산 50,000원 + 예시 가격(1위 59,000 / 3위 29,000)
+        page.click("#fc-tab-budget")
+        page.click("#bud-example")
+        page.wait_for_timeout(300)
+        page.evaluate("window.scrollTo(0,0)")
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(OUT / "desktop-1280-home-budget.png"))
+        made.append("desktop-1280-home-budget.png")
+        page.click("#fc-tab-price")
+        page.wait_for_timeout(150)
+
         # 30초 계산기 — 예시 입력(레고 59,000 vs 피셔프라이스 29,000) 상태
         page.click("#qc-example")
         page.wait_for_timeout(300)
@@ -130,6 +146,22 @@ def main() -> None:
         page.wait_for_timeout(200)
         page.screenshot(path=str(OUT / "mobile-390-fastcalc.png"))
         made.append("mobile-390-fastcalc.png")
+
+        # AI 교차 대역전 발견 3선 (홈 최상단)
+        scroll_to(page, "#cross", offset=-10)
+        page.screenshot(path=str(OUT / "mobile-390-cross.png"))
+        made.append("mobile-390-cross.png")
+
+        # 내 예산 모드 — 예산 50,000원 + 예시 가격
+        page.click("#fc-tab-budget")
+        page.click("#bud-example")
+        page.wait_for_timeout(300)
+        page.evaluate("window.scrollTo(0,0)")
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(OUT / "mobile-390-budget.png"))
+        made.append("mobile-390-budget.png")
+        page.click("#fc-tab-price")
+        page.wait_for_timeout(150)
 
         # 30초 계산기 — 빈 상태
         scroll_to(page, "#calc", offset=-10)

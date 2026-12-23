@@ -1,6 +1,6 @@
 # 디자인 실측 증빙 — 색·글꼴·여백·터치 타깃 (docs/design-evidence.md)
 
-- 측정 시각: 2026-12-23 12:33 (KST)
+- 측정 시각: 2026-12-23 12:59 (KST)
 - 도구: Playwright Chromium (headless) · 로컬 정적 서버로 `dist/` 서빙 · `getComputedStyle()` 실측
 - 화면: **1280×900** (데스크톱) · **390×844** (모바일) — 같은 `dist/index.html`
 - 재현: `python3 scripts/style_probe.py` (이 문서를 다시 씀) · 스크린샷: `docs/screenshots/` 15장
@@ -65,12 +65,12 @@
 
 | 요소 | 1280px 실측 | 390px 실측 | CSS 근거 |
 |---|---|---|---|
-| hero container | 폭 1160px · 높이 1036.3px · padding `52px 0px 44px 0px` · radius `0px` | 폭 356px · 높이 1503.8px · padding `30px 0px 30px 0px` · radius `0px` | `.wrap = min(1160px, 100% − 48px)`; ≤430px `100% − 34px` → 390px에서 356px, 320px에서 286px |
+| hero container | 폭 1160px · 높이 1080.3px · padding `52px 0px 44px 0px` · radius `0px` | 폭 356px · 높이 1559.8px · padding `30px 0px 30px 0px` · radius `0px` | `.wrap = min(1160px, 100% − 48px)`; ≤430px `100% − 34px` → 390px에서 356px, 320px에서 286px |
 | fast-calc box | 폭 980px · 높이 103.4px · padding `14px 16px 16px 16px` · radius `0px` | 폭 356px · 높이 182.9px · padding `12px 12px 14px 12px` · radius `0px` | 1px 먹 보더 · 하드 섀도 `6px 6px 0 rgba(27,27,24,.08)` · `max-width: 980px` |
 | fc-field box | 폭 224.8px · 높이 46px · padding `0px 9px 0px 0px` · radius `0px` | 폭 161px · 높이 48px · padding `0px 9px 0px 0px` · radius `0px` | 입력칸 1px 먹 보더 · radius 0 |
 | fc-verdict | 폭 980px · 높이 76.9px · padding `12px 14px 12px 14px` · radius `0px` | 폭 356px · 높이 110.3px · padding `10px 12px 10px 12px` · radius `0px` | 결과 배너: 1px 먹 보더 · 배지(.fc-tag) 배경색으로 판정 구분(색 띠 없음) |
 | ticket | 폭 455.9px · 높이 419.4px · padding `22px 22px 18px 22px` · radius `0px` | 폭 356px · 높이 425.9px · padding `16px 14px 14px 14px` · radius `0px` | 측정표 티켓: 1px 먹 보더 · `22px 22px 18px` 여백 · 섀도 `8px 8px 0 rgba(27,27,24,.1)` |
-| finding box | 폭 561px · 높이 499.8px · padding `14px 0px 0px 0px` · radius `0px` | 폭 356px · 높이 602.3px · padding `12px 0px 0px 0px` · radius `0px` | 발견 카드: 1px 먹 보더 · 섀도 `6px 6px 0 rgba(27,27,24,.08)` |
+| finding box | 폭 561px · 높이 986.6px · padding `14px 0px 0px 0px` · radius `0px` | 폭 356px · 높이 1242.2px · padding `12px 0px 0px 0px` · radius `0px` | 발견 카드: 1px 먹 보더 · 섀도 `6px 6px 0 rgba(27,27,24,.08)` |
 | inv card | 폭 279.5px · 높이 349.4px · padding `14px 14px 12px 14px` · radius `0px` | 폭 356px · 높이 321.5px · padding `14px 14px 12px 14px` · radius `0px` | 가격표 카드: 1px 먹 보더 · radius 0 |
 
 - 실측 border-radius: `.fast-calc` `0px` · `#fc-p1` `0px` · `.btn` `0px` — **전부 0px(각진 인쇄물 스타일)**. `styles.css`의 `border-radius` 선언 3건 모두 `0`.

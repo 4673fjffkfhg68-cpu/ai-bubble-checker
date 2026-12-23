@@ -1,11 +1,11 @@
-# AI 추천 1위가 밀리는 가격표 — 장바구니 가격 역전 계산기
+# AI 추천 역전 · 내 예산 최고 점수 추천기 — AI 1위가 밀리는 가격표
 
-> **AI가 1위로 미는 그거, 내 장바구니 가격으로 사면 2~5위가 이깁니다.**
-> GenRank.com의 AI 추천 순위 1~5위 점수에 **내가 본 가격**을 붙여, 1위가 2~5위에게 역전되는 가격을 30초 만에 계산하는 정적 웹 서비스입니다.
+> **AI가 1위로 미는 그거, 내 예산·장바구니 가격으로 사면 2~5위가 이깁니다.**
+> GenRank.com의 AI 추천 순위 1~5위 점수에 **내 예산(1칸)** 또는 **내가 본 가격**을 붙여, 예산 이하 최고 점수 후보와 1위가 2~5위에게 역전되는 가격을 30초 만에 계산하는 정적 웹 서비스입니다. 홈 최상단에는 GenRank.com 데이터를 교차해야 보이는 **「AI 교차 대역전 발견 3선」**이 있습니다.
 
 **라이브** https://4673fjffkfhg68-cpu.github.io/ai-bubble-checker/ · **저장소** https://github.com/4673fjffkfhg68-cpu/ai-bubble-checker · **시연 영상** https://youtu.be/M6Uq_PuJXLo
 
-GenRank 개발·영상 공모전 2027 · **개발 트랙** 참가 번호 `0506` (구 제목 「장바구니 AI 거품 판독기」를 「가격 역전 계산기」로 재포지셔닝) · 측정 주 **2026-52 주** (`week_start 2026-12-20`) · 방법론 v7.2 · AI 6곳 답변 · **출처: GenRank.com**
+GenRank 개발·영상 공모전 2027 · **개발 트랙** 참가 번호 `0506` · 5차 재제출 작품 이름 **「AI 추천 대역전 · 내 예산 최고 점수 찾기」** (구 「장바구니 AI 거품 판독기」 → 「AI 추천 1위가 밀리는 가격표 · 가격 역전 계산기」) · 측정 주 **2026-52 주** (`week_start 2026-12-20`) · 방법론 v7.2 · AI 6곳 답변 · **출처: GenRank.com**
 
 ![데스크톱 첫 화면 — h1 바로 아래 1줄 즉시 계산기 + 결과 배너](docs/screenshots/desktop-1280-home-fastcalc.png)
 
@@ -13,18 +13,39 @@ GenRank 개발·영상 공모전 2027 · **개발 트랙** 참가 번호 `0506` 
 
 | 항목 | 이 저장소에서 확인할 것 |
 |---|---|
-| **첫 화면에서 바로 쓰기** | h1 **바로 아래** `1줄 즉시 계산기`(카테고리 + 1위 가격 + 후보 가격 → 즉시 결과 배너). 긴 설명·측정표·카테고리 목록보다 **먼저** (`#fast-calc` → `#fc-verdict` → `.hero-lead` → `.ticket` 순서 실측) |
+| **AI 교차 대역전 발견 3선** | 홈 최상단 `#cross` 카드 3장 — ① **질문 조건 대역전**(신용카드 7개 질문의 1순위가 카테고리 전체 1~5위를 한 번씩 · ‘주유 할인’에서 전체 1위 Mr.Life 포함률 **11.5%**·평균 **4.33위**, AI 6곳 중 4곳은 0회 언급 vs 2위 Deep Oil **100%**·**1.19위**) ② **AI 엔진 교차**(‘가장 좋은 커피머신은?’에 AI 6곳이 **4개** 브랜드를 1순위로) ③ **포함률 ↔ 평균 순위 교차**(‘소상공인에게 가장 좋은 웹사이트 빌더는?’ Wix 88.5%·2.65위 vs 아임웹 80.8%·1.24위) — 실측 수치·계산식·GenRank 원본 링크(`/q/…`·`/e/…`·`/c/…`) |
+| **내 예산 최고 점수 모드** | h1 아래 1줄 계산기의 **② 탭**: **예산 1칸**(예: 50,000원) + 카테고리 → 예산 이하 최고 점수 후보 · 손익분기 기준 최고 점수 대안(`2위 … 48,207원 이하 = 예산의 96%`) · 한 줄 판정. 실측: **예산 50,000원 → 1위 레고 59,000원은 9,000원 초과, 3위 피셔프라이스 29,000원이 예산 안 최고 점수 — 점수당 330원 vs 491원 → 161원 더 유리** |
+| **첫 화면에서 바로 쓰기** | h1 **바로 아래** `1줄 즉시 계산기` — ① 가격 역전 탭(카테고리 + 1위 가격 + 후보 가격 → 즉시 결과 배너) · ② 내 예산 모드 탭(예산 + 카테고리 → 즉시 추천). 긴 설명·측정표·카테고리 목록보다 **먼저** (`#fast-calc` → `#fc-verdict` → `.hero-lead` → `.ticket` 순서 실측) |
 | **실제 가격 입력 결과** | 장난감 **레고 59,000원 vs 3위 피셔프라이스 29,000원 → 점수 1점당 491원 vs 330원 · 3위 손익분기 43,161원 이하 · 1위를 그대로 믿으면 잃는 돈 15,839원 · 가성비 역전** |
 | **이번 주 발견 (자동 계산)** | 홈·카테고리 상단 카드 5장. 05번 **「AI 추천 1위를 그대로 믿으면 잃는 돈(원)」** 표 — 카테고리 12곳 × 1위/3위 점수 · 손익분기 % · 잃는 돈(원), 수치마다 GenRank.com 원본 링크(D절) |
 | **다시 찾아올 이유** | `내 판독 기록`(저장/불러오기/삭제) · `찜한 카테고리` · `다음 측정 주 2026-53 주(2026-12-27)` 리마인더 체크 · 캘린더(.ics) — 모두 브라우저 `localStorage` |
 | **디자인 실측(텍스트)** | 색 HEX · 글꼴 px/줄간격/자간 · 컨테이너 폭/여백/테두리 · 최소 터치 타깃 **44px** · 폭 6종 넘침 **0px** · 흔한 AI 디자인 미사용 체크리스트 (C절 + [`docs/design-evidence.md`](docs/design-evidence.md)) |
 | **안정성** | API 키 `grk_` **0건**(빌드 타임 캐싱 정적 HTML) · 스냅샷 3초 timeout → 응답 늦음/요청 실패/빈 결과 배너 + `다시 시도` · `python3 scripts/build.py` (A절) |
 | **검색 노출** | 158페이지 SSG · 159개 HTML 전부 canonical · og:url · og:image · twitter:card · JSON-LD(WebApplication/Dataset/BreadcrumbList) · sitemap 158 URL · robots.txt (B절 + [`docs/seo-check.md`](docs/seo-check.md)) |
-| **GenRank.com 연결** | 데이터 행마다 원본 링크(`/c/…`·`/e/…`·`/q/…`) · 측정 주 표기 · `docs/refresh-genrank.workflow.yml`(5절 — 자동 실행 설정은 아직 저장소에 복사 전, 정직하게 기재) |
+| **GenRank.com 연결** | 데이터 행마다 원본 링크(`/c/…`·`/e/…`·`/q/…`) · 측정 주 표기 · **자동 갱신 활성**: `.github/workflows/refresh-genrank.yml` 커밋 완료(GitHub Actions `active`, `cron: '0 15 * * 0'` = 일 15:00 UTC = 월 00:00 KST + `workflow_dispatch`) — 시크릿 `GENRANK_API_KEY`만 등록하면 매주 자동 갱신·배포 |
 
 **GenRank.com API v2 경로(요약)**: `GET /api/v2/categories` · `/api/v2/runs` · `/api/v2/models` · `/api/v2/categories/{key}/rankings` · `/api/v2/categories/{key}/history` · `/api/v2/categories/{key}/questions` · `/api/v2/entities/{id}/overview` — 응답 필드·용도 표는 바로 아래 A절.
 
-> 스크린샷 **17장**은 `docs/screenshots/`에 실제 빌드(`dist/`)를 Playwright Chromium으로 조작해 찍은 것입니다. 폭 6종(320·360·390·430·768·1280px) 실측은 [`docs/phone-check.md`](docs/phone-check.md), 배치 설계는 [`docs/phone-layout.md`](docs/phone-layout.md), 토큰 실측은 [`docs/design-evidence.md`](docs/design-evidence.md) (실제 CSS: [`static/styles.css`](static/styles.css) · [`static/app.js`](static/app.js)), 태그 점검은 [`docs/seo-check.md`](docs/seo-check.md).
+### AI 교차 대역전 발견 3선 — 홈 최상단 `#cross` (빌드마다 스냅샷에서 자동 계산)
+
+데이터가 있는 질문 **72개** 중 카테고리 전체 1위 브랜드가 그 질문의 1순위인 곳은 **23곳(31.9%)**뿐, **49곳(68.1%)**에서는 다른 브랜드가 1순위였습니다. 그중 가장 놀라운 교차 3선(질문 조건 · AI 엔진 · 포함률)을 홈 최상단 카드와 아래에 그대로 박았습니다 — 숫자는 전부 `scripts/build.py`의 `compute_cross()`가 빌드 때 계산합니다.
+
+| # | 한 문장 | 실측 수치 · 계산 | GenRank.com 원본 |
+|---|---|---|---|
+| **01 질문 조건 대역전** | **신용카드 7개 질문의 1순위가 카테고리 전체 1~5위 브랜드를 한 번씩 나눠 가졌다** — ‘주유 할인 많이 되는 신용카드 추천해 줘’에서 전체 1위 **신한카드 Mr.Life**는 포함률 **11.5%**·평균 **4.33위**, AI 6곳 중 4곳(GPT-6 Luna · Gemini 3.5 Flash-Lite · Google AI Overviews · Naver AI Tab)은 4번 답변에서 **0회** 언급. 반면 전체 2위 **신한카드 Deep Oil**은 **100%**·평균 **1.19위**, 6곳 모두 **4/4** 언급 | 질문별 1순위 = 그 질문에 기록된 상위 5개 브랜드 중 포함률 ≥ 10% · 평균 순위 최소. 1위 Mr.Life → ‘혜택이 가장 좋은 신용카드는?’ 92.3%·1.46위 / 2위 Deep Oil → ‘주유 할인’ 100%·1.19위 / 3위 삼성카드 & MILEAGE → ‘항공 마일리지’ 92.3%·1.33위 / 4위 하나 트래블로그 → ‘해외여행 트래블카드’ 88.5%·**1.00위** / 5위 현대카드 ZERO → ‘전월 실적 조건 없는’ 53.8%·1.93위 | [/q/financial-creditcards-best-general-7](https://www.genrank.com/ko-kr/q/financial-creditcards-best-general-7) · [/e/신한카드-mr-life](https://www.genrank.com/ko-kr/e/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-mr-life) · [/e/신한카드-deep-oil](https://www.genrank.com/ko-kr/e/%EC%8B%A0%ED%95%9C%EC%B9%B4%EB%93%9C-deep-oil) · [/c/services-financial-creditcards](https://www.genrank.com/ko-kr/c/services-financial-creditcards) |
+| **02 AI 엔진 교차** | **‘가장 좋은 커피머신은?’ 질문 하나에 AI 6곳이 서로 다른 4개 브랜드를 1순위로 꼽았다** — GPT-6 Luna·Claude Haiku 5.5 → **Breville Barista Express**(평균 1.00위·1/4 / 3.00위·1/4), Naver AI Briefing·Gemini 3.5 Flash-Lite → **필립스 1200 시리즈**(1.00위·1/4 / 3.00위·1/4), Google AI Overviews → **Breville Bambino Plus**(2.00위·1/4), Naver AI Tab → **드롱기 데디카**(4.00위·2/4). 전체 1위 Barista Express **109.39점** vs 2위 Bambino Plus **108.44점**(0.9% 차) | AI별 1순위 = 그 모델이 이 질문 4번 답변에서 언급한 브랜드 중 `models[].mean_rank` 최소(동률은 언급 많은 쪽). 가중치 = `ai_surfaces[].weight`(25·23·19·16·9·8%). 전체 1위를 1순위로 부른 AI는 **6곳 중 2곳**뿐, 같은 Naver의 두 서비스(Briefing vs Tab)도 서로 다른 브랜드 | [/q/coffee-machines-overall-ko](https://www.genrank.com/ko-kr/q/coffee-machines-overall-ko) · [/e/breville-barista-express](https://www.genrank.com/ko-kr/e/breville-barista-express) · [/e/breville-bambino-plus-2](https://www.genrank.com/ko-kr/e/breville-bambino-plus-2) · [/c/products-home-coffee-machines](https://www.genrank.com/ko-kr/c/products-home-coffee-machines) |
+| **03 포함률 ↔ 평균 순위 교차** | **‘소상공인에게 가장 좋은 웹사이트 빌더는?’에서 가장 자주 불린 Wix(88.5%)보다 덜 불린 아임웹(80.8%)이 평균 1.41위 앞선다** — 전체 1위 **Wix**(302.89점) 포함률 88.5%·평균 **2.65위** vs 전체 2위 **아임웹**(213.94점) 80.8%·평균 **1.24위**. ‘가성비 좋은 웹사이트 빌더는?’에서도 아임웹 2.69위 vs Wix 3.12위 | 역전 = 포함률이 더 높은 브랜드의 평균 순위가 더 뒤(높음), 포함률 ≥ 10% 질문 자동 탐색. 반대로 ‘가장 좋은 웹사이트 빌더는?’에서는 Wix 96.2%·1.76위 vs 아임웹 46.2%·2.75위, ‘AI로 홈페이지’에서도 Wix 1.43위 vs 아임웹 5.08위 | [/q/website-builders-small-businesses-ko](https://www.genrank.com/ko-kr/q/website-builders-small-businesses-ko) · [/e/wix-2](https://www.genrank.com/ko-kr/e/wix-2) · [/e/아임웹](https://www.genrank.com/ko-kr/e/%EC%95%84%EC%9E%84%EC%9B%B9) · [/c/software-ecommerce-sitebuilders](https://www.genrank.com/ko-kr/c/software-ecommerce-sitebuilders) |
+
+### 내 예산 최고 점수 추천 모드 — 1줄 계산기 ② 탭 (`#fc-panel-budget`)
+
+- **입력**: **예산 1칸** + 카테고리 → **즉시 추천**. 예시 버튼(`예시 — 예산 50,000원`)은 01 장난감 + 레고 59,000원 / 3위 피셔프라이스 29,000원을 채웁니다.
+- **실측 결과(예산 50,000원)**: `예산 안 최고 점수 — 예산 50,000원일 때는 1위 레고 대신 3위 피셔프라이스가 예산 안 최고 점수 — 점수당 161원 더 유리` (1위 레고 59,000원은 예산을 **9,000원** 초과 · 예산 안 후보 3위 피셔프라이스 29,000원 · 점수당 **330원 vs 491원** · 손익분기(예산 기준) 36,577원 이하).
+- **가격을 안 넣고 예산만 넣으면 — 손익분기 기준 최고 점수 대안**: `예산 50,000원 → 2위 스마트베어 튤립 사운드북(115.87점)이 예산 이하 48,207원(예산의 96%)이면 1위를 이깁니다` + 2~5위 손익분기 지도 `48,207원 이하(96%) · 36,577원 이하(73%) · 31,295원 이하(63%) · 31,284원 이하(63%)`.
+- **저장**: `② 내 판독 기록에 저장` → `localStorage`의 내 판독 기록에 `예산 50,000원 · 1위 레고 416원/점 기준`으로 쌓이고 **불러오기**로 예산 탭을 그대로 되살립니다. 예산·탭 상태도 `localStorage`에 보존됩니다.
+- 계산식: **손익분기(예산 기준) = $\lfloor$예산 × 후보 점수 ÷ 1위 점수$
+floor$** · **점수 1점당 가격 = 가격 ÷ GenRank.com 점수** · 예산 안 후보는 입력한 가격 ≤ 예산인 후보 중 가장 높은 순위(최고 점수), 가성비 1위는 점수당 가격 최소 후보.
+
+> 스크린샷 **21장**은 `docs/screenshots/`에 실제 빌드(`dist/`)를 Playwright Chromium으로 조작해 찍은 것입니다(`#cross` 교차 대역전 3선 · 내 예산 모드 · 가격 역전 · 잃는 돈 표 · 기록/오류 배너 포함). 폭 6종(320·360·390·430·768·1280px) 실측은 [`docs/phone-check.md`](docs/phone-check.md), 배치 설계는 [`docs/phone-layout.md`](docs/phone-layout.md), 토큰 실측은 [`docs/design-evidence.md`](docs/design-evidence.md) (실제 CSS: [`static/styles.css`](static/styles.css) · [`static/app.js`](static/app.js)), 태그 점검은 [`docs/seo-check.md`](docs/seo-check.md).
 
 ---
 
@@ -60,7 +81,7 @@ python3 scripts/seo_check.py      # 태그 · JSON-LD · sitemap · 링크 · AP
 
 | URL | `<title>` | `<meta name="description">` | `<meta property="og:image">` |
 |---|---|---|---|
-| 홈 `/` | AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기 (GenRank.com 2026-52 주) | AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기. GenRank.com AI 순위 1~5위의 점수에 내 장바구니 가격을 붙여 손익분기 가격과 가성비 역전을 30초 만에 계산합니다. 이번 주 발견·카테고리 12곳 가격표·내 판독 기록. 측정 주 2026-52 주, 출처: GenRank.com. | `…/assets/og-image.png` |
+| 홈 `/` | AI 추천 역전 · 내 예산 최고 점수 추천기 — AI 1위가 밀리는 가격표 (GenRank.com 2026-52 주) | AI 추천 역전 · 내 예산 최고 점수 추천기. GenRank.com AI 순위 1~5위의 점수에 내 예산·장바구니 가격을 붙여 예산 이하 최고 점수 후보와 1위가 밀리는 손익분기 가격을 30초 만에 계산합니다. AI 교차 대역전 발견 3선·이번 주 발견·카테고리 12곳 가격표·내 판독 기록. 측정 주 2026-52 주, 출처: GenRank.com. | `…/assets/og-image.png` |
 | 카테고리 `/c/products-baby-toys/` | 장난감 AI 추천 1위 레고가 밀리는 가격 — 가격 역전 계산기 (GenRank.com 2026-52 주) | 장난감 GenRank.com AI 추천 1위 레고의 판독 결과: 2위와의 점수 차 3.6%, 거품 주의(체크 3개 중 3개 걸림). 1위 가격을 넣으면 2~5위의 손익분기 가격과 가성비 역전이 바로 계산됩니다. 측정 주 2026-52 주 · 출처: GenRank.com. | `…/assets/og/c/products-baby-toys.png` |
 | 브랜드 `/e/레고/` | 레고 — 장난감 AI 추천 1위 (GenRank.com 2026-52 주) \| 가격 역전 계산기 | GenRank.com 장난감 AI 추천에서 2026-52 주 1위에 오른 레고의 기록. 점수 120.17, 지난주 2위. 4주 포함률 24.2%, 점수를 받은 질문 4개. AI가 어떤 질문에서 이 브랜드를 뽑았는지 봅니다. | `…/assets/og/e/01.png` |
 | 질문 `/q/budget-friendly-toy-brands-ko/` | ‘가성비 좋은 장난감 브랜드는?’ — GenRank.com AI 답변에서 장난감 상위 5개 브랜드는? \| 가격 역전 계산기 | GenRank.com이 AI 6곳에 묻는 장난감 질문 ‘가성비 좋은 장난감 브랜드는?’. 4주 답변에서 각 브랜드가 언급된 비율과 평균 순위를 GenRank.com 브랜드 개요에서 옮겼습니다. 측정 주 2026-52 주, 출처: GenRank.com. | `…/assets/og/q/06.png` |
@@ -176,11 +197,15 @@ GenRank.com은 ChatGPT 계열 · 네이버 AI · Claude · Gemini · 구글 AI �
 
 > “AI 1위를 59,000원에 담았는데, 3위가 29,000원이면 어느 쪽이 점수당 더 싸지?”
 
-**1줄 즉시 가격 역전 계산기** (히어로 h1 바로 아래 — 긴 설명·측정표·카테고리 목록보다 먼저):
+**1줄 즉시 가격 역전 계산기** (히어로 h1 바로 아래 — 긴 설명·측정표·카테고리 목록보다 먼저, 탭 2개):
 
-1. 카테고리 12개 중 하나를 고릅니다 (예: `01 장난감 — 1위 레고`).
-2. **1위 가격**과 **후보(3위) 가격**을 넣습니다 → 바로 아래 **결과 배너**가 즉시 바뀝니다: `가성비 역전` / `1위 유지` / `1위 단독 입력` — 손익분기 가격 · 점수 1점당 가격 · **1위를 그대로 믿으면 잃는 돈(원)**.
-3. 예: 레고 59,000원 vs 3위 피셔프라이스 29,000원 → **가성비 역전 — 점수 1점당 330원 vs 491원 · 3위 손익분기 43,161원 이하 · 잃는 돈 15,839원**.
+- **① 가격 역전 계산** 탭
+  1. 카테고리 12개 중 하나를 고릅니다 (예: `01 장난감 — 1위 레고`).
+  2. **1위 가격**과 **후보(3위) 가격**을 넣습니다 → 바로 아래 **결과 배너**가 즉시 바뀝니다: `가성비 역전` / `1위 유지` / `1위 단독 입력` — 손익분기 가격 · 점수 1점당 가격 · **1위를 그대로 믿으면 잃는 돈(원)**.
+  3. 예: 레고 59,000원 vs 3위 피셔프라이스 29,000원 → **가성비 역전 — 점수 1점당 330원 vs 491원 · 3위 손익분기 43,161원 이하 · 잃는 돈 15,839원**.
+- **② 내 예산 모드** 탭 — **예산 1칸 + 카테고리**만으로:
+  - 예산 이하로 살 수 있는 **1~5위 후보**(가격을 넣은 후보 중 가격 ≤ 예산 · 가장 높은 순위가 최고 점수) · **손익분기 기준 최고 점수 대안**(가격 없이 예산만 넣으면 2위부터 손익분기 지도) · **한 줄 판정**: `예산 50,000원일 때는 1위 레고 대신 3위 피셔프라이스가 예산 안 최고 점수 — 점수당 161원 더 유리` · `② 내 판독 기록에 저장`.
+  - 같은 예산에서 가성비 1위가 1위가 아니면 `가성비 역전` 배너로 표시합니다.
 
 **30초 가격 역전 계산기** (1줄 계산기 바로 아래, 같은 값을 공유 — 2~5위 5개 가격을 모두 비교):
 
@@ -211,6 +236,8 @@ GenRank.com은 ChatGPT 계열 · 네이버 AI · Claude · Gemini · 구글 AI �
 | 04 | **‘가성비’ 질문에서 1위가 후보에게 평균 순위로 밀린 카테고리 3곳** (기록 있는 8곳 중) — 장난감: 레고 42.3%·평균 7.64위 vs 3위 피셔프라이스 30.8%·평균 3.50위 / 인형 및 피규어: Sanrio characters 23.1%·8.17위 vs 팝마트 15.4%·5.75위 / 보드게임 및 퍼즐: 할리갈리 23.1%·3.33위 vs 다빈치 코드 42.3%·2.82위. 또 커피머신·청소기 및 로봇청소기·교육용 및 STEM 완구 3곳은 **1위 브랜드가 그 질문의 4주 상위 10개 기록에 아예 없습니다** | 포함률 = 4주 답변 중 브랜드 언급 비율 · 평균 순위 = 언급된 답변에서의 평균 위치(낮을수록 앞) · 밀림 = 후보 평균 순위가 1위보다 0.5위 이상 낮음 |
 | 05 | **AI 추천 1위를 그대로 믿으면 잃는 돈 — 12개 카테고리 전부, 3위는 1위 가격의 44.4~88.7% 이하이면 이긴다** — 1위 가격 59,000원 기준 3위 손익분기 26,214~52,360원, 잃는 돈 평균 **17,403원** (장난감 15,839 · 보드게임 29,299 · 스터디카페 32,786 …). 6곳은 70% 이하, 1곳은 50% 이하 | 잃는 돈 = 1위 가격 − 3위 손익분기(⌊1위 가격 × 3위 점수 ÷ 1위 점수⌋) · 기준 가격 59,000원은 장난감 예시와 같은 값 (전체 표: 위 D절) |
 
+> 이번 주 발견 카드 위에는 별도로 **「AI 교차 대역전 3선」(`#cross`)** 이 있습니다(README 상단 표 참고): ① 신용카드 질문 조건 대역전 ② 커피머신 AI 엔진 교차 ③ 웹사이트 빌더 포함률↔평균 순위 교차.
+
 ### 카테고리별 1위가 밀리는 가격표
 
 홈의 `#inversion` 섹션에 12개 카테고리 카드를 렌더합니다. 카드마다 **AI 1위 · 2~5위의 손익분기 배수**(예: 3위 피셔프라이스는 1위 가격의 73% 이하) · ‘가성비’ 질문 성적 · 카테고리 계산기 바로가기 · GenRank 원본 링크가 있습니다.
@@ -238,19 +265,19 @@ GenRank.com은 ChatGPT 계열 · 네이버 AI · Claude · Gemini · 구글 AI �
 | 가격 입력 행마다 | `원본 ↗` → `/e/{slug}` |
 | 질문 페이지 표 (행마다) | 브랜드 `/e/` + `질문 원본 ↗` → `/q/{slug}` |
 | 브랜드 페이지 질문 표 (행마다) | `GenRank ↗` → `/q/{slug}` |
+| AI 교차 대역전 3선 카드 (`#cross-01`~`03`) | 행마다 `질문 ↗` → `/q/…` · `브랜드 ↗` → `/e/…` · `카테고리 ↗` → `/c/…` |
 | 이번 주 발견 카드 | `/e/…`, `/c/…`, `/q/…` 직접 연결 |
 | 이번 주 발견 05 — 잃는 돈 표 (행마다) | 1위·3위 브랜드 이름 → `/e/{slug}` · 손익분기 % → `/c/{key}` · `1위 ↗ · 3위 ↗ · 카테고리 ↗` |
 | 카테고리별 1위가 밀리는 가격표 카드 | `/c/…` + GenRank 원본 |
 
 ---
 
-## 5. 자동 갱신 — GitHub Actions
+## 5. 자동 갱신 — GitHub Actions (**활성**)
 
-워크플로 정의: **`docs/refresh-genrank.workflow.yml`** — 같은 내용을 저장소의 **`.github/workflows/refresh-genrank.yml`**로 복사해 커밋해야 활성화되며, 활성화되면 **매주 자동**으로 새 측정 주를 읽어 다시 배포합니다.
+워크플로 파일: **`.github/workflows/refresh-genrank.yml`** — 저장소 `main`에 **커밋 완료**(커밋 `083f554`, `Create refresh-genrank.yml`)이고 GitHub Actions에서 **`active`** 상태입니다(워크플로 이름 「GenRank 스냅샷 자동 갱신」). `docs/refresh-genrank.workflow.yml`은 같은 내용의 사본입니다.
 
-> **현재 상태(정직 고지)**: 이 저장소에는 아직 `.github/workflows/refresh-genrank.yml` 파일이 커밋되어 있지 않아 **자동 실행은 아직 켜져 있지 않습니다.** GitHub 웹에서 `Add file → Create new file` → 이름 `.github/workflows/refresh-genrank.yml` → `docs/refresh-genrank.workflow.yml` 내용을 붙여넣고 Commit 하면 켜집니다. (그 전까지는 아래 수동 갱신 명령을 씁니다.)
-
-- `schedule: cron: '0 15 * * 0'` — UTC 일요일 15:00 = **한국 시간 월요일 00:00**(측정 주는 일요일 00:00 KST에 시작하므로 새 주 데이터를 읽기에 충분한 시각) + `workflow_dispatch` 수동 실행 버튼.
+- `on: schedule: - cron: '0 15 * * 0'` — 매주 일요일 15:00 UTC = **월요일 00:00 KST**(측정 주가 시작하는 시각)에 자동 실행 + **`workflow_dispatch`** 수동 실행 버튼. `permissions: contents: write` · `concurrency: refresh-genrank`.
+- **준비물(사용자 1회)**: 저장소 `Settings → Secrets and variables → Actions → New repository secret`에 이름 **`GENRANK_API_KEY`**로 GenRank.com API 키를 등록하면 다음 주부터 자동 실행됩니다. (시크릿이 비어 있으면 워크플로가 “저장소 시크릿 GENRANK_API_KEY 가 없습니다” 오류로 멈춥니다.) **실제 API 키 값은 이 저장소에 커밋되지 않았습니다.**
 - 단계: `pip install -r requirements.txt` → `python3 scripts/fetch_genrank.py --refresh` → `python3 scripts/build.py` → API 키 값 노출 검사 → `main` 커밋·푸시 → `peaceiris/actions-gh-pages@v4`로 `dist/`를 `gh-pages` 브랜치(GitHub Pages 배포 원본)에 배포.
 - **필요한 설정**: 저장소 `Settings → Secrets and variables → Actions → New repository secret` 이름 `GENRANK_API_KEY`. 키는 워크플로의 `env:`로만 들어가며 **저장소 어디에도 파일로 저장하지 않습니다. 실제 API 키 값은 이 저장소에 커밋되지 않았습니다.**
 - 수동으로 지금 갱신할 때: 같은 워크플로를 `workflow_dispatch`로 실행하거나, 로컬에서 `GENRANK_API_KEY=… python3 scripts/fetch_genrank.py --refresh && python3 scripts/build.py`.
@@ -264,26 +291,27 @@ projects/ai-bubble-checker/
 ├─ README.md
 ├─ requirements.txt
 ├─ .gitignore
-├─ docs/refresh-genrank.workflow.yml       # 자동 갱신 워크플로 정의 (.github/workflows/refresh-genrank.yml 로 복사해 활성화)
+├─ .github/workflows/refresh-genrank.yml   # 자동 갱신 워크플로 (커밋 완료 · GitHub Actions active · cron '0 15 * * 0' + workflow_dispatch)
+├─ docs/refresh-genrank.workflow.yml       # 위 워크플로의 사본 (diff 0)
 ├─ scripts/
 │  ├─ fetch_genrank.py      # GenRank.com API v2 수집 → data/genrank_snapshot.json
-│  ├─ build.py              # 정적 사이트(SSG) + 이번 주 발견(01~05) 자동 계산 + JSON-LD + OG + sitemap
+│  ├─ build.py              # 정적 사이트(SSG) + AI 교차 대역전 3선(compute_cross) + 이번 주 발견(01~05) 자동 계산 + JSON-LD + OG + sitemap
 │  ├─ seo_check.py          # 159개 HTML 태그·JSON-LD·sitemap·링크·키 점검 → docs/seo-check.md
 │  ├─ layout_check.py       # 폭 6종 × 7페이지 + 1줄 계산 상태 실측 → docs/phone-check.md
 │  ├─ style_probe.py        # 색 HEX·글꼴 px·여백·터치 타깃 실측 → docs/design-evidence.md
-│  ├─ make_shots.py         # docs/screenshots/*.png 17장
+│  ├─ make_shots.py         # docs/screenshots/*.png 21장 (교차 3선 · 내 예산 모드 포함)
 │  └─ screenshot.py         # (선택) 로컬 Playwright 검증 스크린샷
 ├─ static/                  # styles.css · app.js (빌드 시 dist/assets/ 로 복사)
 ├─ assets/                  # 폰트(Pretendard) · favicon.svg · og-image.png · og/{c,e,q}/*.png
 ├─ data/genrank_snapshot.json   # 화면에 쓰는 API 실측 스냅샷 (789 KB)
 ├─ raw_api/                 # API 원문 응답 캐시 (재빌드·검증용)
 ├─ docs/
-│  ├─ refresh-genrank.workflow.yml   # 매주 자동 갱신 워크플로 정의 (.github/workflows/ 로 복사 전 — 5절)
-│  ├─ phone-check.md        # 폭 6종 실측 결과 (42칸 + 상태별 8칸 + 1줄 계산 6칸, 전부 0px)
+│  ├─ refresh-genrank.workflow.yml   # 매주 자동 갱신 워크플로 사본 (.github/workflows/refresh-genrank.yml 이 커밋·활성 — 5절)
+│  ├─ phone-check.md        # 폭 6종 실측 결과 (42칸 + 상태별 8칸 + 1줄 계산 6칸 + 내 예산 모드 6칸, 전부 0px)
 │  ├─ phone-layout.md       # 배치·브레이크포인트·디자인 토큰·접근성 설계 기록
 │  ├─ design-evidence.md    # 색 HEX·글꼴 px·여백·터치 타깃 실측 표 (style_probe.py 자동 생성)
 │  ├─ seo-check.md          # 태그·JSON-LD·sitemap·내부 링크·API 키 자동 점검 결과
-│  └─ screenshots/          # README에 삽입한 공개 스크린샷 17장
+│  └─ screenshots/          # README에 삽입한 공개 스크린샷 21장 (desktop/mobile × hero·fastcalc·cross·budget·calculator·records·findings·loss-table·inversion-table + mobile reversal·error-banner + desktop category)
 └─ dist/                    # 빌드 결과 (gh-pages 브랜치로 배포)
    ├─ index.html · c/{key}/ × 12 · e/{slug}/ × 58 · q/{slug}/ × 86 · about/ · 404.html
    ├─ sitemap.xml · robots.txt · data/genrank_snapshot.json
@@ -319,7 +347,7 @@ python3 scripts/fetch_genrank.py --refresh   # API에서 다시 읽어 raw_api/ 
 python3 scripts/build.py                     # 정적 HTML · 이번 주 발견 · OG · sitemap 다시 생성
 ```
 
-`fetch_genrank.py`는 분당 27건 이하로 호출하고 429/5xx는 `Retry-After`만큼 기다려 재시도합니다. `--refresh` 없이 실행하면 캐시(`raw_api/`)를 그대로 읽어 스냅샷만 다시 만듭니다. 한국어 지수는 매주 일요일 00:00(KST)에 시작하는 측정 주 단위로 갱신되며, `/runs?language=ko`에서 최신 `completed` 측정 주를 확인합니다. 평소에는 `docs/refresh-genrank.workflow.yml`을 `.github/workflows/refresh-genrank.yml`로 복사해 둔 워크플로가 일요일 밤(UTC)에 이 과정을 대신합니다.
+`fetch_genrank.py`는 분당 27건 이하로 호출하고 429/5xx는 `Retry-After`만큼 기다려 재시도합니다. `--refresh` 없이 실행하면 캐시(`raw_api/`)를 그대로 읽어 스냅샷만 다시 만듭니다. 한국어 지수는 매주 일요일 00:00(KST)에 시작하는 측정 주 단위로 갱신되며, `/runs?language=ko`에서 최신 `completed` 측정 주를 확인합니다. 저장소에 커밋된 `.github/workflows/refresh-genrank.yml` 워크플로(GitHub Actions `active`)가 매주 일요일 15:00 UTC(월요일 00:00 KST)에 이 과정을 대신합니다.
 
 ### 폭 6종 실측 · 디자인 토큰 · 증빙 스크린샷 재현
 
@@ -330,7 +358,7 @@ export LD_LIBRARY_PATH=/workspace/scratch/pw_libs/usr/lib/x86_64-linux-gnu:/work
 python3 scripts/seo_check.py      # 159개 HTML 태그·JSON-LD·sitemap·링크·키 → docs/seo-check.md
 python3 scripts/layout_check.py   # 320·360·390·430·768·1280px × 7페이지 + 1줄 계산 상태 → docs/phone-check.md
 python3 scripts/style_probe.py    # 색 HEX·글꼴 px·여백·터치 타깃 실측 → docs/design-evidence.md
-python3 scripts/make_shots.py     # docs/screenshots/*.png 17장
+python3 scripts/make_shots.py     # docs/screenshots/*.png 21장
 ```
 
 ---
@@ -387,13 +415,16 @@ python3 scripts/make_shots.py     # docs/screenshots/*.png 17장
 |---|---|---|
 | 정적 생성 | **158페이지** (홈 1 · 카테고리 12 · 브랜드 58 · 질문 86 · 소개 1) + 404 · sitemap 158 URL · OG 이미지 158장 | `scripts/build.py` 출력 |
 | 태그·구조화 데이터 | **159개 HTML 전부** `title`·`description`·`canonical`·`og:url`·`og:title`·`og:description`·`og:image`·`og:image:alt`·`twitter:card`·`robots`·JSON-LD 통과 · 내부 링크 3,084개 깨짐 0 | [`docs/seo-check.md`](docs/seo-check.md) |
-| 가로 넘침 | **폭 6종(320·360·390·430·768·1280px) × 7페이지 = 42칸 모두 0px** · 상태별 8칸 0px · **1줄 즉시 계산 6폭 0px** | [`docs/phone-check.md`](docs/phone-check.md) |
+| 가로 넘침 | **폭 6종(320·360·390·430·768·1280px) × 7페이지 = 42칸 모두 0px** · 상태별 8칸 0px · **1줄 즉시 계산 6폭 0px** · **내 예산 모드 6폭 0px** | [`docs/phone-check.md`](docs/phone-check.md) |
+| AI 교차 대역전 3선 (`#cross`) | 신용카드 7개 질문 1위 = 전체 1~5위 각 1회 · Mr.Life 11.5%·4.33위 vs Deep Oil 100%·1.19위 · 커피머신 AI 6곳 → 4개 1순위 · 웹사이트 빌더 Wix 88.5%·2.65위 vs 아임웹 80.8%·1.24위 · 질문 72개 중 1위 브랜드 1순위 23곳(31.9%) | [`docs/screenshots/desktop-1280-home-cross.png`](docs/screenshots/desktop-1280-home-cross.png) · [`mobile-390-cross.png`](docs/screenshots/mobile-390-cross.png) |
+| 내 예산 모드 (예산 1칸) | 예산 50,000원 + 예시 → `1위 레고 59,000원은 예산 9,000원 초과 · 3위 피셔프라이스 29,000원이 예산 안 최고 점수 · 점수당 330원 vs 491원 → 161원 더 유리` · 예산만 → 2위 48,207원 이하(96%) · 저장/불러오기 동작 | [`docs/screenshots/desktop-1280-home-budget.png`](docs/screenshots/desktop-1280-home-budget.png) · [`mobile-390-budget.png`](docs/screenshots/mobile-390-budget.png) |
 | 콘솔 오류 · 실패 요청 | 0건 | `docs/phone-check.md` |
 | 디자인 토큰 실측 | 색 HEX · 글꼴 px/줄간격/자간 · 여백/테두리 · **최소 터치 타깃 44px** · 흔한 AI 디자인 미사용(그라데이션 0·이모지 0·radius 0) | [`docs/design-evidence.md`](docs/design-evidence.md) |
 | 1줄 즉시 계산기 | h1 아래 `#fast-calc`에서 레고 59,000 / 피셔프라이스 29,000 입력 → 즉시 `가성비 역전` 배너 · 아래 30초 계산기와 같은 값 공유 | [`docs/screenshots/mobile-390-fastcalc.png`](docs/screenshots/mobile-390-fastcalc.png) |
 | 오류·지연·빈 결과 UI | 요청 실패 / 3초 초과 / 빈 결과 배너 + `다시 시도` 동작 확인 | [`docs/screenshots/mobile-390-error-banner.png`](docs/screenshots/mobile-390-error-banner.png) |
 | 가성비 역전 계산 | 레고 59,000원 vs 피셔프라이스 29,000원 → 3위 손익분기 43,161원 이하, 점수당 330원 vs 491원, **잃는 돈 15,839원**, `가성비 역전` | [`docs/screenshots/mobile-390-reversal.png`](docs/screenshots/mobile-390-reversal.png) |
 | 잃는 돈 표 (발견 05) | 12개 카테고리 전부 계산 · 평균 17,403원(59,000원 기준) · 44.4~88.7% 이하 | [`docs/screenshots/desktop-1280-home-loss-table.png`](docs/screenshots/desktop-1280-home-loss-table.png) |
+| 자동 갱신 워크플로 | `.github/workflows/refresh-genrank.yml` 커밋(`083f554`) · GitHub Actions `active` · cron `0 15 * * 0` + `workflow_dispatch` · 시크릿 `GENRANK_API_KEY` 필요(키 값 미커밋) | `gh workflow list` · 5절 |
 | 내 판독 기록 · 찜 · 리마인더 · .ics | 저장/불러오기/삭제, 찜 칩, `2026-53 주 (2026-12-27)` 체크, .ics 다운로드 동작 확인 | [`docs/screenshots/desktop-1280-home-records.png`](docs/screenshots/desktop-1280-home-records.png) |
 | API 키 노출 | 저장소 전체 키 패턴 `grk_` **0건** | 아래 명령 · [`docs/seo-check.md`](docs/seo-check.md) |
 | 검색 노출(SSG) | 첫 HTML에 본문·제목·`meta description`·Open Graph(`og:image` 1200×630)·`canonical`·JSON-LD `@graph`(WebApplication·Dataset·BreadcrumbList) 포함, `noindex`는 404만 | `dist/**/index.html` |
