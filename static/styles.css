@@ -356,6 +356,119 @@ button {
   gap: 10px 12px;
   margin-top: 26px;
 }
+
+/* ───────────────────────── 히어로 1줄 즉시 계산 (설명·측정표보다 먼저) ───────────────────────── */
+.hero-grid--after {
+  margin-top: 34px;
+}
+.hero-grid--after .hero-lead {
+  margin-top: 0;
+}
+.fast-calc {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.72fr) minmax(0, 0.92fr);
+  gap: 10px 14px;
+  align-items: end;
+  background: var(--paper-2);
+  border: 1px solid var(--ink);
+  padding: 14px 16px 16px;
+  box-shadow: 6px 6px 0 rgba(27, 27, 24, 0.08);
+  max-width: 980px;
+}
+.fc-item {
+  min-width: 0;
+}
+.fc-item label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fc-item label small {
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-3);
+  margin-left: 4px;
+  font-size: 11.5px;
+}
+.fast-calc .selectbox {
+  margin-top: 0;
+}
+.fast-calc .selectbox select {
+  padding: 9px 30px 9px 10px;
+  font-size: 15px;
+  min-height: 46px;
+}
+.fc-field {
+  min-height: 46px;
+}
+.fc-field input {
+  font-size: 19px;
+  padding: 8px 6px 8px 10px;
+  min-height: 44px;
+}
+.fc-verdict {
+  margin-top: 12px;
+  max-width: 980px;
+  border: 1px solid var(--ink);
+  border-left: 6px solid var(--ink);
+  background: var(--paper-2);
+  padding: 12px 14px 12px;
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  font-weight: 800;
+  line-height: 1.42;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+}
+.fc-verdict .fc-tag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 7px 3px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  vertical-align: 2px;
+}
+.fc-verdict small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  letter-spacing: 0;
+  line-height: 1.55;
+}
+.fc-verdict--reversal {
+  border-left-color: var(--red);
+}
+.fc-verdict--reversal .fc-tag {
+  background: var(--red);
+}
+.fc-verdict--keep {
+  border-left-color: var(--green);
+}
+.fc-verdict--keep .fc-tag {
+  background: var(--green);
+}
+.fc-foot {
+  margin-top: 8px;
+  max-width: 980px;
+  font-size: 12px;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+.fc-foot .linkbtn {
+  font-size: 12px;
+  margin-right: 4px;
+}
 .btn {
   display: inline-flex;
   align-items: center;
@@ -1715,6 +1828,12 @@ code {
     flex-direction: column;
     gap: 6px;
   }
+  .fast-calc {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .fc-item--cat {
+    grid-column: 1 / -1;
+  }
   .sec-meta {
     text-align: left;
   }
@@ -1758,6 +1877,53 @@ code {
   }
   .hero-lead {
     margin-top: 16px;
+  }
+  .hero-grid--after {
+    margin-top: 26px;
+  }
+  .hero-grid--after .hero-lead {
+    margin-top: 0;
+  }
+  .fast-calc {
+    padding: 12px 12px 14px;
+    gap: 8px 10px;
+  }
+  .fast-calc .selectbox select {
+    font-size: 14px;
+    min-height: 48px;
+  }
+  .fc-field {
+    min-height: 48px;
+  }
+  .fc-field input {
+    font-size: 18px;
+    padding: 10px 4px 10px 8px;
+    min-height: 46px;
+  }
+  .btn,
+  .btn--small,
+  .bookmark-btn {
+    min-height: 44px;
+  }
+  .bm-pick {
+    min-height: 44px;
+    padding: 8px 10px 9px;
+  }
+  .tag {
+    min-height: 44px;
+  }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .qc-row .field input,
+  .price-row .field input {
+    min-height: 44px;
+  }
+  .fc-verdict {
+    padding: 10px 12px;
+    font-size: 15.5px;
   }
   .ticker-inner span + span::before {
     display: none;
@@ -1951,6 +2117,16 @@ code {
   .hero h1 {
     font-size: clamp(2rem, 9.4vw, 2.55rem);
   }
+  .fast-calc {
+    gap: 8px;
+  }
+  .fc-item label {
+    letter-spacing: 0.04em;
+    white-space: normal;
+  }
+  .fc-field input {
+    font-size: 17px;
+  }
   .ticket {
     padding: 16px 14px 14px;
   }
@@ -2095,6 +2271,21 @@ code {
 }
 .data-banner-retry {
   flex: none;
+}
+
+/* 05 — 1위를 그대로 믿으면 잃는 돈 표는 발견 격자 전체 폭 */
+#finding-05 {
+  grid-column: 1 / -1;
+}
+#finding-05 .finding-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+}
+@media (max-width: 980px) {
+  #finding-05 .finding-rows {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* 이번 주 발견 */

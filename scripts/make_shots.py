@@ -63,6 +63,14 @@ def main() -> None:
         page.screenshot(path=str(OUT / "desktop-1280-home-hero.png"))
         made.append("desktop-1280-home-hero.png")
 
+        # 1줄 즉시 계산 — 예시 입력 → 결과 배너
+        page.click("#fc-example")
+        page.wait_for_timeout(300)
+        page.evaluate("window.scrollTo(0,0)")
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(OUT / "desktop-1280-home-fastcalc.png"))
+        made.append("desktop-1280-home-fastcalc.png")
+
         # 30초 계산기 — 예시 입력(레고 59,000 vs 피셔프라이스 29,000) 상태
         page.click("#qc-example")
         page.wait_for_timeout(300)
@@ -82,6 +90,11 @@ def main() -> None:
         scroll_to(page, "#findings", offset=-20)
         page.screenshot(path=str(OUT / "desktop-1280-home-findings.png"))
         made.append("desktop-1280-home-findings.png")
+
+        # 이번 주 발견 05 — 1위를 그대로 믿으면 잃는 돈
+        scroll_to(page, "#finding-05", offset=-20)
+        page.screenshot(path=str(OUT / "desktop-1280-home-loss-table.png"))
+        made.append("desktop-1280-home-loss-table.png")
 
         # 카테고리별 1위가 밀리는 가격표
         scroll_to(page, "#inversion", offset=-20)
@@ -109,6 +122,14 @@ def main() -> None:
         page.wait_for_timeout(200)
         page.screenshot(path=str(OUT / "mobile-390-home.png"))
         made.append("mobile-390-home.png")
+
+        # 1줄 즉시 계산 — 예시 입력 → 결과 배너
+        page.click("#fc-example")
+        page.wait_for_timeout(300)
+        page.evaluate("window.scrollTo(0,0)")
+        page.wait_for_timeout(200)
+        page.screenshot(path=str(OUT / "mobile-390-fastcalc.png"))
+        made.append("mobile-390-fastcalc.png")
 
         # 30초 계산기 — 빈 상태
         scroll_to(page, "#calc", offset=-10)
@@ -138,6 +159,11 @@ def main() -> None:
         scroll_to(page, "#findings", offset=-10)
         page.screenshot(path=str(OUT / "mobile-390-findings.png"))
         made.append("mobile-390-findings.png")
+
+        # 이번 주 발견 05 — 잃는 돈 표
+        scroll_to(page, "#finding-05", offset=-10)
+        page.screenshot(path=str(OUT / "mobile-390-loss-table.png"))
+        made.append("mobile-390-loss-table.png")
 
         # 카테고리별 1위가 밀리는 가격표
         scroll_to(page, "#inversion", offset=-10)

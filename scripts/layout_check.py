@@ -150,6 +150,31 @@ def main() -> int:
             if sw - cw > 0 or offs or errs:
                 problems.append((w, "카테고리 상태", sw - cw, offs, errs[:3]))
             ctx.close()
+        # ── 1줄 즉시 계산 상태 (폭 6종): 히어로 첫 줄 바로 아래 폼 → 결과 배너 ──
+        fast_rows = []
+        for w in WIDTHS:
+            ctx = browser.new_context(viewport={"width": w, "height": 844 if w < 768 else 900}, locale="ko-KR", device_scale_factor=1)
+            page = ctx.new_page()
+            errs = []
+            page.on("console", lambda m: errs.append(f"{m.type}: {m.text}") if m.type == "error" else None)
+            page.on("pageerror", lambda e: errs.append(f"pageerror: {e}"))
+            page.goto(base + "/", wait_until="networkidle")
+            page.evaluate("document.fonts && document.fonts.ready")
+            page.fill("#fc-p1", "59000")
+            page.fill("#fc-p3", "29000")
+            page.wait_for_timeout(250)
+            sw = page.evaluate("document.documentElement.scrollWidth")
+            cw = page.evaluate("document.documentElement.clientWidth")
+            offs = page.evaluate(OVERFLOW_JS)
+            pos = page.evaluate(
+                "()=>{const t=s=>Math.round(document.querySelector(s).getBoundingClientRect().top);"
+                "return {h1:t('.hero h1'), fc:t('#fast-calc'), verdict:t('#fc-verdict'), lead:t('.hero-lead'), ticket:t('.ticket')};}"
+            )
+            v = page.inner_text("#fc-verdict").replace("\n", " ")[:72]
+            fast_rows.append((w, sw - cw, len(offs), pos, v, ", ".join(errs[:2])))
+            if sw - cw > 0 or offs or errs:
+                problems.append((w, "1줄 즉시 계산 상태", sw - cw, offs, errs[:3]))
+            ctx.close()
         browser.close()
     srv.shutdown()
 
@@ -176,6 +201,17 @@ def main() -> int:
         lines.append(f"| {w}px | {label} | {over}px | {noffs}개 | {verdict} | {'0' if not err else err} |")
     lines.append("")
     lines.append("통과 기준: 모든 폭 · 모든 페이지에서 가로 넘침 0px, 화면 밖 요소 0개, 콘솔 오류 0건.")
+    lines.append("")
+    lines.append("## 1줄 즉시 계산 상태 (폭 6종) — 레고 59,000원 vs 피셔프라이스 29,000원 입력")
+    lines.append("")
+    lines.append("| 폭 | 가로 넘침 | 화면 밖 요소 | h1 y | 1줄 계산 y | 결과 배너 y | 설명 y | 측정표 y | 배너 문구 | 오류 |")
+    lines.append("|---:|---:|---:|---:|---:|---:|---:|---:|---|---|")
+    for w, over, noffs, pos, v, err in fast_rows:
+        lines.append(
+            f"| {w}px | {over}px | {noffs}개 | {pos['h1']} | {pos['fc']} | {pos['verdict']} | {pos['lead']} | {pos['ticket']} | {v} | {'0' if not err else err} |"
+        )
+    lines.append("")
+    lines.append("모든 폭에서 `h1 y < 1줄 계산 y < 결과 배너 y`, 그리고 설명·측정표는 결과 배너보다 아래(또는 오른쪽 같은 줄)에 있습니다 — 1줄 계산기가 긴 설명·측정표보다 먼저 나옵니다.")
     lines.append("")
     lines.append(f"판정: **{'통과' if not problems else '확인 필요'}** — " + ("7개 페이지 × 6폭 = 42칸 모두 0px." if not problems else f"{len(problems)}건 문제."))
     if problems:

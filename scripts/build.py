@@ -637,7 +637,54 @@ def fmt_mean(x) -> str:
 # ───────────────────────── HTML 조각 ─────────────────────────
 
 
-def html_head(*, title, desc, canonical, og_title, og_desc, og_image, depth, page_kind, extra_meta="") -> str:
+def _webapp_ld() -> dict:
+    """모든 페이지에 공통으로 넣는 WebApplication 구조화 데이터 (JSON-LD)."""
+    return {
+        "@type": "WebApplication",
+        "name": SITE_FULL,
+        "url": SITE_URL + "/",
+        "description": (
+            "GenRank.com AI 추천 순위 1~5위 점수에 장바구니 가격을 붙여 손익분기 가격과 가성비 역전을 계산하는 무료 정적 웹 계산기."
+        ),
+        "applicationCategory": "ShoppingApplication",
+        "operatingSystem": "Any (static HTML, web browser)",
+        "inLanguage": "ko-KR",
+        "isAccessibleForFree": True,
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
+        "isBasedOn": {
+            "@type": "Dataset",
+            "name": f"GenRank.com AI 추천 순위 ({snapshot_week_label})",
+            "url": GENRANK_KO,
+            "creator": {"@type": "Organization", "name": "GenRank.com", "url": GENRANK},
+        },
+    }
+
+
+def _dataset_ld(name: str, url: str, desc: str) -> dict:
+    """이 페이지가 보여 주는 GenRank.com 순위 데이터를 Dataset으로 설명."""
+    return {
+        "@type": "Dataset",
+        "name": name,
+        "url": url,
+        "description": desc,
+        "isAccessibleForFree": True,
+        "inLanguage": "ko-KR",
+        "creator": {"@type": "Organization", "name": "GenRank.com", "url": GENRANK},
+        "isBasedOn": GENRANK_KO,
+        "temporalCoverage": snapshot_week_start,
+    }
+
+
+def _jsonld(nodes: list) -> str:
+    graph = {"@context": "https://schema.org", "@graph": nodes}
+    return (
+        '<script type="application/ld+json">'
+        + json.dumps(graph, ensure_ascii=False).replace("</", "<\\/")
+        + "</script>"
+    )
+
+
+def html_head(*, title, desc, canonical, og_title, og_desc, og_image, depth, page_kind, extra_meta="", robots="index,follow,max-image-preview:large") -> str:
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -654,12 +701,13 @@ def html_head(*, title, desc, canonical, og_title, og_desc, og_image, depth, pag
 <meta property="og:image" content="{esc(og_image)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(og_title)}">
 <meta property="og:url" content="{esc(canonical)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(og_title)}">
 <meta name="twitter:description" content="{esc(og_desc)}">
 <meta name="twitter:image" content="{esc(og_image)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="{esc(robots)}">
 <link rel="icon" type="image/svg+xml" href="{href_asset('favicon.svg', depth)}">
 <link rel="stylesheet" href="{href_asset('styles.css', depth)}">
 {extra_meta}
@@ -1301,6 +1349,33 @@ def compute_findings(snapshot: dict, derived: dict) -> dict:
     same_brand.sort(key=lambda x: x["gap"])
     vq_rev.sort(key=lambda x: (x["r1"]["mean"] or 0) - (x["best"]["mean"] or 0), reverse=True)
 
+    # 05 — AI 추천 1위를 그대로 믿으면 잃는 돈(원) 표 (기준: 1위 가격 59,000원 = 장난감 예시 장바구니)
+    loss_base = 59000
+    loss_table = []
+    for cat in cats:
+        d = derived[cat["key"]]
+        top = d["top"]
+        if len(top) < 3:
+            continue
+        r1, r3 = top[0], top[2]
+        s1, s3 = float(r1["score"]), float(r3["score"])
+        if not s1:
+            continue
+        ratio = s3 / s1 * 100.0
+        be = math.floor(loss_base * s3 / s1)
+        loss_table.append(
+            {
+                "key": cat["key"],
+                "name": cat["name"],
+                "cat_url": cat["url"],
+                "r1": {"name": r1["name"], "score": s1, "url": r1["url"]},
+                "r3": {"name": r3["name"], "score": s3, "url": r3["url"]},
+                "ratio": ratio,
+                "be": be,
+                "loss": loss_base - be,
+            }
+        )
+
     return {
         "week": snapshot.get("week_label") or "",
         "week_start": snapshot.get("week_start") or "",
@@ -1315,6 +1390,8 @@ def compute_findings(snapshot: dict, derived: dict) -> dict:
         "flip_cats": flip_cats,
         "steady": steady,
         "lead_rest": lead_rest,
+        "loss_base": loss_base,
+        "loss_table": loss_table,
     }
 
 
@@ -1453,6 +1530,64 @@ def finding_cards_home(f: dict) -> list:
                 ),
                 "formula": "포함률 = 4주 답변 중 브랜드 언급 비율 · 평균 순위 = 언급된 답변에서의 평균 위치(낮을수록 앞) · 밀림 = 후보 평균 순위가 1위보다 0.5위 이상 낮음",
                 "links": [(c["name"] + " 질문", c["q"]["url"] or GENRANK_KO) for c in f["vq_rev"]],
+            }
+        )
+
+    # 05 — AI 추천 1위를 그대로 믿으면 잃는 돈(원) — 3위 손익분기 실측 표
+    if f.get("loss_table"):
+        lt = f["loss_table"]
+        base = f.get("loss_base") or 59000
+        rows = []
+        for x in lt:
+            rows.append(
+                f'<li><a class="f-cat" href="{href_category(x["key"], 0)}">{esc(x["name"])}</a>'
+                f'<span class="f-main"><b><a class="f-brandlink" href="{esc(x["r1"]["url"])}" rel="noopener">{esc(x["r1"]["name"])}</a></b> {fmt_score(x["r1"]["score"])}점 '
+                f'→ 3위 <b><a class="f-brandlink" href="{esc(x["r3"]["url"])}" rel="noopener">{esc(x["r3"]["name"])}</a></b> {fmt_score(x["r3"]["score"])}점 '
+                f'<span class="f-arrow"><a href="{esc(x["cat_url"])}" rel="noopener">{x["ratio"]:.1f}% 이하 ↗</a></span></span>'
+                f'<span class="f-num num">잃는 돈 {fmt_int(x["loss"])}원</span>'
+                f'<span class="f-links">{_ext_link("1위", x["r1"]["url"])}{_ext_link("3위", x["r3"]["url"])}{_ext_link("카테고리", x["cat_url"])}</span></li>'
+            )
+        avg_loss = round(sum(x["loss"] for x in lt) / len(lt))
+        min_x = min(lt, key=lambda x: x["ratio"])
+        max_x = max(lt, key=lambda x: x["ratio"])
+        under70 = sum(1 for x in lt if x["ratio"] <= 70.0)
+        under50 = sum(1 for x in lt if x["ratio"] <= 50.0)
+        toy = next((x for x in lt if x["key"] == "products-baby-toys"), None)
+        ex = ""
+        if toy:
+            tw1 = round(59000 / toy["r1"]["score"])
+            tw3 = round(29000 / toy["r3"]["score"])
+            ex = (
+                f"예: 장난감 1위 {esc(toy['r1']['name'])} 59,000원 vs 3위 {esc(toy['r3']['name'])} 29,000원 → "
+                f"점수 1점당 {fmt_int(tw1)}원 vs {fmt_int(tw3)}원, 3위 손익분기 {fmt_int(toy['be'])}원 이하, "
+                f"1위를 그대로 믿으면 잃는 돈 {fmt_int(toy['loss'])}원(59,000 − {fmt_int(toy['be'])}). "
+            )
+        cards.append(
+            {
+                "no": "05",
+                "tag": "1위를 그대로 믿으면 잃는 돈",
+                "figure": fmt_int(avg_loss),
+                "unit": f"원 — 1위 가격 {fmt_int(base)}원 기준 평균",
+                "title": (
+                    f"AI 추천 1위를 그대로 믿으면 잃는 돈 — {len(lt)}개 카테고리 전부, "
+                    f"3위는 1위 가격의 {min_x['ratio']:.1f}~{max_x['ratio']:.1f}% 이하이면 이긴다"
+                ),
+                "rows": "".join(rows),
+                "body": (
+                    ex
+                    + f"1위 가격을 {fmt_int(base)}원으로 맞춰 3위 손익분기를 계산하면 "
+                    f"{fmt_int(min(x['be'] for x in lt))}~{fmt_int(max(x['be'] for x in lt))}원이고, "
+                    f"{len(lt)}곳 중 {under70}곳은 1위 가격의 70% 이하, {under50}곳은 50% 이하"
+                    f"({esc(min_x['name'])} {min_x['ratio']:.1f}%)에서 이미 3위가 이깁니다. 가장 높은 곳도 "
+                    f"{esc(max_x['name'])} {max_x['ratio']:.1f}% 이하입니다. "
+                    f"1위를 그대로 믿으면 카테고리마다 평균 {fmt_int(avg_loss)}원을 더 내는 셈입니다."
+                ),
+                "formula": (
+                    f"잃는 돈 = 1위 가격 − 3위 손익분기(= floor(1위 가격 × 3위 점수 ÷ 1위 점수)) · "
+                    f"기준 가격 {fmt_int(base)}원은 장난감 예시 장바구니(레고 59,000원)와 같은 값 · "
+                    f"점수 1점당 가격 = 가격 ÷ GenRank.com 점수 · 3위 = 카테고리 순위 3위"
+                ),
+                "links": [("GenRank.com", GENRANK_KO)],
             }
         )
     return cards
@@ -1599,7 +1734,7 @@ def finding_card_html(card: dict, depth: int) -> str:
     extra_links = " · ".join(
         f'<a href="{esc(u)}" rel="noopener">{esc(t)} ↗</a>' for t, u in card.get("links", []) if u
     )
-    return f"""<article class="finding">
+    return f"""<article class="finding" id="finding-{card['no']}">
   <div class="finding-head"><span class="finding-no num">{card['no']}</span><span class="finding-tag">{card['tag']}</span></div>
   <p class="finding-figure"><b class="num">{card['figure']}</b><span>{esc(card['unit'])}</span></p>
   <h3 class="finding-title">{card['title']}</h3>
@@ -1668,6 +1803,39 @@ def quick_data(snapshot: dict, derived: dict) -> dict:
     }
 
 
+def fast_calc_section(snapshot: dict, derived: dict) -> str:
+    """히어로 첫 줄 바로 아래의 1줄 즉시 가격 역전 계산 입력 폼.
+
+    설계 원칙: 긴 설명·측정표(티켓)·카테고리 목록보다 **먼저** 온다.
+    카테고리 + 1위 가격 + 후보(3위) 가격 3개 입력 → 바로 아래 결과 배너.
+    같은 값이 아래 30초 계산기(qc-*)와 공유된다(app.js).
+    """
+    data = quick_data(snapshot, derived)
+    options = "".join(
+        f'<option value="{esc(c["key"])}">{i:02d} {esc(c["name"])} — 1위 {esc(c["rankings"][0]["name"])}</option>'
+        for i, c in enumerate(data["categories"], 1)
+    )
+    toy = data["categories"][0]
+    r1 = toy["rankings"][0]
+    cand = toy["rankings"][2] if len(toy["rankings"]) > 2 else toy["rankings"][1]
+    return f"""<form class="fast-calc" id="fast-calc" autocomplete="off" onsubmit="return false" aria-label="1줄 가격 역전 계산 — 카테고리와 1위·후보 가격을 넣으면 바로 판정합니다">
+  <div class="fc-item fc-item--cat">
+    <label for="fc-cat">카테고리</label>
+    <div class="selectbox"><select id="fc-cat" aria-label="카테고리 선택">{options}</select></div>
+  </div>
+  <div class="fc-item">
+    <label for="fc-p1">1위 가격</label>
+    <div class="field fc-field"><input id="fc-p1" data-fcprice="1" type="text" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="59,000" aria-label="1위 {esc(r1['name'])} {esc(toy['unit'])}"><span class="won">원</span></div>
+  </div>
+  <div class="fc-item">
+    <label for="fc-p3">후보 가격 <small id="fc-cand">{cand['rank']}위 {esc(cand['name'])}</small></label>
+    <div class="field fc-field"><input id="fc-p3" data-fcprice="{cand['rank']}" type="text" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="29,000" aria-label="{cand['rank']}위 {esc(cand['name'])} {esc(toy['unit'])}"><span class="won">원</span></div>
+  </div>
+</form>
+<p class="fc-verdict fc-verdict--neutral" id="fc-verdict" role="status" aria-live="polite"><span class="fc-tag">바로 계산</span>카테고리를 고르고 <b>1위 가격</b>과 <b>후보 가격</b>을 넣으면 여기에 즉시 판정이 나옵니다.<small>예: 장난감 — 레고 59,000원 vs 3위 피셔프라이스 29,000원 → 가성비 역전.</small></p>
+<p class="fc-foot"><button type="button" class="linkbtn" id="fc-example">예시 채우기 — 레고 59,000원 vs 피셔프라이스 29,000원</button> · 손익분기 = 1위 가격 × 후보 점수 ÷ 1위 점수 · 점수 1점당 가격 = 가격 ÷ GenRank.com 점수 · 입력값은 이 브라우저에만 저장 · <a href="#calc">2~5위 전체 계산기 ↓</a></p>"""
+
+
 def quick_calc_section(snapshot: dict, derived: dict) -> str:
     data = quick_data(snapshot, derived)
     data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
@@ -1680,9 +1848,9 @@ def quick_calc_section(snapshot: dict, derived: dict) -> str:
   <div class="wrap">
     <div class="sec-head sec-head--row">
       <div>
-        <p class="kicker">30초 가격 역전 계산기 — 첫 화면에서 바로 쓰기</p>
+        <p class="kicker">30초 가격 역전 계산기 — 2~5위 5개 가격을 모두 넣어 비교</p>
         <h2>1위 가격과 후보 가격을 넣으면, <span class="hl">1위가 밀리는 가격</span>이 바로 나옵니다</h2>
-        <p class="sec-lead">예: <strong>내일 아이 생일 선물을 결제하기 전날 밤, 레고 59,000원 vs 피셔프라이스 29,000원</strong>. 카테고리를 고르고 1위와 후보의 장바구니 가격을 넣으면 <strong>손익분기 가격</strong>(= 1위 가격 × 후보 점수 ÷ 1위 점수)과 <strong>점수 1점당 가격</strong>, <strong>가성비 역전 여부</strong>가 즉시 계산됩니다. 입력한 가격은 이 브라우저에만 저장됩니다.</p>
+        <p class="sec-lead">바로 위 <strong>1줄 계산기</strong>와 같은 값으로, 여기서는 2~5위 5개 가격을 모두 넣어 비교합니다. 예: <strong>내일 아이 생일 선물을 결제하기 전날 밤, 레고 59,000원 vs 피셔프라이스 29,000원</strong>. 1위와 후보의 장바구니 가격을 넣으면 <strong>손익분기 가격</strong>(= 1위 가격 × 후보 점수 ÷ 1위 점수)과 <strong>점수 1점당 가격</strong>, <strong>가성비 역전 여부</strong>가 즉시 계산됩니다. 입력한 가격은 이 브라우저에만 저장됩니다.</p>
       </div>
       <p class="sec-meta">GenRank.com {esc(snapshot.get('week_label'))} · 방법론 v{esc(snapshot.get('methodology_version'))}<br>가격은 방문자 입력값 · 순위·점수는 API 실측</p>
     </div>
@@ -1885,16 +2053,21 @@ def home_page(snapshot: dict, derived: dict, questions_by_slug: dict, findings: 
             f'<span class="index-top">2위와의 차이 <b>{pct_pts(d["gap_pct"])}%</b> · {esc(d["stamp"]["label"])}<span class="st {st_cls}">3개 중 {d["warns"]}개 걸림</span></span>'
             f"</a>"
         )
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": SITE_NAME,
-        "url": SITE_URL + "/",
-        "inLanguage": "ko-KR",
-        "description": desc,
-        "isBasedOn": {"@type": "Dataset", "name": "GenRank.com AI 추천 순위", "url": GENRANK_KO},
-    }
-    ld_json = json.dumps(ld, ensure_ascii=False)
+    ld_nodes = [
+        {
+            "@type": "WebSite",
+            "name": SITE_NAME,
+            "url": SITE_URL + "/",
+            "inLanguage": "ko-KR",
+            "description": desc,
+        },
+        _webapp_ld(),
+        _dataset_ld(
+            f"GenRank.com AI 추천 순위 12개 카테고리 스냅샷 ({snapshot.get('week_label')})",
+            SITE_URL + "/data/genrank_snapshot.json",
+            desc,
+        ),
+    ]
     return f"""{html_head(
         title=f"AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기 (GenRank.com {snapshot.get('week_label')})",
         desc=desc,
@@ -1904,21 +2077,22 @@ def home_page(snapshot: dict, derived: dict, questions_by_slug: dict, findings: 
         og_image=SITE_URL + "/assets/og-image.png",
         depth=0,
         page_kind="home",
-        extra_meta=f'<script type="application/ld+json">{ld_json}</script>',
+        extra_meta=_jsonld(ld_nodes),
     )}
 <body>
 {masthead(snapshot, 0, "calc")}
 <main id="main">
-  <section class="hero wrap">
-    <div class="hero-grid">
+  <section class="hero hero--fast wrap" id="top">
+    <p class="kicker">장바구니에 넣기 전 30초 · GenRank.com <span class="nowrap">{esc(snapshot.get('week_label'))}</span></p>
+    <h1 style="margin-top:16px;">AI 추천 1위가 밀리는<br><span class="hl">가격표, 내 가격으로 30초</span></h1>
+    {fast_calc_section(snapshot, derived)}
+    <div class="hero-grid hero-grid--after">
       <div>
-        <p class="kicker">장바구니에 넣기 전 30초 · GenRank.com <span class="nowrap">{esc(snapshot.get('week_label'))}</span></p>
-        <h1 style="margin-top:16px;">AI 추천 1위가 밀리는<br><span class="hl">가격표, 내 가격으로 30초</span></h1>
         <p class="hero-lead">GenRank.com은 {esc(surface_names or 'AI 6곳')} 같은 AI 서비스 {len(surfaces) or 6}곳에 매주 같은 질문을 하고, 답변에 나온 브랜드를 세어 순위를 냅니다. 이 계산기는 <strong>AI 1위와 2~5위의 점수</strong>에 <strong>내 장바구니 가격</strong>을 붙여, 1위가 2~5위에게 역전되는 가격을 계산합니다. 예: 내일 아이 생일 선물 결제 전날 밤, 레고 59,000원 vs 피셔프라이스 29,000원.</p>
         <div class="hero-cta">
-          <a class="btn btn--solid" href="#calc">30초 계산기로 바로 가기 ↓</a>
-          <a class="btn" href="#inversion">1위가 밀리는 가격표 ↓</a>
+          <a class="btn btn--solid" href="#calc">2~5위 전체 계산기 ↓</a>
           <a class="btn" href="#findings">이번 주 발견 ↓</a>
+          <a class="btn" href="#inversion">1위가 밀리는 가격표 ↓</a>
         </div>
       </div>
       {ticket_home(snapshot)}
@@ -1977,15 +2151,21 @@ def category_page(cat: dict, d: dict, snapshot: dict, questions_by_slug: dict, f
         f"{d['stamp']['label']}(체크 3개 중 {d['warns']}개 걸림). 1위 가격을 넣으면 2~5위의 손익분기 가격과 가성비 역전이 바로 계산됩니다. "
         f"측정 주 {snapshot.get('week_label')} · 출처: GenRank.com."
     )
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": SITE_URL + "/"},
-            {"@type": "ListItem", "position": 2, "name": name, "item": canon_category(cat["key"])},
-        ],
-    }
-    ld_json = json.dumps(ld, ensure_ascii=False)
+    ld_nodes = [
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": SITE_URL + "/"},
+                {"@type": "ListItem", "position": 2, "name": name, "item": canon_category(cat["key"])},
+            ],
+        },
+        _webapp_ld(),
+        _dataset_ld(
+            f"{name} GenRank.com AI 추천 순위 ({snapshot.get('week_label')})",
+            canon_category(cat["key"]),
+            desc,
+        ),
+    ]
     return f"""{html_head(
         title=title,
         desc=desc,
@@ -1995,7 +2175,7 @@ def category_page(cat: dict, d: dict, snapshot: dict, questions_by_slug: dict, f
         og_image=f"{SITE_URL}/assets/og/c/{cat['key']}.png",
         depth=2,
         page_kind="category",
-        extra_meta=f'<script type="application/ld+json">{ld_json}</script>',
+        extra_meta=_jsonld(ld_nodes),
     )}
 <body>
 {masthead(snapshot, 2, "calc")}
@@ -2112,16 +2292,17 @@ def entity_page(ent: dict, snapshot: dict, derived: dict, questions_by_slug: dic
     srcs = " · ".join(
         f'{esc(s.get("domain"))} <span class="num">{s.get("answers")}회</span>' for s in (ov.get("sources") or [])[:4]
     ) or "기록 없음"
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": SITE_URL + "/"},
-            {"@type": "ListItem", "position": 2, "name": cat["name"], "item": canon_category(cat["key"])},
-            {"@type": "ListItem", "position": 3, "name": name, "item": canon_entity(slug)},
-        ],
-    }
-    ld_json = json.dumps(ld, ensure_ascii=False)
+    ld_nodes = [
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": SITE_URL + "/"},
+                {"@type": "ListItem", "position": 2, "name": cat["name"], "item": canon_category(cat["key"])},
+                {"@type": "ListItem", "position": 3, "name": name, "item": canon_entity(slug)},
+            ],
+        },
+        _webapp_ld(),
+    ]
     return f"""{html_head(
         title=title,
         desc=desc,
@@ -2131,7 +2312,7 @@ def entity_page(ent: dict, snapshot: dict, derived: dict, questions_by_slug: dic
         og_image=f"{SITE_URL}/assets/og/e/{ent['og_file']}",
         depth=2,
         page_kind="entity",
-        extra_meta=f'<script type="application/ld+json">{ld_json}</script>',
+        extra_meta=_jsonld(ld_nodes),
     )}
 <body>
 {masthead(snapshot, 2, "index")}
@@ -2230,16 +2411,17 @@ def question_page(q: dict, snapshot: dict, questions_by_slug: dict, cat_derived:
             f'<a class="ext" href="{esc(r["url"])}" rel="noopener">GenRank.com ↗</a></td>{cells}'
             f'<td class="num"><a class="qsrc" href="{esc(q["url"])}" rel="noopener">질문 원본 ↗</a></td></tr>'
         )
-    ld = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": SITE_URL + "/"},
-            {"@type": "ListItem", "position": 2, "name": main_cat["name"], "item": canon_category(main_cat["key"])},
-            {"@type": "ListItem", "position": 3, "name": text, "item": canon_question(slug)},
-        ],
-    }
-    ld_json = json.dumps(ld, ensure_ascii=False)
+    ld_nodes = [
+        {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": SITE_URL + "/"},
+                {"@type": "ListItem", "position": 2, "name": main_cat["name"], "item": canon_category(main_cat["key"])},
+                {"@type": "ListItem", "position": 3, "name": text, "item": canon_question(slug)},
+            ],
+        },
+        _webapp_ld(),
+    ]
     return f"""{html_head(
         title=title,
         desc=desc,
@@ -2249,7 +2431,7 @@ def question_page(q: dict, snapshot: dict, questions_by_slug: dict, cat_derived:
         og_image=f"{SITE_URL}/assets/og/q/{q['og_file']}",
         depth=2,
         page_kind="question",
-        extra_meta=f'<script type="application/ld+json">{ld_json}</script>',
+        extra_meta=_jsonld(ld_nodes),
     )}
 <body>
 {masthead(snapshot, 2, "index")}
@@ -2312,6 +2494,26 @@ def about_page(snapshot: dict, derived: dict, questions_by_slug: dict) -> str:
         f"AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기(참가 번호 0506) 이용 안내. GenRank.com AI 추천 순위에 장바구니 가격을 얹어 손익분기·가성비 역전을 계산하는 방법, "
         f"이번 주 발견 자동 계산, 데이터 출처와 갱신, API 키 비노출 구조, AI 도구 사용 범위를 밝힙니다."
     )
+    about_ld = _jsonld(
+        [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": SITE_NAME, "item": SITE_URL + "/"},
+                    {"@type": "ListItem", "position": 2, "name": "이용 안내", "item": SITE_URL + "/about/"},
+                ],
+            },
+            _webapp_ld(),
+            {
+                "@type": "AboutPage",
+                "name": f"이용 안내 — {SITE_NAME}",
+                "url": SITE_URL + "/about/",
+                "description": desc,
+                "inLanguage": "ko-KR",
+                "isPartOf": {"@type": "WebSite", "name": SITE_NAME, "url": SITE_URL + "/"},
+            },
+        ]
+    )
     return f"""{html_head(
         title=f"이용 안내 · 이번 주 발견 계산법 · 데이터 출처 | {SITE_FULL}",
         desc=desc,
@@ -2321,6 +2523,7 @@ def about_page(snapshot: dict, derived: dict, questions_by_slug: dict) -> str:
         og_image=SITE_URL + "/assets/og-image.png",
         depth=1,
         page_kind="about",
+        extra_meta=about_ld,
     )}
 <body>
 {masthead(snapshot, 1, "")}
@@ -2338,8 +2541,8 @@ def about_page(snapshot: dict, derived: dict, questions_by_slug: dict) -> str:
   <section class="doc-block wrap">
     <h2>무엇을 하는 서비스인가</h2>
     <p>AI 추천 1위가 밀리는 가격표 · 장바구니 가격 역전 계산기(참가 번호 0506, 장바구니 AI 거품 판독기)는 무엇을 살지 고민하는 순간에 여는 정적 웹페이지입니다. GenRank.com이 매주 AI 서비스 {len(surfaces) or 6}곳에 같은 질문을 하고 답변에 나온 브랜드를 세어 만든 순위(측정 주 {esc(week)}, 방법론 v{esc(snapshot.get('methodology_version'))})를 바탕으로, <strong>1위와 2~5위의 점수에 내 장바구니 가격을 붙여 1위가 역전되는 가격</strong>을 계산합니다.</p>
-    <p>첫 화면의 <strong>30초 가격 역전 계산기</strong>에 카테고리를 고르고 1위·후보 가격을 넣으면 손익분기 가격(= 1위 가격 × 후보 점수 ÷ 1위 점수), 점수 1점당 가격, 가성비 역전 판정이 즉시 나옵니다. 판정 뒤에는 ① 다른 후보 가격 비교 ② 내 판독 기록에 저장 ③ 판정 요약 복사로 바로 이어지고, <strong>내 판독 기록 · 찜한 카테고리 · 다음 측정 주(2026-53 주, 2026-12-27) 리마인더 · 캘린더(.ics)</strong>가 이 브라우저에 저장됩니다.</p>
-    <p>홈과 카테고리 페이지 상단의 <strong>이번 주 발견</strong>은 빌드할 때마다 GenRank.com API v2 스냅샷에서 자동 계산합니다 — 지난주 2위가 이번 주 1위로 올라온 카테고리, 1·2위가 같은 브랜드인 카테고리, 2위보다 99.6% 앞선 압도적 1위, ‘가성비’ 질문에서 1위가 밀리는 카테고리. 카드마다 계산식·측정 주·GenRank.com 원본 링크를 붙였습니다.</p>
+    <p>첫 화면 <strong>h1 바로 아래의 1줄 즉시 계산기</strong>에 카테고리·1위 가격·후보(3위) 가격을 넣으면 결과 배너가 바로 바뀌고(손익분기 가격 · 점수 1점당 가격 · 가성비 역전 판정 · 1위를 그대로 믿으면 잃는 돈), 바로 아래 <strong>30초 가격 역전 계산기</strong>에서는 2~5위 5개 가격을 모두 넣어 비교합니다. 판정 뒤에는 ① 다른 후보 가격 비교 ② 내 판독 기록에 저장 ③ 판정 요약 복사로 바로 이어지고, <strong>내 판독 기록 · 찜한 카테고리 · 다음 측정 주(2026-53 주, 2026-12-27) 리마인더 · 캘린더(.ics)</strong>가 이 브라우저에 저장됩니다.</p>
+    <p>홈과 카테고리 페이지 상단의 <strong>이번 주 발견</strong>은 빌드할 때마다 GenRank.com API v2 스냅샷에서 자동 계산합니다 — 지난주 2위가 이번 주 1위로 올라온 카테고리, 1·2위가 같은 브랜드인 카테고리, 2위보다 99.6% 앞선 압도적 1위, ‘가성비’ 질문에서 1위가 밀리는 카테고리, 그리고 <strong>AI 추천 1위를 그대로 믿으면 잃는 돈(원)</strong> 표(카테고리 12곳의 3위 손익분기 %와 잃는 돈). 카드마다 계산식·측정 주·GenRank.com 원본 링크를 붙였습니다.</p>
   </section>
 
   <section class="doc-block wrap">
@@ -2753,6 +2956,8 @@ def main() -> None:
             og_image=SITE_URL + "/assets/og-image.png",
             depth=0,
             page_kind="404",
+            robots="noindex,follow",
+            extra_meta=_jsonld([_webapp_ld()]),
         )
         + f"""
 <body>

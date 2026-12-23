@@ -394,6 +394,7 @@
         qFormatInput(inp);
         qPrices[String(r.rank)] = toNum(inp.value);
         qSaveState();
+        mirrorPrice(String(r.rank), inp);
         renderQuick();
       });
       inp.addEventListener("blur", function () {
@@ -467,7 +468,7 @@
     return lines.join("\n");
   }
 
-  function renderQuick() {
+  function renderQuickCore() {
     if (!QUICK || !qReady) return;
     var cat = qcat();
     if (!cat) return;
@@ -631,9 +632,110 @@
     if (nextEl) nextEl.hidden = false;
   }
 
+  function renderQuick() {
+    renderQuickCore();
+    renderFast();
+  }
+
+  /* ── 1줄 즉시 계산 (히어로 첫 줄 바로 아래) — qc 계산기와 같은 qCatIdx·qPrices 상태를 공유 ── */
+
+  function fastCandidate(cat) {
+    var rows = (cat && cat.rankings) || [];
+    if (rows.length >= 3) return rows[2];
+    return rows.length === 2 ? rows[1] : null;
+  }
+
+  function setFastVerdict(tone, tagText, mainText, subText) {
+    var el = document.getElementById("fc-verdict");
+    if (!el) return;
+    el.className = "fc-verdict fc-verdict--" + tone;
+    clearKids(el);
+    var tag = document.createElement("span");
+    tag.className = "fc-tag";
+    tag.textContent = tagText;
+    el.appendChild(tag);
+    el.appendChild(document.createTextNode(mainText || ""));
+    if (subText) {
+      var sm = document.createElement("small");
+      sm.textContent = subText;
+      el.appendChild(sm);
+    }
+  }
+
+  function renderFast() {
+    if (!QUICK || !qReady) return;
+    var out = document.getElementById("fc-verdict");
+    if (!out) return;
+    var cat = qcat();
+    if (!cat) return;
+    var rows = cat.rankings || [];
+    var r1 = rows[0];
+    var rc = fastCandidate(cat);
+    if (!r1 || !rc) {
+      setFastVerdict("neutral", "빈 결과", "이 카테고리에는 순위 데이터가 없습니다", "다른 카테고리를 골라 주세요.");
+      return;
+    }
+    var candEl = document.getElementById("fc-cand");
+    if (candEl) candEl.textContent = rc.rank + "위 " + rc.name;
+    var p1in = document.getElementById("fc-p1");
+    if (p1in) p1in.setAttribute("aria-label", "1위 " + r1.name + " " + (cat.unit || "가격"));
+    var pcin = document.getElementById("fc-p3");
+    if (pcin) pcin.setAttribute("aria-label", rc.rank + "위 " + rc.name + " " + (cat.unit || "가격"));
+
+    var p1 = qPrices["1"];
+    var pc = qPrices[String(rc.rank)];
+    var ratioPct = Math.round((rc.score / r1.score) * 100);
+
+    if (p1 === null || p1 === undefined) {
+      setFastVerdict(
+        "neutral",
+        "가격 입력",
+        "1위 가격을 넣으면 바로 계산됩니다 — " + rc.rank + "위 " + rc.name + "는 1위 가격의 " + ratioPct + "% 이하일 때 이깁니다",
+        "예: 1위 가격 59,000원 → " + rc.rank + "위 " + rc.name + " 손익분기 " + formatWon(Math.floor((59000 * rc.score) / r1.score)) + "원 이하 · 후보 가격까지 넣으면 가성비 역전을 판정합니다."
+      );
+      return;
+    }
+    var be = Math.floor((p1 * rc.score) / r1.score);
+    var loss = p1 - be;
+    var w1 = wpsText(r1.score, p1);
+    if (pc === null || pc === undefined) {
+      setFastVerdict(
+        "neutral",
+        "1위 단독 입력",
+        "1위 " + r1.name + " " + formatWon(p1) + "원 → " + rc.rank + "위 " + rc.name + " 손익분기 " + formatWon(be) + "원 이하 (1위 가격의 " + ratioPct + "%)",
+        "1위를 그대로 믿으면 잃는 돈 " + formatWon(loss) + "원 (1위 가격 − " + rc.rank + "위 손익분기) · 후보 가격을 넣으면 가성비 역전을 판정합니다."
+      );
+      return;
+    }
+    var wc = wpsText(rc.score, pc);
+    if (pc <= be) {
+      setFastVerdict(
+        "reversal",
+        "가성비 역전",
+        rc.rank + "위 " + rc.name + " " + formatWon(pc) + "원이 더 쌉니다 — 점수 1점당 " + wc + " vs 1위 " + w1,
+        rc.rank + "위 손익분기 " + formatWon(be) + "원 이하 · 1위를 그대로 믿으면 잃는 돈 " + formatWon(loss) + "원"
+      );
+    } else {
+      setFastVerdict(
+        "keep",
+        "1위 유지",
+        "1위 " + r1.name + " " + formatWon(p1) + "원이 더 쌉니다 — 점수 1점당 " + w1 + " vs " + rc.rank + "위 " + wc,
+        rc.rank + "위 " + rc.name + "는 " + formatWon(be) + "원 이하일 때 1위를 이깁니다 · 1위를 그대로 믿으면 잃는 돈 " + formatWon(loss) + "원"
+      );
+    }
+  }
+
+  function mirrorPrice(k, exceptEl) {
+    var v = qPrices[k];
+    var text = v === null || v === undefined ? "" : formatWon(v);
+    $$('[data-qprice="' + k + '"], [data-fcprice="' + k + '"]').forEach(function (el) {
+      if (el !== exceptEl) el.value = text;
+    });
+  }
+
   function syncQuickInputs() {
-    $$("[data-qprice]").forEach(function (inp) {
-      var k = inp.getAttribute("data-qprice");
+    $$("[data-qprice], [data-fcprice]").forEach(function (inp) {
+      var k = inp.getAttribute("data-qprice") || inp.getAttribute("data-fcprice");
       var v = qPrices[k];
       inp.value = v === null || v === undefined ? "" : formatWon(v);
     });
@@ -663,15 +765,53 @@
     select.value = QUICK.categories[qCatIdx].key;
     select.addEventListener("change", function () {
       setQuickCategory(select.value);
+      var fcSel = document.getElementById("fc-cat");
+      if (fcSel) fcSel.value = select.value;
       qPrices = { "1": null, "2": null, "3": null, "4": null, "5": null };
       qSaveState();
       renderQuickRows();
+      syncQuickInputs();
       renderQuick();
       var savedEl = document.getElementById("qc-saved");
       setNote(savedEl, "카테고리를 바꿔서 가격 입력을 비웠습니다.", 2200);
     });
+    // 1줄 즉시 계산 (히어로) — 같은 qCatIdx·qPrices 상태를 공유
+    var fcCat = document.getElementById("fc-cat");
+    if (fcCat) {
+      fcCat.value = QUICK.categories[qCatIdx].key;
+      fcCat.addEventListener("change", function () {
+        setQuickCategory(fcCat.value);
+        if (select) select.value = fcCat.value;
+        qPrices = { "1": null, "2": null, "3": null, "4": null, "5": null };
+        qSaveState();
+        renderQuickRows();
+        syncQuickInputs();
+        renderQuick();
+      });
+    }
+    $$("[data-fcprice]").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        qFormatInput(inp);
+        var k = inp.getAttribute("data-fcprice");
+        qPrices[k] = toNum(inp.value);
+        qSaveState();
+        mirrorPrice(k, inp);
+        renderQuick();
+      });
+      inp.addEventListener("blur", function () {
+        var n = toNum(inp.value);
+        inp.value = n === null ? "" : formatWon(n);
+      });
+      inp.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          inp.blur();
+        }
+      });
+    });
     qReady = true;
     renderQuickRows();
+    syncQuickInputs();
     renderQuick();
 
     var exBtn = document.getElementById("qc-example");
@@ -683,10 +823,13 @@
         if (toy) {
           setQuickCategory(toy.key);
           if (select) select.value = toy.key;
+          var fcSel = document.getElementById("fc-cat");
+          if (fcSel) fcSel.value = toy.key;
         }
         qPrices = { "1": 59000, "2": null, "3": 29000, "4": null, "5": null };
         qSaveState();
         renderQuickRows();
+        syncQuickInputs();
         renderQuick();
         var note = document.getElementById("qc-note");
         var msg = "예시 입력: 레고 59,000원 vs 피셔프라이스 29,000원";
@@ -696,6 +839,12 @@
           msg += " (1위 59,000원 기준 3위 손익분기 " + formatWon(be3) + "원 이하)";
         }
         setNote(note, msg, 4200);
+      });
+    }
+    var fcExBtn = document.getElementById("fc-example");
+    if (fcExBtn) {
+      fcExBtn.addEventListener("click", function () {
+        if (exBtn) exBtn.click();
       });
     }
     var clearBtn = document.getElementById("qc-clear");
@@ -849,12 +998,15 @@
           setQuickCategory(rec.cat);
           var select = document.getElementById("qc-cat");
           if (select) select.value = rec.cat;
+          var fcSel2 = document.getElementById("fc-cat");
+          if (fcSel2) fcSel2.value = rec.cat;
           qPrices = { "1": null, "2": null, "3": null, "4": null, "5": null };
           ["1", "2", "3", "4", "5"].forEach(function (k) {
             qPrices[k] = rec.prices && rec.prices[k] !== undefined ? toNum(rec.prices[k]) : null;
           });
           qSaveState();
           renderQuickRows();
+          syncQuickInputs();
           renderQuick();
           var calc = document.getElementById("calc");
           if (calc && calc.scrollIntoView) calc.scrollIntoView({ block: "start" });
