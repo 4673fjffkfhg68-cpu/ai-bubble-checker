@@ -1,0 +1,471 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": null,
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:25:41.694Z"
+ },
+ "category": {
+  "key": "products-home-vacuums",
+  "name_ko": "청소기 및 로봇청소기",
+  "name_en": "Vacuums & Floor Care",
+  "name_ja": "掃除機・ロボット掃除機",
+  "level": 3,
+  "geo_mode": null,
+  "priority": null,
+  "t": "product"
+ },
+ "total": 11,
+ "questions": [
+  {
+   "id": "5dbacec6-c9c7-4f60-bf29-162ea25261de",
+   "slug": "home-vacuums-best-cordless-stick",
+   "text": "흡입력 좋은 무선청소기 추천해 줘",
+   "intent": "best",
+   "topic": "cordless-stick",
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 72.02,
+    "search_component": 58.33,
+    "estimate_component": 85.71,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 127,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:25:56.877+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 3
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 3
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 2
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "fa658d4a-398f-48b5-ae38-2f6cd801675f",
+   "slug": "home-vacuums-best-robot-vacuum",
+   "text": "물걸레까지 되는 올인원 로봇청소기 추천해 줘",
+   "intent": "best",
+   "topic": "robot-vacuum",
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 66.66,
+    "search_component": 33.33,
+    "estimate_component": 100,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 100,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:35:24.829+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 1
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 5
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 1
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "f2143e39-8fee-4005-8455-0e0ae3a23668",
+   "slug": "budget-friendly-vacuum-cleaners-ko",
+   "text": "가성비 좋은 청소기는?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 64.88,
+    "search_component": 58.33,
+    "estimate_component": 71.43,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 127,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:34:45.452+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 5
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 3
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 12,
+   "gate": null
+  },
+  {
+   "id": "f57e879b-c569-4ccf-9138-915681ed0efe",
+   "slug": "home-vacuums-best-wet-dry-mop",
+   "text": "물걸레 청소기 괜찮은 거 추천해 줘",
+   "intent": "best",
+   "topic": "wet-dry-mop",
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 64.29,
+    "search_component": 100,
+    "estimate_component": 28.57,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 269,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:34:45.452+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 4
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 6
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 6
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "ca1493bc-a761-4b52-ab41-61378bc67d63",
+   "slug": "home-vacuums-best-general",
+   "text": "청소기 어디 브랜드가 제일 좋아?",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 42.86,
+    "search_component": null,
+    "estimate_component": 42.86,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 7
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 5
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "2a714f9b-4d49-4818-a127-9c8daeedde31",
+   "slug": "home-vacuums-best-bed-cleaning",
+   "text": "침구 청소기 추천해 줘",
+   "intent": "best",
+   "topic": "bed-cleaning",
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 41.67,
+    "search_component": 83.33,
+    "estimate_component": 0,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 216,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:23:46.645+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 8
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 8
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 7
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "08fcc1f7-0a8a-4436-a8b2-8fd8e123593a",
+   "slug": "home-vacuums-best-cordless-stick-2",
+   "text": "가벼운 무선청소기 추천해 줘",
+   "intent": "best",
+   "topic": "cordless-stick",
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 36.91,
+    "search_component": 16.67,
+    "estimate_component": 57.14,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 26,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:21:40.987+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 4
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 4
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "5efae6f1-f66a-454f-8e27-44cb1325551f",
+   "slug": "home-vacuums-transactional-cordless-stick",
+   "text": "가성비 좋은 핸디 청소기 추천해 줘",
+   "intent": "transactional",
+   "topic": "cordless-stick",
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 7.15,
+    "search_component": 0,
+    "estimate_component": 14.29,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 13,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:25:56.877+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 6
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 7
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 8
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "564d219f-5b29-49a8-b23f-a82112d18eed",
+   "slug": "vacuum-cleaners-overall-ko",
+   "text": "전반적으로 가장 좋은 청소기는?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "retired",
+   "retired_at": "2026-10-23T01:39:08.087+00:00",
+   "replaced_by": "home-vacuums-best-general",
+   "rank": {
+    "score": 66.67,
+    "search_component": 66.67,
+    "estimate_component": 66.67,
+    "basis": "combined",
+    "computed_at": "2026-10-22T06:04:52.502+00:00"
+   },
+   "signals": {
+    "naver_pc": 120,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-10-22T02:56:24.585+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.6-flash",
+     "rank": 9
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 4
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 2
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 3,
+   "gate": null
+  },
+  {
+   "id": "e600071c-b2df-41f8-ab3f-728bbdb35f4d",
+   "slug": "home-vacuums-transactional-robot-vacuum",
+   "text": "50만원 이하 가성비 로봇청소기 추천해 줘",
+   "intent": "transactional",
+   "topic": "robot-vacuum",
+   "region_id": null,
+   "status": "retired",
+   "retired_at": "2026-10-27T05:23:48.924+00:00",
+   "replaced_by": null,
+   "rank": {
+    "score": 27.78,
+    "search_component": 11.11,
+    "estimate_component": 44.44,
+    "basis": "combined",
+    "computed_at": "2026-10-22T06:04:52.502+00:00"
+   },
+   "signals": {
+    "naver_pc": 11,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-10-22T04:43:56.672+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.6-flash",
+     "rank": 7
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 6
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 4
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 1,
+   "gate": null
+  },
+  {
+   "id": "9adf3044-c9c5-4ef4-a379-6b0488c8ca64",
+   "slug": "vacuums-homes-pets-ko",
+   "text": "반려동물 키우는 집에 좋은 청소기는?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "retired",
+   "retired_at": "2026-10-27T05:23:48.924+00:00",
+   "replaced_by": null,
+   "rank": {
+    "score": 5.56,
+    "search_component": 0,
+    "estimate_component": 11.11,
+    "basis": "combined",
+    "computed_at": "2026-10-22T06:04:52.502+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-10-22T03:20:53.238+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.6-flash",
+     "rank": 8
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 9
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 9
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 4,
+   "gate": null
+  }
+ ]
+}

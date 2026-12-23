@@ -1,0 +1,588 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:26:43.067Z"
+ },
+ "entity": {
+  "id": "ef5d0c7d-0510-45b2-8cb4-b472b3fea391",
+  "slug": "현대카드-zero-edition3-할인형",
+  "name": "현대카드 ZERO Edition3 (할인형)",
+  "type": "credit card",
+  "description": "현대카드에서 발급하는 할인형 신용카드로, 모든 가맹점에서 기본 할인을 제공하며 생활 필수 영역에서는 추가 할인을 제공합니다.",
+  "aliases": [
+   "현대카드 ZERO Edition3 (할인형)",
+   "현대카드 ZERO Edition3 (현대카드)",
+   "현대카드 ZERO Edition3(할인형)",
+   "현대 ZERO Edition3 (할인형)"
+  ],
+  "website": null,
+  "region_id": null,
+  "parent_entity_id": null,
+  "region": null,
+  "parent": null,
+  "categories": [
+   {
+    "key": "services-financial-creditcards",
+    "name_ko": "신용카드",
+    "name_en": "Credit Cards",
+    "name_ja": "クレジットカード",
+    "level": 3,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.2019,
+   "trials_4w": 104,
+   "mentions_4w": 21,
+   "questions": 4
+  },
+  "site": null
+ },
+ "categories": [
+  {
+   "key": "services-financial-creditcards",
+   "name_ko": "신용카드",
+   "name_en": "Credit Cards",
+   "name_ja": "クレジットカード",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 5,
+   "total": 179,
+   "score": 84.6779,
+   "mentions_4w": 21,
+   "questions": 4
+  },
+  {
+   "key": "services-financial",
+   "name_ko": "금융 서비스",
+   "name_en": "Financial Services",
+   "name_ja": "金融サービス",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 47,
+   "total": 650,
+   "score": 84.6779,
+   "mentions_4w": 21,
+   "questions": 4
+  },
+  {
+   "key": "services",
+   "name_ko": "서비스",
+   "name_en": "Services",
+   "name_ja": "サービス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 544,
+   "total": 28356,
+   "score": 84.6779,
+   "mentions_4w": 21,
+   "questions": 4
+  }
+ ],
+ "questions": [
+  {
+   "slug": "financial-creditcards-best-general-4",
+   "text": "전월 실적 조건 없는 신용카드 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.5385,
+   "mean_rank": 1.93,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1.67,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2.25,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "financial-creditcards-best-general-6",
+   "text": "사회초년생 첫 신용카드 뭐가 좋아?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.1538,
+   "mean_rank": 1.5,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "financial-creditcards-best-general",
+   "text": "연회비 싸고 혜택 괜찮은 신용카드 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0769,
+   "mean_rank": 3,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "financial-creditcards-best-general-7",
+   "text": "주유 할인 많이 되는 신용카드 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0385,
+   "mean_rank": 6,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 6,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [
+  {
+   "id": "9a90819c-4133-456f-ad36-076786825508",
+   "slug": "우리-카드의정석-2-super",
+   "name": "우리 카드의정석 2 SUPER",
+   "answers": 12,
+   "questions": 2,
+   "surfaces": 4
+  },
+  {
+   "id": "5b7bca87-2b52-4ee4-b622-7609a4cfee92",
+   "slug": "롯데카드-디지로카-london",
+   "name": "롯데카드 디지로카 London",
+   "answers": 7,
+   "questions": 1,
+   "surfaces": 4
+  },
+  {
+   "id": "2f3b61d9-9726-4e3b-b742-ef293a12a097",
+   "slug": "nh농협-zgm-the-pay",
+   "name": "NH농협 zgm.the pay",
+   "answers": 6,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "id": "bb92b6f5-b6d4-45b6-84a8-00deaf2edbd0",
+   "slug": "신한카드-mr-life",
+   "name": "신한카드 Mr.Life",
+   "answers": 4,
+   "questions": 3,
+   "surfaces": 3
+  },
+  {
+   "id": "5f99e001-9a8e-4a01-8ef6-b907b83fff37",
+   "slug": "롯데카드-loca-likit-1-5",
+   "name": "롯데카드 LOCA LIKIT 1.5",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "id": "1402d966-1598-4955-8b3c-9b3794c425c5",
+   "slug": "현대카드-zero-edition3-포인트형",
+   "name": "현대카드 ZERO Edition3 (포인트형)",
+   "answers": 3,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "id": "2926459f-7f52-465b-ae56-1c52c19659d8",
+   "slug": "kb국민-my-wesh-카드",
+   "name": "KB국민 My WEsh 카드",
+   "answers": 2,
+   "questions": 2,
+   "surfaces": 1
+  },
+  {
+   "id": "4fe09a20-f29f-49a6-b9df-37eaf3f18efa",
+   "slug": "nh-올바른-flex",
+   "name": "NH 올바른 FLEX",
+   "answers": 2,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "id": "91557d36-8e11-4cea-ae51-dbdcd70aad53",
+   "slug": "롯데카드-loca-likit-1-2",
+   "name": "롯데카드 LOCA LIKIT 1.2",
+   "answers": 2,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "id": "c7f57f09-4fdf-448a-a52a-458d08cf5365",
+   "slug": "신한카드-deep-oil",
+   "name": "신한카드 Deep Oil",
+   "answers": 2,
+   "questions": 2,
+   "surfaces": 2
+  }
+ ],
+ "sources": [
+  {
+   "domain": "banksalad.com",
+   "type": "other",
+   "answers": 8,
+   "questions": 3,
+   "surfaces": 3
+  },
+  {
+   "domain": "blog.naver.com",
+   "type": "portal",
+   "answers": 7,
+   "questions": 3,
+   "surfaces": 2
+  },
+  {
+   "domain": "m.card-gorilla.com",
+   "type": "other",
+   "answers": 6,
+   "questions": 3,
+   "surfaces": 2
+  },
+  {
+   "domain": "card.hyundaicard.com",
+   "type": "other",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "domain": "hyundaicard.com",
+   "type": "other",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "domain": "4pbca.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "domain": "ajd.co.kr",
+   "type": "other",
+   "answers": 3,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "domain": "card-gorilla.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "domain": "m.wooricard.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 1,
+   "surfaces": 1
+  },
+  {
+   "domain": "card.kbcard.com",
+   "type": "other",
+   "answers": 2,
+   "questions": 2,
+   "surfaces": 1
+  }
+ ],
+ "regions": [],
+ "trend": [
+  {
+   "category": {
+    "key": "services-financial-creditcards",
+    "name_ko": "신용카드",
+    "name_en": "Credit Cards",
+    "name_ja": "クレジットカード",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 7,
+     "total": 210
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 7,
+     "total": 184
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 5,
+     "total": 178
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 5,
+     "total": 179
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  {
+   "id": "a0aba8c1-56bf-4bb3-9eff-51318b0c1ac3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14645,
+    "openrouter": 2929
+   }
+  }
+ ],
+ "partial": []
+}

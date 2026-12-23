@@ -1,0 +1,107 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:25:40.842Z"
+ },
+ "category": {
+  "key": "products-home-vacuums",
+  "name_ko": "청소기 및 로봇청소기",
+  "name_en": "Vacuums & Floor Care",
+  "name_ja": "掃除機・ロボット掃除機",
+  "level": 3,
+  "geo_mode": null
+ },
+ "week_start": "2026-12-20",
+ "previous_week": "2026-12-13",
+ "methodology_version": "7.2",
+ "total": 427,
+ "offset": 0,
+ "rankings": [
+  {
+   "id": "b1e00c62-180d-4eb2-a46b-cb26f3a29d6b",
+   "slug": "로보락-s10-maxv-ultra",
+   "name": "로보락 S10 MaxV Ultra",
+   "rank": 1,
+   "score": 66.9153,
+   "previous_rank": 1
+  },
+  {
+   "id": "8797a3d9-93b6-4e3c-a97c-d4d658fb43c2",
+   "slug": "lg전자",
+   "name": "LG전자",
+   "rank": 2,
+   "score": 66.3059,
+   "previous_rank": 2
+  },
+  {
+   "id": "6d79d0e9-55b2-44c1-b93c-75f511fe6efb",
+   "slug": "dyson-2",
+   "name": "Dyson",
+   "rank": 3,
+   "score": 57.0854,
+   "previous_rank": 4
+  },
+  {
+   "id": "c3e7a21a-e944-438b-acd0-09ec23793a60",
+   "slug": "samsung-electronics-2",
+   "name": "Samsung Electronics",
+   "rank": 4,
+   "score": 52.7584,
+   "previous_rank": 5
+  },
+  {
+   "id": "617dd1a9-a860-4c8f-8cef-e05aac7737f9",
+   "slug": "lg전자-코드제로-a5",
+   "name": "LG전자 코드제로 A5",
+   "rank": 5,
+   "score": 51.0694,
+   "previous_rank": 3
+  },
+  {
+   "id": "239aa545-6841-4348-897f-b144413bd86c",
+   "slug": "삼성-비스포크-ai-스팀-울트라",
+   "name": "삼성 비스포크 AI 스팀 울트라",
+   "rank": 6,
+   "score": 45.346,
+   "previous_rank": 11
+  },
+  {
+   "id": "d3bbda27-34b2-4240-9bc5-7efbcf724668",
+   "slug": "파나소닉-mc-dc10w",
+   "name": "파나소닉 MC-DC10W",
+   "rank": 7,
+   "score": 44.194,
+   "previous_rank": 6
+  },
+  {
+   "id": "4b31aa3d-261f-4b72-891e-21ea7dec20d4",
+   "slug": "삼성-비스포크-ai-제트-시리즈",
+   "name": "삼성 비스포크 AI 제트 시리즈",
+   "rank": 8,
+   "score": 40.1369,
+   "previous_rank": 8
+  },
+  {
+   "id": "1edb5d75-19ac-4c90-be12-5f36dc50c3b6",
+   "slug": "샤오미-미지아-무선-핸디-청소기",
+   "name": "샤오미 미지아 무선 핸디 청소기",
+   "rank": 9,
+   "score": 35.687,
+   "previous_rank": 7
+  },
+  {
+   "id": "b0c33246-6354-44c5-abe2-0916c538aeb8",
+   "slug": "로보락-f25-ultra",
+   "name": "로보락 F25 Ultra",
+   "rank": 10,
+   "score": 32.6499,
+   "previous_rank": 9
+  }
+ ]
+}

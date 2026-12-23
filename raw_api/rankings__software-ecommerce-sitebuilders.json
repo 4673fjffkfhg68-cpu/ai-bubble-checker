@@ -1,0 +1,107 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:27:40.131Z"
+ },
+ "category": {
+  "key": "software-ecommerce-sitebuilders",
+  "name_ko": "웹사이트 빌더",
+  "name_en": "Website Builders",
+  "name_ja": "ホームページ作成ツール",
+  "level": 3,
+  "geo_mode": null
+ },
+ "week_start": "2026-12-20",
+ "previous_week": "2026-12-13",
+ "methodology_version": "7.2",
+ "total": 107,
+ "offset": 0,
+ "rankings": [
+  {
+   "id": "7720095d-6188-47b0-b31c-9a2fe452d185",
+   "slug": "wix-2",
+   "name": "Wix",
+   "rank": 1,
+   "score": 302.8878,
+   "previous_rank": 1
+  },
+  {
+   "id": "f54cc26f-1c5c-4cfb-b5c8-ef8e0997e847",
+   "slug": "아임웹",
+   "name": "아임웹",
+   "rank": 2,
+   "score": 213.9391,
+   "previous_rank": 2
+  },
+  {
+   "id": "7ddde2b4-d18f-42dc-9357-49cb790765b8",
+   "slug": "framer-2",
+   "name": "Framer",
+   "rank": 3,
+   "score": 188.5794,
+   "previous_rank": 3
+  },
+  {
+   "id": "2dc9b32a-6b75-4f65-acc3-6610e7ee9c1e",
+   "slug": "squarespace-2",
+   "name": "Squarespace",
+   "rank": 4,
+   "score": 123.0072,
+   "previous_rank": 4
+  },
+  {
+   "id": "bf96402c-cbc0-49fe-8046-cbb3e2024129",
+   "slug": "cafe24",
+   "name": "Cafe24",
+   "rank": 5,
+   "score": 114.4007,
+   "previous_rank": 6
+  },
+  {
+   "id": "1e97f60c-4a48-4b0c-aaaa-62ffc36728f1",
+   "slug": "webflow-2",
+   "name": "Webflow",
+   "rank": 6,
+   "score": 93.2831,
+   "previous_rank": 5
+  },
+  {
+   "id": "2d626e8d-1a7d-4a44-9542-db90f373b2f0",
+   "slug": "shopify-2",
+   "name": "Shopify",
+   "rank": 7,
+   "score": 86.0446,
+   "previous_rank": 7
+  },
+  {
+   "id": "2bb610c8-e6c6-43bd-966a-40753f5c3bad",
+   "slug": "hostinger-ai-website-builder",
+   "name": "Hostinger AI Website Builder",
+   "rank": 8,
+   "score": 59.4437,
+   "previous_rank": 13
+  },
+  {
+   "id": "1e76dabb-52b3-4c7d-a0a9-5ff68695877e",
+   "slug": "hostinger-웹사이트-빌더",
+   "name": "Hostinger 웹사이트 빌더",
+   "rank": 9,
+   "score": 52.8777,
+   "previous_rank": 9
+  },
+  {
+   "id": "a84c822b-a59e-4809-bc31-5c7aaf62014d",
+   "slug": "hix-ai",
+   "name": "HIX.AI",
+   "rank": 10,
+   "score": 52.0611,
+   "previous_rank": 8
+  }
+ ]
+}

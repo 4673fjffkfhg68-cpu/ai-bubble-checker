@@ -1,0 +1,432 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:24:41.255Z"
+ },
+ "category": {
+  "key": "products-baby-educational-toys",
+  "name_ko": "교육용 및 STEM 완구",
+  "name_en": "Educational & STEM Toys",
+  "name_ja": "知育玩具・STEM玩具",
+  "level": 3,
+  "geo_mode": null
+ },
+ "weeks": [
+  {
+   "week_start": "2026-11-29",
+   "methodology_version": "4.3"
+  },
+  {
+   "week_start": "2026-12-06",
+   "methodology_version": "7.0"
+  },
+  {
+   "week_start": "2026-12-13",
+   "methodology_version": "7.1"
+  },
+  {
+   "week_start": "2026-12-20",
+   "methodology_version": "7.2"
+  }
+ ],
+ "entities": [
+  {
+   "id": "19395aaa-29fe-42a0-8a2b-8d007d0dc000",
+   "slug": "마그네타일-magna-tiles",
+   "name": "마그네타일 (Magna-Tiles)",
+   "current_rank": 1
+  },
+  {
+   "id": "98ea3aca-77a8-40f4-8809-29302f27b394",
+   "slug": "맥포머스",
+   "name": "맥포머스",
+   "current_rank": 2
+  },
+  {
+   "id": "92380cac-9412-4012-8023-8fb7060ea9af",
+   "slug": "봇리-2-0-botley-2-0",
+   "name": "봇리 2.0 (Botley 2.0)",
+   "current_rank": 3
+  },
+  {
+   "id": "93397628-d1c2-45ef-82a0-bd4b41f1a5e0",
+   "slug": "new-hamster-s-coding-robot",
+   "name": "New Hamster S coding robot",
+   "current_rank": 4
+  },
+  {
+   "id": "07f387f7-514e-4a95-8c22-8ac93b585568",
+   "slug": "code-go-robot-mouse",
+   "name": "Code & Go Robot Mouse",
+   "current_rank": 5
+  },
+  {
+   "id": "0ae6ca40-a780-409a-bf07-8f5495f8bd14",
+   "slug": "mbot2",
+   "name": "mBot2",
+   "current_rank": 6
+  },
+  {
+   "id": "a0cb2876-f765-460a-97a2-30b3a14ebf5a",
+   "slug": "큐브로이드",
+   "name": "큐브로이드",
+   "current_rank": 7
+  },
+  {
+   "id": "2e7bf732-d768-49e8-9262-f2acdbd199ad",
+   "slug": "스냅-서킷-snap-circuits",
+   "name": "스냅 서킷 (Snap Circuits)",
+   "current_rank": 8
+  },
+  {
+   "id": "a593eab7-aca1-4ed7-9b36-d06d72afb987",
+   "slug": "osmo-coding-starter-kit",
+   "name": "Osmo Coding Starter Kit",
+   "current_rank": 9
+  },
+  {
+   "id": "80016291-c7d0-4a80-b56b-61bd8ed25016",
+   "slug": "큐보-cubetto",
+   "name": "큐보 (Cubetto)",
+   "current_rank": 10
+  },
+  {
+   "id": "1a394deb-3b7f-4da0-928b-6dc85147dc8f",
+   "slug": "피카소타일",
+   "name": "피카소타일",
+   "current_rank": 13
+  },
+  {
+   "id": "22cafc46-5d92-44ec-b696-cecf0e9d8e93",
+   "slug": "뽀로로-코딩-컴퓨터",
+   "name": "뽀로로 코딩 컴퓨터",
+   "current_rank": 20
+  },
+  {
+   "id": "7d0cf0ae-80bb-433a-ba6b-03b20da1a8e6",
+   "slug": "makeblock-mtiny",
+   "name": "Makeblock mTiny",
+   "current_rank": 28
+  }
+ ],
+ "points": [
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "19395aaa-29fe-42a0-8a2b-8d007d0dc000",
+   "rank": 1,
+   "score": 80.488
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "98ea3aca-77a8-40f4-8809-29302f27b394",
+   "rank": 2,
+   "score": 66.4733
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "a0cb2876-f765-460a-97a2-30b3a14ebf5a",
+   "rank": 3,
+   "score": 64.2897
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "93397628-d1c2-45ef-82a0-bd4b41f1a5e0",
+   "rank": 4,
+   "score": 60.4059
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "92380cac-9412-4012-8023-8fb7060ea9af",
+   "rank": 5,
+   "score": 60.1179
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "a593eab7-aca1-4ed7-9b36-d06d72afb987",
+   "rank": 6,
+   "score": 54.1407
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "07f387f7-514e-4a95-8c22-8ac93b585568",
+   "rank": 7,
+   "score": 45.1886
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "7d0cf0ae-80bb-433a-ba6b-03b20da1a8e6",
+   "rank": 8,
+   "score": 44.7167
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "22cafc46-5d92-44ec-b696-cecf0e9d8e93",
+   "rank": 9,
+   "score": 39.2205
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "80016291-c7d0-4a80-b56b-61bd8ed25016",
+   "rank": 10,
+   "score": 37.6023
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "1a394deb-3b7f-4da0-928b-6dc85147dc8f",
+   "rank": 11,
+   "score": 36.5812
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "2e7bf732-d768-49e8-9262-f2acdbd199ad",
+   "rank": 13,
+   "score": 35.4693
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "0ae6ca40-a780-409a-bf07-8f5495f8bd14",
+   "rank": 34,
+   "score": 16.2978
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "19395aaa-29fe-42a0-8a2b-8d007d0dc000",
+   "rank": 1,
+   "score": 82.5171
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "98ea3aca-77a8-40f4-8809-29302f27b394",
+   "rank": 2,
+   "score": 76.673
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "93397628-d1c2-45ef-82a0-bd4b41f1a5e0",
+   "rank": 3,
+   "score": 67.3561
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "92380cac-9412-4012-8023-8fb7060ea9af",
+   "rank": 4,
+   "score": 62.04
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "a593eab7-aca1-4ed7-9b36-d06d72afb987",
+   "rank": 5,
+   "score": 58.4163
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "a0cb2876-f765-460a-97a2-30b3a14ebf5a",
+   "rank": 6,
+   "score": 58.1148
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "07f387f7-514e-4a95-8c22-8ac93b585568",
+   "rank": 7,
+   "score": 54.8599
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "80016291-c7d0-4a80-b56b-61bd8ed25016",
+   "rank": 8,
+   "score": 45.8624
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "1a394deb-3b7f-4da0-928b-6dc85147dc8f",
+   "rank": 9,
+   "score": 40.0053
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "2e7bf732-d768-49e8-9262-f2acdbd199ad",
+   "rank": 10,
+   "score": 37.5413
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "22cafc46-5d92-44ec-b696-cecf0e9d8e93",
+   "rank": 11,
+   "score": 34.5632
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "7d0cf0ae-80bb-433a-ba6b-03b20da1a8e6",
+   "rank": 14,
+   "score": 31.8578
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "0ae6ca40-a780-409a-bf07-8f5495f8bd14",
+   "rank": 21,
+   "score": 25.9686
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "98ea3aca-77a8-40f4-8809-29302f27b394",
+   "rank": 1,
+   "score": 82.6886
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "19395aaa-29fe-42a0-8a2b-8d007d0dc000",
+   "rank": 2,
+   "score": 80.3778
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "93397628-d1c2-45ef-82a0-bd4b41f1a5e0",
+   "rank": 3,
+   "score": 73.8294
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "92380cac-9412-4012-8023-8fb7060ea9af",
+   "rank": 4,
+   "score": 63.9678
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "a0cb2876-f765-460a-97a2-30b3a14ebf5a",
+   "rank": 5,
+   "score": 61.6278
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "07f387f7-514e-4a95-8c22-8ac93b585568",
+   "rank": 6,
+   "score": 60.4919
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "a593eab7-aca1-4ed7-9b36-d06d72afb987",
+   "rank": 7,
+   "score": 58.7102
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "2e7bf732-d768-49e8-9262-f2acdbd199ad",
+   "rank": 8,
+   "score": 45.5408
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "1a394deb-3b7f-4da0-928b-6dc85147dc8f",
+   "rank": 9,
+   "score": 43.9472
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "0ae6ca40-a780-409a-bf07-8f5495f8bd14",
+   "rank": 10,
+   "score": 39.2961
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "80016291-c7d0-4a80-b56b-61bd8ed25016",
+   "rank": 12,
+   "score": 36.3967
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "22cafc46-5d92-44ec-b696-cecf0e9d8e93",
+   "rank": 15,
+   "score": 28.6725
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "7d0cf0ae-80bb-433a-ba6b-03b20da1a8e6",
+   "rank": 16,
+   "score": 27.8578
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "19395aaa-29fe-42a0-8a2b-8d007d0dc000",
+   "rank": 1,
+   "score": 77.0487
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "98ea3aca-77a8-40f4-8809-29302f27b394",
+   "rank": 2,
+   "score": 75.571
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "92380cac-9412-4012-8023-8fb7060ea9af",
+   "rank": 3,
+   "score": 65.1688
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "93397628-d1c2-45ef-82a0-bd4b41f1a5e0",
+   "rank": 4,
+   "score": 64.9268
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "07f387f7-514e-4a95-8c22-8ac93b585568",
+   "rank": 5,
+   "score": 64.5489
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "0ae6ca40-a780-409a-bf07-8f5495f8bd14",
+   "rank": 6,
+   "score": 48.4188
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "a0cb2876-f765-460a-97a2-30b3a14ebf5a",
+   "rank": 7,
+   "score": 47.3483
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "2e7bf732-d768-49e8-9262-f2acdbd199ad",
+   "rank": 8,
+   "score": 45.6881
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "a593eab7-aca1-4ed7-9b36-d06d72afb987",
+   "rank": 9,
+   "score": 42.3841
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "80016291-c7d0-4a80-b56b-61bd8ed25016",
+   "rank": 10,
+   "score": 40.5301
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "1a394deb-3b7f-4da0-928b-6dc85147dc8f",
+   "rank": 13,
+   "score": 34.3979
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "22cafc46-5d92-44ec-b696-cecf0e9d8e93",
+   "rank": 20,
+   "score": 24.6394
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "7d0cf0ae-80bb-433a-ba6b-03b20da1a8e6",
+   "rank": 28,
+   "score": 19.8578
+  }
+ ]
+}

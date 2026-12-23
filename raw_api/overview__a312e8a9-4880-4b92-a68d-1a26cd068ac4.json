@@ -1,0 +1,2757 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:27:39.417Z"
+ },
+ "entity": {
+  "id": "a312e8a9-4880-4b92-a68d-1a26cd068ac4",
+  "slug": "쿠팡",
+  "name": "쿠팡",
+  "type": "e-commerce company",
+  "description": "2010년 설립된 대한민국의 대표적인 전자상거래 기업으로, 로켓배송 등 혁신적인 배송 서비스를 제공합니다.",
+  "aliases": [
+   "쿠팡",
+   "쿠팡 (Coupang)",
+   "Coupang",
+   "쿠팡 쇼핑",
+   "coupang.com"
+  ],
+  "website": "coupang.com",
+  "region_id": null,
+  "parent_entity_id": null,
+  "region": null,
+  "parent": null,
+  "categories": [
+   {
+    "key": "software-ecommerce-shopping",
+    "name_ko": "쇼핑 앱 및 오픈마켓",
+    "name_en": "Shopping Apps & Marketplaces",
+    "name_ja": "通販サイト・ショッピングアプリ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-ecommerce-platforms",
+    "name_ko": "이커머스 플랫폼",
+    "name_en": "E-commerce Platforms",
+    "name_ja": "ネットショップ作成・ECプラットフォーム",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-instant",
+    "name_ko": "라면 및 간편식",
+    "name_en": "Instant Noodles & Ready Meals",
+    "name_ja": "即席麺・レトルト・冷凍食品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-food",
+    "name_ko": "음식 배달 및 밀키트",
+    "name_en": "Food Delivery & Meal Kits",
+    "name_ja": "フードデリバリー・食材宅配",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-chocolate",
+    "name_ko": "초콜릿 및 캔디",
+    "name_en": "Chocolate & Candy",
+    "name_ja": "チョコレート・キャンディ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-food",
+    "name_ko": "이유식 및 유아식",
+    "name_en": "Baby Food",
+    "name_ja": "ベビーフード・幼児食",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-ecommerce",
+    "name_ko": "이커머스 및 쇼핑",
+    "name_en": "E-commerce & Shopping",
+    "name_ja": "EC・ショッピング",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "products-home-storage",
+    "name_ko": "수납 및 정리용품",
+    "name_en": "Storage & Organization",
+    "name_ja": "収納・整理用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-breakfast",
+    "name_ko": "시리얼 및 아침식사 식품",
+    "name_en": "Cereal & Breakfast Foods",
+    "name_ja": "シリアル・朝食",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-electronics-phones",
+    "name_ko": "스마트폰 및 태블릿",
+    "name_en": "Smartphones & Tablets",
+    "name_ja": "スマートフォン・タブレット",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-diapering",
+    "name_ko": "기저귀 및 물티슈",
+    "name_en": "Diapers & Wipes",
+    "name_ja": "おむつ・おしりふき",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "orgs-companies",
+    "name_ko": "기업 및 회사",
+    "name_en": "Businesses & Companies",
+    "name_ja": "企業",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "orgs-brands",
+    "name_ko": "브랜드",
+    "name_en": "Brands",
+    "name_ja": "ブランド",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "services-logistics-courier",
+    "name_ko": "택배 및 퀵서비스",
+    "name_en": "Courier & Parcel Delivery",
+    "name_ja": "宅配便・配送サービス",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-home-cookware",
+    "name_ko": "조리도구 및 베이킹용품",
+    "name_en": "Cookware & Bakeware",
+    "name_ja": "調理器具（鍋・フライパン・包丁）",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-energy-drinks",
+    "name_ko": "에너지 및 스포츠 음료",
+    "name_en": "Energy & Sports Drinks",
+    "name_ja": "エナジードリンク・栄養ドリンク・スポーツドリンク",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-home-paper",
+    "name_ko": "화장지 및 키친타월",
+    "name_en": "Toilet Paper & Paper Towels",
+    "name_ja": "トイレットペーパー・ティッシュ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-health-vitamins",
+    "name_ko": "비타민 및 영양제",
+    "name_en": "Vitamins & Supplements",
+    "name_ja": "サプリメント・ビタミン剤",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-auto-tires",
+    "name_ko": "타이어 전문점",
+    "name_en": "Tire Shops",
+    "name_ja": "タイヤ販売・交換",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-home-hvac",
+    "name_ko": "냉난방 및 에어컨 설치업체",
+    "name_en": "HVAC & Air Conditioning Services",
+    "name_ja": "エアコン工事・給湯器交換",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-snacks",
+    "name_ko": "스낵 및 과자",
+    "name_en": "Snacks & Chips",
+    "name_ja": "スナック・お菓子",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-feeding",
+    "name_ko": "수유 및 이유 용품",
+    "name_en": "Baby Feeding & Nursing",
+    "name_ja": "授乳・離乳食用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-condiments",
+    "name_ko": "소스 및 조미료",
+    "name_en": "Sauces & Condiments",
+    "name_ja": "調味料・ソース",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-home-garden",
+    "name_ko": "정원 및 원예용품",
+    "name_en": "Garden & Lawn Care",
+    "name_ja": "ガーデニング・園芸用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-beauty-makeup",
+    "name_ko": "메이크업",
+    "name_en": "Makeup",
+    "name_ja": "メイクアップ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-beauty-suncare",
+    "name_ko": "선케어 및 자외선 차단제",
+    "name_en": "Sunscreen & Sun Care",
+    "name_ja": "日焼け止め",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-home-decor",
+    "name_ko": "홈 데코 및 인테리어 소품",
+    "name_en": "Home Décor",
+    "name_ja": "インテリア雑貨・ホームデコ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-health-vision",
+    "name_ko": "눈 및 시력 관리 용품",
+    "name_en": "Eye & Vision Care",
+    "name_ja": "アイケア用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-marketing-ads",
+    "name_ko": "디지털 광고 플랫폼",
+    "name_en": "Digital Advertising Platforms",
+    "name_ja": "Web広告・広告プラットフォーム",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-beauty-moisturizer",
+    "name_ko": "크림 및 로션",
+    "name_en": "Creams & Moisturizers",
+    "name_ja": "乳液・クリーム",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-home-locksmith",
+    "name_ko": "열쇠 및 도어락",
+    "name_en": "Locksmiths & Door Locks",
+    "name_ja": "鍵屋・鍵交換",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-softdrinks",
+    "name_ko": "탄산음료 및 주스",
+    "name_en": "Soft Drinks & Juices",
+    "name_ja": "炭酸飲料・ジュース",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-formula",
+    "name_ko": "분유",
+    "name_en": "Infant Formula",
+    "name_ja": "粉ミルク",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-subscription",
+    "name_ko": "멤버십 및 구독 박스",
+    "name_en": "Memberships & Subscription Boxes",
+    "name_ja": "サブスク・定期便",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "services",
+    "name_ko": "서비스",
+    "name_en": "Services",
+    "name_ja": "サービス",
+    "level": 1,
+    "geo_mode": null
+   },
+   {
+    "key": "products-sports-winter",
+    "name_ko": "스키 및 스노보드 장비",
+    "name_en": "Ski & Snowboard Gear",
+    "name_ja": "スキー・スノーボード用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-dairy",
+    "name_ko": "유제품 및 대체유",
+    "name_en": "Dairy & Plant-Based Alternatives",
+    "name_ja": "乳製品・植物性ミルク",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-home-cleaning",
+    "name_ko": "세제 및 청소용품",
+    "name_en": "Cleaning & Laundry Supplies",
+    "name_ja": "洗剤・掃除用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-tea",
+    "name_ko": "차(티)",
+    "name_en": "Tea",
+    "name_ja": "お茶・紅茶",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-carriers",
+    "name_ko": "아기띠 및 힙시트",
+    "name_en": "Baby Carriers",
+    "name_ja": "抱っこひも",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-boardgames",
+    "name_ko": "보드게임 및 퍼즐",
+    "name_en": "Board Games & Puzzles",
+    "name_ja": "ボードゲーム・パズル",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-kimchi",
+    "name_ko": "김치",
+    "name_en": "Kimchi",
+    "name_ja": "キムチ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-vehicles-accessories",
+    "name_ko": "차량용품 및 블랙박스",
+    "name_en": "Car Accessories & Dash Cams",
+    "name_ja": "カー用品・ドライブレコーダー",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-nursery",
+    "name_ko": "유아 가구 및 아기침대",
+    "name_en": "Nursery & Baby Furniture",
+    "name_ja": "ベビーベッド・子ども家具",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-electronics-printers",
+    "name_ko": "프린터 및 스캐너",
+    "name_en": "Printers & Scanners",
+    "name_ja": "プリンター・スキャナー",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-dolls",
+    "name_ko": "인형 및 피규어",
+    "name_en": "Dolls & Action Figures",
+    "name_ja": "人形・ぬいぐるみ・フィギュア",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-clothing",
+    "name_ko": "유아동 의류",
+    "name_en": "Baby & Kids Clothing",
+    "name_ja": "ベビー服・子ども服",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-home-bedding",
+    "name_ko": "침구 및 타월",
+    "name_en": "Bedding & Bath Linens",
+    "name_ja": "寝具・タオル",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-beauty-skincare",
+    "name_ko": "스킨케어",
+    "name_en": "Skincare",
+    "name_ja": "スキンケア",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-health-sports-nutrition",
+    "name_ko": "스포츠 영양 보충제",
+    "name_en": "Sports Nutrition",
+    "name_ja": "プロテイン・スポーツサプリ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-beauty-devices",
+    "name_ko": "뷰티 디바이스 및 스타일링 기기",
+    "name_en": "Beauty Devices & Styling Tools",
+    "name_ja": "美容家電・美顔器",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-fashion-golfwear",
+    "name_ko": "골프웨어",
+    "name_en": "Golf Apparel",
+    "name_ja": "ゴルフウェア",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-education-home-learning",
+    "name_ko": "학습지 및 스마트 학습",
+    "name_en": "Home Learning Programs",
+    "name_ja": "通信教育・タブレット学習",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-telecom-mvno",
+    "name_ko": "알뜰폰",
+    "name_en": "MVNO Mobile Plans",
+    "name_ja": "格安SIM",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-frozen",
+    "name_ko": "아이스크림 및 빙과",
+    "name_en": "Ice Cream & Frozen Desserts",
+    "name_ja": "アイスクリーム",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-sports-water",
+    "name_ko": "수상 스포츠 장비",
+    "name_en": "Water Sports Gear",
+    "name_ja": "マリンスポーツ・水泳用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-safety",
+    "name_ko": "베이비 모니터 및 안전용품",
+    "name_en": "Baby Monitors & Safety",
+    "name_ja": "ベビーモニター・安全グッズ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-coffee",
+    "name_ko": "커피",
+    "name_en": "Coffee",
+    "name_ja": "コーヒー",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-professional-staffing",
+    "name_ko": "채용 및 헤드헌팅 회사",
+    "name_en": "Staffing & Recruiting Firms",
+    "name_ja": "人材紹介・人材派遣",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-professional-marketing",
+    "name_ko": "마케팅 및 광고 대행사",
+    "name_en": "Marketing & Advertising Agencies",
+    "name_ja": "広告代理店・Webマーケティング会社",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-beauty-nails",
+    "name_ko": "네일 케어",
+    "name_en": "Nail Care",
+    "name_ja": "ネイル",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-health-monitors",
+    "name_ko": "가정용 건강 측정기기",
+    "name_en": "Home Health Monitors",
+    "name_ja": "家庭用健康機器",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-health-checkup",
+    "name_ko": "건강검진센터",
+    "name_en": "Health Screening Centers",
+    "name_ja": "人間ドック・健康診断",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-sports-racquet",
+    "name_ko": "라켓 스포츠 장비",
+    "name_en": "Racquet Sports Equipment",
+    "name_ja": "ラケットスポーツ用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-legal-corporate",
+    "name_ko": "기업 법무 로펌",
+    "name_en": "Corporate Law Firms",
+    "name_ja": "企業法務",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-fashion-suits",
+    "name_ko": "정장 및 와이셔츠",
+    "name_en": "Suits & Dress Shirts",
+    "name_ja": "スーツ・ワイシャツ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-home-tableware",
+    "name_ko": "식기 및 드링크웨어",
+    "name_en": "Tableware & Drinkware",
+    "name_ja": "食器・水筒・弁当箱",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-beauty-inner",
+    "name_ko": "이너뷰티",
+    "name_en": "Inner Beauty",
+    "name_ja": "インナービューティー（美容サプリ・ドリンク）",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-events-florists",
+    "name_ko": "꽃집",
+    "name_en": "Florists",
+    "name_ja": "花屋・フラワーギフト",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-sports-fishing",
+    "name_ko": "낚시 장비",
+    "name_en": "Fishing Gear",
+    "name_ja": "釣り具",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-pets-grooming",
+    "name_ko": "반려동물 미용용품",
+    "name_en": "Pet Grooming Supplies",
+    "name_ja": "ペットのお手入れ用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-financial-loans",
+    "name_ko": "대출 서비스",
+    "name_en": "Loans & Lending",
+    "name_ja": "ローン・カードローン",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-pets-toys",
+    "name_ko": "반려동물 장난감",
+    "name_en": "Pet Toys",
+    "name_ja": "ペット用おもちゃ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-home-tools",
+    "name_ko": "공구 및 DIY 장비",
+    "name_en": "Tools & DIY Equipment",
+    "name_ja": "工具・DIY用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-pets-small-pets",
+    "name_ko": "조류, 어류 및 소동물 용품",
+    "name_en": "Bird, Fish & Small Pet Supplies",
+    "name_ja": "小動物・鳥・観賞魚用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-pets-beds",
+    "name_ko": "반려동물 하우스, 이동장 및 배변용품",
+    "name_en": "Pet Beds, Carriers & Litter",
+    "name_ja": "ペットベッド・キャリー・トイレ用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-home-appliance-repair",
+    "name_ko": "가전 및 전자기기 수리업체",
+    "name_en": "Appliance & Electronics Repair",
+    "name_ja": "家電・スマホ修理",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-sports-team",
+    "name_ko": "구기 및 팀 스포츠 장비",
+    "name_en": "Team Sports Equipment",
+    "name_ja": "球技・チームスポーツ用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-auto-wash",
+    "name_ko": "세차 및 디테일링",
+    "name_en": "Car Wash & Detailing",
+    "name_ja": "洗車・カーコーティング",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-home-security",
+    "name_ko": "홈시큐리티 업체",
+    "name_en": "Home Security Providers",
+    "name_ja": "ホームセキュリティ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-home-furniture",
+    "name_ko": "가구",
+    "name_en": "Furniture",
+    "name_ja": "家具",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-sports-camping",
+    "name_ko": "캠핑 및 등산 장비",
+    "name_en": "Camping & Hiking Gear",
+    "name_ja": "キャンプ・登山用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-water",
+    "name_ko": "생수",
+    "name_en": "Bottled Water",
+    "name_ja": "ミネラルウォーター",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-home-lighting",
+    "name_ko": "조명",
+    "name_en": "Home Lighting",
+    "name_ja": "照明",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-sports-cycling",
+    "name_ko": "자전거 및 사이클링 장비",
+    "name_en": "Bicycles & Cycling Gear",
+    "name_ja": "自転車・サイクル用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-home-appliances-small",
+    "name_ko": "소형 주방가전",
+    "name_en": "Small Kitchen Appliances",
+    "name_ja": "キッチン家電",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-fashion-eyewear",
+    "name_ko": "선글라스 및 안경",
+    "name_en": "Sunglasses & Eyewear",
+    "name_ja": "メガネ・サングラス",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-fashion-jewelry",
+    "name_ko": "주얼리",
+    "name_en": "Jewelry",
+    "name_ja": "ジュエリー",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-makgeolli",
+    "name_ko": "막걸리 및 전통주",
+    "name_en": "Makgeolli & Traditional Liquor",
+    "name_ja": "マッコリ・韓国伝統酒",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-beauty-haircare",
+    "name_ko": "헤어케어",
+    "name_en": "Hair Care",
+    "name_ja": "ヘアケア",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-office-desk",
+    "name_ko": "데스크 정리용품",
+    "name_en": "Desk Accessories & Organizers",
+    "name_ja": "デスク周り用品",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-pets",
+    "name_ko": "반려동물 용품",
+    "name_en": "Pet Products",
+    "name_ja": "ペット用品",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "services-auto",
+    "name_ko": "자동차 서비스",
+    "name_en": "Automotive Services",
+    "name_ja": "自動車サービス",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "products-home",
+    "name_ko": "홈 및 리빙",
+    "name_en": "Home & Living",
+    "name_ja": "住まい・暮らし",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "activities-creative",
+    "name_ko": "창작 활동",
+    "name_en": "Creative Pursuits",
+    "name_ja": "クリエイティブ活動",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "products-sports",
+    "name_ko": "스포츠 및 아웃도어 장비",
+    "name_en": "Sports & Outdoor Gear",
+    "name_ja": "スポーツ・アウトドア用品",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "services-logistics",
+    "name_ko": "이사 및 물류 서비스",
+    "name_en": "Moving & Logistics Services",
+    "name_ja": "引越し・物流",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "organizations",
+    "name_ko": "조직",
+    "name_en": "Organizations",
+    "name_ja": "組織・団体",
+    "level": 1,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.1132,
+   "trials_4w": 3806,
+   "mentions_4w": 431,
+   "questions": 174
+  },
+  "site": {
+   "host": "coupang.com",
+   "cited_answers": 11,
+   "reading": {
+    "read_at": "2026-12-21T05:41:51.658Z",
+    "status": 403,
+    "https": true,
+    "robots": "none",
+    "crawlers": null,
+    "sitemap": false,
+    "llms_txt": false
+   },
+   "links": {
+    "release": "cc-main-2026-oct-nov-dec",
+    "domain": "coupang.com",
+    "linking_domains": 7944,
+    "rank": {
+     "harmonic": 6364,
+     "pagerank": 15354,
+     "of": 126131366
+    },
+    "top": [
+     {
+      "domain": "google.com",
+      "rank": 3
+     },
+     {
+      "domain": "apple.com",
+      "rank": 13
+     },
+     {
+      "domain": "wikipedia.org",
+      "rank": 14
+     },
+     {
+      "domain": "microsoft.com",
+      "rank": 25
+     },
+     {
+      "domain": "amazon.com",
+      "rank": 26
+     },
+     {
+      "domain": "github.com",
+      "rank": 30
+     },
+     {
+      "domain": "amazonaws.com",
+      "rank": 32
+     },
+     {
+      "domain": "shopify.com",
+      "rank": 34
+     },
+     {
+      "domain": "bit.ly",
+      "rank": 37
+     },
+     {
+      "domain": "blogspot.com",
+      "rank": 39
+     },
+     {
+      "domain": "github.io",
+      "rank": 43
+     },
+     {
+      "domain": "forbes.com",
+      "rank": 51
+     },
+     {
+      "domain": "wix.com",
+      "rank": 60
+     },
+     {
+      "domain": "substack.com",
+      "rank": 81
+     },
+     {
+      "domain": "yandex.ru",
+      "rank": 88
+     },
+     {
+      "domain": "linktr.ee",
+      "rank": 111
+     },
+     {
+      "domain": "prnewswire.com",
+      "rank": 120
+     },
+     {
+      "domain": "netlify.app",
+      "rank": 141
+     },
+     {
+      "domain": "tinyurl.com",
+      "rank": 144
+     },
+     {
+      "domain": "myshopify.com",
+      "rank": 151
+     },
+     {
+      "domain": "nvidia.com",
+      "rank": 157
+     },
+     {
+      "domain": "intel.com",
+      "rank": 164
+     },
+     {
+      "domain": "meta.com",
+      "rank": 224
+     },
+     {
+      "domain": "mdpi.com",
+      "rank": 252
+     },
+     {
+      "domain": "blog.google",
+      "rank": 257
+     },
+     {
+      "domain": "cutt.ly",
+      "rank": 314
+     },
+     {
+      "domain": "zendesk.com",
+      "rank": 339
+     },
+     {
+      "domain": "telegra.ph",
+      "rank": 426
+     },
+     {
+      "domain": "techradar.com",
+      "rank": 577
+     },
+     {
+      "domain": "onelink.me",
+      "rank": 584
+     },
+     {
+      "domain": "notion.site",
+      "rank": 633
+     },
+     {
+      "domain": "neocities.org",
+      "rank": 647
+     },
+     {
+      "domain": "playstation.com",
+      "rank": 694
+     },
+     {
+      "domain": "dev.to",
+      "rank": 731
+     },
+     {
+      "domain": "line.me",
+      "rank": 739
+     },
+     {
+      "domain": "notion.so",
+      "rank": 816
+     },
+     {
+      "domain": "naver.com",
+      "rank": 907
+     },
+     {
+      "domain": "azurewebsites.net",
+      "rank": 988
+     },
+     {
+      "domain": "herokuapp.com",
+      "rank": 1001
+     },
+     {
+      "domain": "gitbook.io",
+      "rank": 1137
+     }
+    ],
+    "cited": {
+     "count": 1762,
+     "top": [
+      {
+       "domain": "naver.com",
+       "answers": 93851
+      },
+      {
+       "domain": "tistory.com",
+       "answers": 29182
+      },
+      {
+       "domain": "genrank.com",
+       "answers": 8522
+      },
+      {
+       "domain": "google.com",
+       "answers": 4581
+      },
+      {
+       "domain": "kakao.com",
+       "answers": 3291
+      },
+      {
+       "domain": "daum.net",
+       "answers": 1953
+      },
+      {
+       "domain": "wikipedia.org",
+       "answers": 1897
+      },
+      {
+       "domain": "ajd.co.kr",
+       "answers": 1670
+      },
+      {
+       "domain": "a-ha.io",
+       "answers": 1498
+      },
+      {
+       "domain": "apple.com",
+       "answers": 1418
+      },
+      {
+       "domain": "siksinhot.com",
+       "answers": 1413
+      },
+      {
+       "domain": "danawa.com",
+       "answers": 1021
+      },
+      {
+       "domain": "tilnote.io",
+       "answers": 1020
+      },
+      {
+       "domain": "nate.com",
+       "answers": 778
+      },
+      {
+       "domain": "imweb.me",
+       "answers": 732
+      },
+      {
+       "domain": "ban-life.com",
+       "answers": 685
+      },
+      {
+       "domain": "seoul.go.kr",
+       "answers": 627
+      },
+      {
+       "domain": "mom-mom.net",
+       "answers": 619
+      },
+      {
+       "domain": "bemypet.kr",
+       "answers": 607
+      },
+      {
+       "domain": "visitkorea.or.kr",
+       "answers": 523
+      }
+     ]
+    }
+   },
+   "cited_pages": {
+    "week": "2026-12-20",
+    "pages": 1,
+    "marked": 0,
+    "list": [
+     {
+      "url": "https://blog.naver.com/eunchaichai/224043737210",
+      "answers": 1,
+      "links": 3,
+      "marked": false
+     }
+    ]
+   }
+  }
+ },
+ "categories": [
+  {
+   "key": "software-ecommerce-shopping",
+   "name_ko": "쇼핑 앱 및 오픈마켓",
+   "name_en": "Shopping Apps & Marketplaces",
+   "name_ja": "通販サイト・ショッピングアプリ",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 1,
+   "total": 198,
+   "score": 223.1959,
+   "mentions_4w": 61,
+   "questions": 6
+  },
+  {
+   "key": "services-food",
+   "name_ko": "음식 배달 및 밀키트",
+   "name_en": "Food Delivery & Meal Kits",
+   "name_ja": "フードデリバリー・食材宅配",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 2,
+   "total": 199,
+   "score": 104.6099,
+   "mentions_4w": 34,
+   "questions": 4
+  },
+  {
+   "key": "software-ecommerce",
+   "name_ko": "이커머스 및 쇼핑",
+   "name_en": "E-commerce & Shopping",
+   "name_ja": "EC・ショッピング",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 2,
+   "total": 797,
+   "score": 429.1914,
+   "mentions_4w": 130,
+   "questions": 13
+  },
+  {
+   "key": "software-ecommerce-platforms",
+   "name_ko": "이커머스 플랫폼",
+   "name_en": "E-commerce Platforms",
+   "name_ja": "ネットショップ作成・ECプラットフォーム",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 5,
+   "total": 102,
+   "score": 98.174,
+   "mentions_4w": 39,
+   "questions": 5
+  },
+  {
+   "key": "services-home-locksmith",
+   "name_ko": "열쇠 및 도어락",
+   "name_en": "Locksmiths & Door Locks",
+   "name_ja": "鍵屋・鍵交換",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 10,
+   "total": 114,
+   "score": 18.828,
+   "mentions_4w": 8,
+   "questions": 2
+  },
+  {
+   "key": "products-home-storage",
+   "name_ko": "수납 및 정리용품",
+   "name_en": "Storage & Organization",
+   "name_ja": "収納・整理用品",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 12,
+   "total": 526,
+   "score": 20.251,
+   "mentions_4w": 7,
+   "questions": 3
+  },
+  {
+   "key": "orgs-brands",
+   "name_ko": "브랜드",
+   "name_en": "Brands",
+   "name_ja": "ブランド",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 12,
+   "total": 409,
+   "score": 43.0394,
+   "mentions_4w": 17,
+   "questions": 3
+  },
+  {
+   "key": "services-events-florists",
+   "name_ko": "꽃집",
+   "name_en": "Florists",
+   "name_ja": "花屋・フラワーギフト",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 14,
+   "total": 379,
+   "score": 25.6158,
+   "mentions_4w": 9,
+   "questions": 1
+  },
+  {
+   "key": "software",
+   "name_ko": "소프트웨어 및 디지털 제품",
+   "name_en": "Software & Digital Products",
+   "name_ja": "ソフトウェア・デジタルサービス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 22,
+   "total": 8352,
+   "score": 450.2874,
+   "mentions_4w": 140,
+   "questions": 15
+  },
+  {
+   "key": "products-baby-food",
+   "name_ko": "이유식 및 유아식",
+   "name_en": "Baby Food",
+   "name_ja": "ベビーフード・幼児食",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 24,
+   "total": 189,
+   "score": 14.4773,
+   "mentions_4w": 8,
+   "questions": 4
+  },
+  {
+   "key": "software-marketing-ads",
+   "name_ko": "디지털 광고 플랫폼",
+   "name_en": "Digital Advertising Platforms",
+   "name_ja": "Web広告・広告プラットフォーム",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 25,
+   "total": 155,
+   "score": 21.096,
+   "mentions_4w": 10,
+   "questions": 2
+  },
+  {
+   "key": "services-home-hvac",
+   "name_ko": "냉난방 및 에어컨 설치업체",
+   "name_en": "HVAC & Air Conditioning Services",
+   "name_ja": "エアコン工事・給湯器交換",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 27,
+   "total": 208,
+   "score": 15.0546,
+   "mentions_4w": 5,
+   "questions": 2
+  },
+  {
+   "key": "products-home-paper",
+   "name_ko": "화장지 및 키친타월",
+   "name_en": "Toilet Paper & Paper Towels",
+   "name_ja": "トイレットペーパー・ティッシュ",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 29,
+   "total": 157,
+   "score": 9.2212,
+   "mentions_4w": 6,
+   "questions": 2
+  },
+  {
+   "key": "products-health-vision",
+   "name_ko": "눈 및 시력 관리 용품",
+   "name_en": "Eye & Vision Care",
+   "name_ja": "アイケア用品",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 33,
+   "total": 211,
+   "score": 6.994,
+   "mentions_4w": 2,
+   "questions": 2
+  },
+  {
+   "key": "products",
+   "name_ko": "제품",
+   "name_en": "Products",
+   "name_ja": "製品",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 37,
+   "total": 51570,
+   "score": 250.7666,
+   "mentions_4w": 124,
+   "questions": 77
+  },
+  {
+   "key": "orgs-companies",
+   "name_ko": "기업 및 회사",
+   "name_en": "Businesses & Companies",
+   "name_ja": "企業",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 38,
+   "total": 359,
+   "score": 17.218,
+   "mentions_4w": 8,
+   "questions": 3
+  },
+  {
+   "key": "products-food-water",
+   "name_ko": "생수",
+   "name_en": "Bottled Water",
+   "name_ja": "ミネラルウォーター",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 40,
+   "total": 123,
+   "score": 7.7987,
+   "mentions_4w": 4,
+   "questions": 1
+  },
+  {
+   "key": "services-telecom-mvno",
+   "name_ko": "알뜰폰",
+   "name_en": "MVNO Mobile Plans",
+   "name_ja": "格安SIM",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 47,
+   "total": 97,
+   "score": 4.4991,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "services-logistics-courier",
+   "name_ko": "택배 및 퀵서비스",
+   "name_en": "Courier & Parcel Delivery",
+   "name_ja": "宅配便・配送サービス",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 51,
+   "total": 109,
+   "score": 4.3805,
+   "mentions_4w": 4,
+   "questions": 2
+  },
+  {
+   "key": "services-auto-tires",
+   "name_ko": "타이어 전문점",
+   "name_en": "Tire Shops",
+   "name_ja": "タイヤ販売・交換",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 53,
+   "total": 187,
+   "score": 5.5713,
+   "mentions_4w": 2,
+   "questions": 2
+  },
+  {
+   "key": "products-food-frozen",
+   "name_ko": "아이스크림 및 빙과",
+   "name_en": "Ice Cream & Frozen Desserts",
+   "name_ja": "アイスクリーム",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 53,
+   "total": 528,
+   "score": 12.9056,
+   "mentions_4w": 7,
+   "questions": 1
+  },
+  {
+   "key": "services-subscription",
+   "name_ko": "멤버십 및 구독 박스",
+   "name_en": "Memberships & Subscription Boxes",
+   "name_ja": "サブスク・定期便",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 64,
+   "total": 155,
+   "score": 3.9883,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "products-fashion-golfwear",
+   "name_ko": "골프웨어",
+   "name_en": "Golf Apparel",
+   "name_ja": "ゴルフウェア",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 67,
+   "total": 148,
+   "score": 4.9126,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "products-food-instant",
+   "name_ko": "라면 및 간편식",
+   "name_en": "Instant Noodles & Ready Meals",
+   "name_ja": "即席麺・レトルト・冷凍食品",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 75,
+   "total": 441,
+   "score": 10.233,
+   "mentions_4w": 4,
+   "questions": 3
+  },
+  {
+   "key": "products-electronics-phones",
+   "name_ko": "스마트폰 및 태블릿",
+   "name_en": "Smartphones & Tablets",
+   "name_ja": "スマートフォン・タブレット",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 76,
+   "total": 306,
+   "score": 9.2149,
+   "mentions_4w": 4,
+   "questions": 3
+  },
+  {
+   "key": "products-food",
+   "name_ko": "식품 및 음료",
+   "name_en": "Food & Beverages",
+   "name_ja": "食品・飲料",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 76,
+   "total": 6738,
+   "score": 72.7609,
+   "mentions_4w": 38,
+   "questions": 18
+  },
+  {
+   "key": "products-food-softdrinks",
+   "name_ko": "탄산음료 및 주스",
+   "name_en": "Soft Drinks & Juices",
+   "name_ja": "炭酸飲料・ジュース",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 78,
+   "total": 461,
+   "score": 8.9571,
+   "mentions_4w": 4,
+   "questions": 2
+  },
+  {
+   "key": "services-telecom",
+   "name_ko": "통신",
+   "name_en": "Telecommunications",
+   "name_ja": "通信",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 81,
+   "total": 174,
+   "score": 4.4991,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "services-events",
+   "name_ko": "웨딩 및 이벤트 서비스",
+   "name_en": "Wedding & Event Services",
+   "name_ja": "ウェディング・イベント",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 82,
+   "total": 1860,
+   "score": 25.6158,
+   "mentions_4w": 9,
+   "questions": 1
+  },
+  {
+   "key": "products-home-garden",
+   "name_ko": "정원 및 원예용품",
+   "name_en": "Garden & Lawn Care",
+   "name_ja": "ガーデニング・園芸用品",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 87,
+   "total": 461,
+   "score": 5.5158,
+   "mentions_4w": 4,
+   "questions": 2
+  },
+  {
+   "key": "organizations",
+   "name_ko": "조직",
+   "name_en": "Organizations",
+   "name_ja": "組織・団体",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 87,
+   "total": 2019,
+   "score": 61.3058,
+   "mentions_4w": 26,
+   "questions": 7
+  },
+  {
+   "key": "products-food-energy-drinks",
+   "name_ko": "에너지 및 스포츠 음료",
+   "name_en": "Energy & Sports Drinks",
+   "name_ja": "エナジードリンク・栄養ドリンク・スポーツドリンク",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 91,
+   "total": 334,
+   "score": 7.2548,
+   "mentions_4w": 4,
+   "questions": 2
+  },
+  {
+   "key": "services-financial-loans",
+   "name_ko": "대출 서비스",
+   "name_en": "Loans & Lending",
+   "name_ja": "ローン・カードローン",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 92,
+   "total": 99,
+   "score": 1.1022,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "products-home",
+   "name_ko": "홈 및 리빙",
+   "name_en": "Home & Living",
+   "name_ja": "住まい・暮らし",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 97,
+   "total": 8541,
+   "score": 55.2012,
+   "mentions_4w": 27,
+   "questions": 16
+  },
+  {
+   "key": "products-baby-formula",
+   "name_ko": "분유",
+   "name_en": "Infant Formula",
+   "name_ja": "粉ミルク",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 98,
+   "total": 206,
+   "score": 3.9003,
+   "mentions_4w": 2,
+   "questions": 2
+  },
+  {
+   "key": "services-home",
+   "name_ko": "홈 서비스",
+   "name_en": "Home Services",
+   "name_ja": "住まいのサービス",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 99,
+   "total": 2195,
+   "score": 33.8826,
+   "mentions_4w": 13,
+   "questions": 4
+  },
+  {
+   "key": "services-education-home-learning",
+   "name_ko": "학습지 및 스마트 학습",
+   "name_en": "Home Learning Programs",
+   "name_ja": "通信教育・タブレット学習",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 103,
+   "total": 238,
+   "score": 4.5428,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "products-beauty-moisturizer",
+   "name_ko": "크림 및 로션",
+   "name_en": "Creams & Moisturizers",
+   "name_ja": "乳液・クリーム",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 104,
+   "total": 281,
+   "score": 4.1422,
+   "mentions_4w": 3,
+   "questions": 2
+  },
+  {
+   "key": "products-food-makgeolli",
+   "name_ko": "막걸리 및 전통주",
+   "name_en": "Makgeolli & Traditional Liquor",
+   "name_ja": "マッコリ・韓国伝統酒",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 105,
+   "total": 262,
+   "score": 4.433,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "products-baby-carriers",
+   "name_ko": "아기띠 및 힙시트",
+   "name_en": "Baby Carriers",
+   "name_ja": "抱っこひも",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 107,
+   "total": 152,
+   "score": 2.5744,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "products-beauty-nails",
+   "name_ko": "네일 케어",
+   "name_en": "Nail Care",
+   "name_ja": "ネイル",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 107,
+   "total": 426,
+   "score": 6.0606,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "products-baby-diapering",
+   "name_ko": "기저귀 및 물티슈",
+   "name_en": "Diapers & Wipes",
+   "name_ja": "おむつ・おしりふき",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 110,
+   "total": 340,
+   "score": 5.1502,
+   "mentions_4w": 2,
+   "questions": 2
+  },
+  {
+   "key": "products-health-sports-nutrition",
+   "name_ko": "스포츠 영양 보충제",
+   "name_en": "Sports Nutrition",
+   "name_ja": "プロテイン・スポーツサプリ",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 113,
+   "total": 324,
+   "score": 3.9594,
+   "mentions_4w": 3,
+   "questions": 1
+  },
+  {
+   "key": "products-food-kimchi",
+   "name_ko": "김치",
+   "name_en": "Kimchi",
+   "name_ja": "キムチ",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 114,
+   "total": 200,
+   "score": 2.5744,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "software-marketing",
+   "name_ko": "마케팅 및 영업 소프트웨어",
+   "name_en": "Marketing & Sales Software",
+   "name_ja": "マーケティング・営業支援ソフト",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 117,
+   "total": 616,
+   "score": 21.096,
+   "mentions_4w": 10,
+   "questions": 2
+  },
+  {
+   "key": "products-fashion-suits",
+   "name_ko": "정장 및 와이셔츠",
+   "name_en": "Suits & Dress Shirts",
+   "name_ja": "スーツ・ワイシャツ",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 120,
+   "total": 223,
+   "score": 2.9649,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "services-logistics",
+   "name_ko": "이사 및 물류 서비스",
+   "name_en": "Moving & Logistics Services",
+   "name_ja": "引越し・物流",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 130,
+   "total": 363,
+   "score": 6.5484,
+   "mentions_4w": 5,
+   "questions": 3
+  },
+  {
+   "key": "products-baby-clothing",
+   "name_ko": "유아동 의류",
+   "name_en": "Baby & Kids Clothing",
+   "name_ja": "ベビー服・子ども服",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 136,
+   "total": 321,
+   "score": 4.4565,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "products-food-dairy",
+   "name_ko": "유제품 및 대체유",
+   "name_en": "Dairy & Plant-Based Alternatives",
+   "name_ja": "乳製品・植物性ミルク",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 136,
+   "total": 365,
+   "score": 4.8503,
+   "mentions_4w": 3,
+   "questions": 1
+  },
+  {
+   "key": "products-fashion-eyewear",
+   "name_ko": "선글라스 및 안경",
+   "name_en": "Sunglasses & Eyewear",
+   "name_ja": "メガネ・サングラス",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 138,
+   "total": 410,
+   "score": 4.75,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "services",
+   "name_ko": "서비스",
+   "name_en": "Services",
+   "name_ja": "サービス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 139,
+   "total": 28356,
+   "score": 205.45,
+   "mentions_4w": 77,
+   "questions": 22
+  },
+  {
+   "key": "products-beauty-devices",
+   "name_ko": "뷰티 디바이스 및 스타일링 기기",
+   "name_en": "Beauty Devices & Styling Tools",
+   "name_ja": "美容家電・美顔器",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 144,
+   "total": 451,
+   "score": 4.7423,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "products-food-snacks",
+   "name_ko": "스낵 및 과자",
+   "name_en": "Snacks & Chips",
+   "name_ja": "スナック・お菓子",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 145,
+   "total": 721,
+   "score": 6.9786,
+   "mentions_4w": 5,
+   "questions": 2
+  },
+  {
+   "key": "products-home-cookware",
+   "name_ko": "조리도구 및 베이킹용품",
+   "name_en": "Cookware & Bakeware",
+   "name_ja": "調理器具（鍋・フライパン・包丁）",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 151,
+   "total": 475,
+   "score": 4.4553,
+   "mentions_4w": 3,
+   "questions": 2
+  },
+  {
+   "key": "products-sports-racquet",
+   "name_ko": "라켓 스포츠 장비",
+   "name_en": "Racquet Sports Equipment",
+   "name_ja": "ラケットスポーツ用品",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 157,
+   "total": 394,
+   "score": 3.8987,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "products-baby",
+   "name_ko": "베이비 및 키즈",
+   "name_en": "Baby & Kids",
+   "name_ja": "ベビー・キッズ",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 172,
+   "total": 5491,
+   "score": 40.5545,
+   "mentions_4w": 22,
+   "questions": 14
+  },
+  {
+   "key": "products-beauty-inner",
+   "name_ko": "이너뷰티",
+   "name_en": "Inner Beauty",
+   "name_ja": "インナービューティー（美容サプリ・ドリンク）",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 181,
+   "total": 293,
+   "score": 2.5744,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "products-electronics-printers",
+   "name_ko": "프린터 및 스캐너",
+   "name_en": "Printers & Scanners",
+   "name_ja": "プリンター・スキャナー",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 181,
+   "total": 263,
+   "score": 2.375,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "services-professional-marketing",
+   "name_ko": "마케팅 및 광고 대행사",
+   "name_en": "Marketing & Advertising Agencies",
+   "name_ja": "広告代理店・Webマーケティング会社",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 188,
+   "total": 323,
+   "score": 2.9649,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "products-health-vitamins",
+   "name_ko": "비타민 및 영양제",
+   "name_en": "Vitamins & Supplements",
+   "name_ja": "サプリメント・ビタミン剤",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 195,
+   "total": 299,
+   "score": 2.1018,
+   "mentions_4w": 1,
+   "questions": 1
+  }
+ ],
+ "questions": [
+  {
+   "slug": "ecommerce-best-general-3",
+   "text": "국내 이커머스 플랫폼 순위 알려줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 1,
+   "mean_rank": 1,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "shopping-apps-offer-user-experience-ko",
+   "text": "사용자 경험이 가장 좋은 쇼핑 앱은?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 1,
+   "mean_rank": 2,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "ecommerce-shopping-best-general",
+   "text": "오픈마켓 순위 알려줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.9615,
+   "mean_rank": 1.04,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1.33,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "ecommerce-best-general",
+   "text": "온라인 쇼핑 앱 어디가 제일 좋아?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.9615,
+   "mean_rank": 1.36,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.25,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "ecommerce-platforms-best-general",
+   "text": "처음 온라인 판매할 때 입점하기 좋은 오픈마켓은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.9231,
+   "mean_rank": 2,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2.25,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.75,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "food-best-general",
+   "text": "새벽배송 장보기 어디가 좋아?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.7308,
+   "mean_rank": 2.21,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 2.67,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 2.67,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1.33,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "affordable-pet-grooming-supplies-ko",
+   "text": "가성비 좋은 반려동물 미용용품은?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 0.6667,
+   "mean_rank": 1.5,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "desk-accessories-offer-value-money-ko",
+   "text": "가성비 좋은 데스크 정리용품은?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 0.6667,
+   "mean_rank": 8.5,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 14,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "food-instant-transactional-frozen-meal",
+   "text": "가성비 좋은 밀키트 브랜드 뭐야?",
+   "status": "retired",
+   "from_week": "2026-10-04",
+   "to_week": "2026-10-25",
+   "inclusion_rate_4w": 0.5,
+   "mean_rank": 11.25,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 14,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.6-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 22,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 7,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "orgs-brands-best-general",
+   "text": "국내 브랜드 평판 순위 알려줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.4615,
+   "mean_rank": 3.5,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 3.75,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1.33,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [
+  {
+   "id": "99b221f6-42a0-4aa3-b2d4-a1790c4128ff",
+   "slug": "11번가",
+   "name": "11번가",
+   "answers": 93,
+   "questions": 16,
+   "surfaces": 8
+  },
+  {
+   "id": "7d207fbb-e9c1-4157-8288-421ef582e1bf",
+   "slug": "네이버-쇼핑",
+   "name": "네이버 쇼핑",
+   "answers": 81,
+   "questions": 30,
+   "surfaces": 7
+  },
+  {
+   "id": "7de75a06-cba1-47db-b1f6-43252ead402a",
+   "slug": "g마켓",
+   "name": "G마켓",
+   "answers": 79,
+   "questions": 9,
+   "surfaces": 8
+  },
+  {
+   "id": "4ad05903-27e2-4805-8ed8-2203db5125d0",
+   "slug": "컬리-kurly",
+   "name": "컬리 (Kurly)",
+   "answers": 65,
+   "questions": 17,
+   "surfaces": 7
+  },
+  {
+   "id": "cacadaea-fc03-4f38-9747-d4680a137e17",
+   "slug": "네이버플러스-스토어",
+   "name": "네이버플러스 스토어",
+   "answers": 63,
+   "questions": 8,
+   "surfaces": 7
+  },
+  {
+   "id": "56f43fa5-ebc4-4499-99c2-15cd70b98839",
+   "slug": "알리익스프레스",
+   "name": "알리익스프레스",
+   "answers": 58,
+   "questions": 9,
+   "surfaces": 8
+  },
+  {
+   "id": "29ee5ff4-41fd-46ca-9eb0-12f4c92c5a68",
+   "slug": "스마트스토어",
+   "name": "스마트스토어",
+   "answers": 48,
+   "questions": 9,
+   "surfaces": 8
+  },
+  {
+   "id": "f32c5b88-207c-4b15-8495-a5c8a9cbbfde",
+   "slug": "옥션",
+   "name": "옥션",
+   "answers": 43,
+   "questions": 4,
+   "surfaces": 7
+  },
+  {
+   "id": "93df97e5-49d3-4ede-a43d-b5c5560ee7e0",
+   "slug": "ssg",
+   "name": "SSG",
+   "answers": 39,
+   "questions": 8,
+   "surfaces": 6
+  },
+  {
+   "id": "6f12f975-a464-4a94-b039-18c464664e76",
+   "slug": "무신사",
+   "name": "무신사",
+   "answers": 36,
+   "questions": 7,
+   "surfaces": 6
+  }
+ ],
+ "sources": [
+  {
+   "domain": "blog.naver.com",
+   "type": "portal",
+   "answers": 101,
+   "questions": 53,
+   "surfaces": 4
+  },
+  {
+   "domain": "youtube.com",
+   "type": "social",
+   "answers": 92,
+   "questions": 67,
+   "surfaces": 3
+  },
+  {
+   "domain": "m.blog.naver.com",
+   "type": "portal",
+   "answers": 45,
+   "questions": 35,
+   "surfaces": 3
+  },
+  {
+   "domain": "energy-news.co.kr",
+   "type": "other",
+   "answers": 22,
+   "questions": 3,
+   "surfaces": 6
+  },
+  {
+   "domain": "coupang.com",
+   "type": "shopping",
+   "answers": 21,
+   "questions": 20,
+   "surfaces": 2
+  },
+  {
+   "domain": "news.jkn.co.kr",
+   "type": "media",
+   "answers": 21,
+   "questions": 17,
+   "surfaces": 3
+  },
+  {
+   "domain": "instagram.com",
+   "type": "social",
+   "answers": 16,
+   "questions": 11,
+   "surfaces": 2
+  },
+  {
+   "domain": "genrank.com",
+   "type": "other",
+   "answers": 15,
+   "questions": 9,
+   "surfaces": 1
+  },
+  {
+   "domain": "reddit.com",
+   "type": "community",
+   "answers": 15,
+   "questions": 15,
+   "surfaces": 2
+  },
+  {
+   "domain": "sellingbooster.io",
+   "type": "other",
+   "answers": 15,
+   "questions": 4,
+   "surfaces": 4
+  }
+ ],
+ "regions": [],
+ "trend": [
+  {
+   "category": {
+    "key": "software-ecommerce-shopping",
+    "name_ko": "쇼핑 앱 및 오픈마켓",
+    "name_en": "Shopping Apps & Marketplaces",
+    "name_ja": "通販サイト・ショッピングアプリ",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 1,
+     "total": 298
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 1,
+     "total": 213
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 1,
+     "total": 206
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 1,
+     "total": 198
+    }
+   ]
+  },
+  {
+   "category": {
+    "key": "services-food",
+    "name_ko": "음식 배달 및 밀키트",
+    "name_en": "Food Delivery & Meal Kits",
+    "name_ja": "フードデリバリー・食材宅配",
+    "level": 2,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 6,
+     "total": 249
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 3,
+     "total": 199
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 2,
+     "total": 196
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 2,
+     "total": 199
+    }
+   ]
+  },
+  {
+   "category": {
+    "key": "software-ecommerce-platforms",
+    "name_ko": "이커머스 플랫폼",
+    "name_en": "E-commerce Platforms",
+    "name_ja": "ネットショップ作成・ECプラットフォーム",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 5,
+     "total": 123
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 5,
+     "total": 93
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 5,
+     "total": 91
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 5,
+     "total": 102
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  {
+   "id": "a0aba8c1-56bf-4bb3-9eff-51318b0c1ac3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14645,
+    "openrouter": 2929
+   }
+  }
+ ],
+ "partial": []
+}

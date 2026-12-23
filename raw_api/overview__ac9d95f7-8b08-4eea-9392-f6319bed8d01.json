@@ -1,0 +1,830 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:26:42.574Z"
+ },
+ "entity": {
+  "id": "ac9d95f7-8b08-4eea-9392-f6319bed8d01",
+  "slug": "하나-트래블로그",
+  "name": "하나 트래블로그",
+  "type": "credit card",
+  "description": "하나카드에서 발행하는 해외여행 특화 카드입니다. 해외 ATM 인출 수수료 면제 및 환율 우대 등의 혜택이 특징입니다.",
+  "aliases": [
+   "하나 트래블로그",
+   "Travelog (Hana Card)",
+   "트래블로그 (하나)",
+   "하나 트래블로그 (Travelog)",
+   "트래블로그",
+   "Travelog (Hana Card/Check Card)",
+   "하나트래블로그",
+   "하나 트래블로그 (체크카드)",
+   "하나카드 트래블로그",
+   "하나 트래블로그 체크카드",
+   "Hana Travelog",
+   "Travelog",
+   "트래블로그(하나)",
+   "트래블로그 (하나카드/체크카드)",
+   "트래블로그 (하나카드)",
+   "하나 트래블로그 (신용/체크카드)"
+  ],
+  "website": null,
+  "region_id": null,
+  "parent_entity_id": null,
+  "region": null,
+  "parent": null,
+  "categories": [
+   {
+    "key": "services-financial-creditcards",
+    "name_ko": "신용카드",
+    "name_en": "Credit Cards",
+    "name_ja": "クレジットカード",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "places-travel-countries",
+    "name_ko": "국가",
+    "name_en": "Countries",
+    "name_ja": "国（海外旅行先）",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-financial",
+    "name_ko": "금융 서비스",
+    "name_en": "Financial Services",
+    "name_ja": "金融サービス",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "places-travel",
+    "name_ko": "여행지 및 관광",
+    "name_en": "Destinations & Tourism",
+    "name_ja": "旅行先・観光",
+    "level": 2,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.2627,
+   "trials_4w": 118,
+   "mentions_4w": 31,
+   "questions": 7
+  },
+  "site": null
+ },
+ "categories": [
+  {
+   "key": "services-financial-creditcards",
+   "name_ko": "신용카드",
+   "name_en": "Credit Cards",
+   "name_ja": "クレジットカード",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 4,
+   "total": 179,
+   "score": 98.5831,
+   "mentions_4w": 26,
+   "questions": 3
+  },
+  {
+   "key": "services-financial",
+   "name_ko": "금융 서비스",
+   "name_en": "Financial Services",
+   "name_ja": "金融サービス",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 43,
+   "total": 650,
+   "score": 98.5831,
+   "mentions_4w": 26,
+   "questions": 3
+  },
+  {
+   "key": "places-travel-countries",
+   "name_ko": "국가",
+   "name_en": "Countries",
+   "name_ja": "国（海外旅行先）",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 56,
+   "total": 86,
+   "score": 3.512,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "services",
+   "name_ko": "서비스",
+   "name_en": "Services",
+   "name_ja": "サービス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 435,
+   "total": 28356,
+   "score": 98.5831,
+   "mentions_4w": 26,
+   "questions": 3
+  },
+  {
+   "key": "places-travel",
+   "name_ko": "여행지 및 관광",
+   "name_en": "Destinations & Tourism",
+   "name_ja": "旅行先・観光",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 867,
+   "total": 1843,
+   "score": 3.512,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "places",
+   "name_ko": "장소 및 위치",
+   "name_en": "Places & Locations",
+   "name_ja": "場所・スポット",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 1908,
+   "total": 3936,
+   "score": 3.512,
+   "mentions_4w": 2,
+   "questions": 1
+  }
+ ],
+ "questions": [
+  {
+   "slug": "financial-creditcards-best-general-2",
+   "text": "해외여행 갈 때 쓰기 좋은 트래블카드 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.8846,
+   "mean_rank": 1,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "credit-cards-travel-ko",
+   "text": "여행에 가장 좋은 신용카드는?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 0.3333,
+   "mean_rank": 1,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "countries-first-time-travelers-ko",
+   "text": "첫 해외여행자에게 가장 좋은 나라는?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 0.3333,
+   "mean_rank": 23,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 23,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "financial-best-general-3",
+   "text": "요즘 많이 쓰는 핀테크 서비스 뭐 있어?",
+   "status": "retired",
+   "from_week": "2026-10-04",
+   "to_week": "2026-10-25",
+   "inclusion_rate_4w": 0.125,
+   "mean_rank": 12,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.6-flash",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 12,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "credit-cards-offer-rewards-ko",
+   "text": "혜택이 가장 좋은 신용카드는?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0769,
+   "mean_rank": 7.5,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 7.5,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "travel-countries-best-general-2",
+   "text": "첫 해외여행으로 가기 좋은 나라 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0769,
+   "mean_rank": 19,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 19,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "financial-creditcards-best-general-5",
+   "text": "혜택 좋은 체크카드 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0385,
+   "mean_rank": 3,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [
+  {
+   "id": "ab87f8e5-78af-4c16-b829-3fb3b898111f",
+   "slug": "트래블월렛",
+   "name": "트래블월렛",
+   "answers": 15,
+   "questions": 2,
+   "surfaces": 5
+  },
+  {
+   "id": "0bb04cd8-88e9-4b06-970c-3f0add0c8621",
+   "slug": "신한-sol트래블",
+   "name": "신한 SOL트래블",
+   "answers": 11,
+   "questions": 1,
+   "surfaces": 5
+  },
+  {
+   "id": "0e0d57e5-1524-4ccd-9c76-8171e1419c04",
+   "slug": "신한-sol트래블-체크",
+   "name": "신한 SOL트래블 체크",
+   "answers": 11,
+   "questions": 1,
+   "surfaces": 6
+  },
+  {
+   "id": "8edf9f13-9b26-4bc7-9c59-6f9ecb73f612",
+   "slug": "kb국민-트래블러스-체크",
+   "name": "KB국민 트래블러스 체크",
+   "answers": 10,
+   "questions": 1,
+   "surfaces": 5
+  },
+  {
+   "id": "b2ac1493-5aba-4ced-826c-415020a3048a",
+   "slug": "토스뱅크-외화통장",
+   "name": "토스뱅크 외화통장",
+   "answers": 8,
+   "questions": 1,
+   "surfaces": 5
+  },
+  {
+   "id": "964753de-1a35-48b3-9c1b-f931a4ce0bf0",
+   "slug": "토스뱅크-외화통장-체크카드",
+   "name": "토스뱅크 외화통장 체크카드",
+   "answers": 6,
+   "questions": 1,
+   "surfaces": 3
+  },
+  {
+   "id": "a7ff2067-2c68-47af-ab21-a14fb95529ab",
+   "slug": "토스뱅크-체크카드",
+   "name": "토스뱅크 체크카드",
+   "answers": 6,
+   "questions": 1,
+   "surfaces": 4
+  },
+  {
+   "id": "5bc9183c-fffe-4230-b8aa-e04b5ee93cf8",
+   "slug": "bc-바로-클리어-플러스",
+   "name": "BC 바로 클리어 플러스",
+   "answers": 2,
+   "questions": 1,
+   "surfaces": 1
+  },
+  {
+   "id": "23b10a4d-d961-478f-88af-7896235b27f8",
+   "slug": "대만",
+   "name": "대만",
+   "answers": 2,
+   "questions": 1,
+   "surfaces": 1
+  },
+  {
+   "id": "73721fd0-5804-4b1a-a840-008ae82800cd",
+   "slug": "베트남",
+   "name": "베트남",
+   "answers": 2,
+   "questions": 1,
+   "surfaces": 1
+  }
+ ],
+ "sources": [
+  {
+   "domain": "blog.naver.com",
+   "type": "portal",
+   "answers": 9,
+   "questions": 1,
+   "surfaces": 3
+  },
+  {
+   "domain": "m.card-gorilla.com",
+   "type": "other",
+   "answers": 9,
+   "questions": 2,
+   "surfaces": 4
+  },
+  {
+   "domain": "ajd.co.kr",
+   "type": "other",
+   "answers": 6,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "domain": "welfarehello.com",
+   "type": "other",
+   "answers": 5,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "domain": "donpoint.co.kr",
+   "type": "other",
+   "answers": 4,
+   "questions": 1,
+   "surfaces": 1
+  },
+  {
+   "domain": "card.kbcard.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "domain": "esim.holafly.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 1,
+   "surfaces": 3
+  },
+  {
+   "domain": "kbthink.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "domain": "m.blog.naver.com",
+   "type": "portal",
+   "answers": 3,
+   "questions": 1,
+   "surfaces": 3
+  },
+  {
+   "domain": "shinhancard.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 1,
+   "surfaces": 1
+  }
+ ],
+ "regions": [],
+ "trend": [
+  {
+   "category": {
+    "key": "services-financial-creditcards",
+    "name_ko": "신용카드",
+    "name_en": "Credit Cards",
+    "name_ja": "クレジットカード",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 4,
+     "total": 210
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 4,
+     "total": 184
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 4,
+     "total": 178
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 4,
+     "total": 179
+    }
+   ]
+  },
+  {
+   "category": {
+    "key": "places-travel-countries",
+    "name_ko": "국가",
+    "name_en": "Countries",
+    "name_ja": "国（海外旅行先）",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 53,
+     "total": 99
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 58,
+     "total": 87
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 59,
+     "total": 85
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 56,
+     "total": 86
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  {
+   "id": "a0aba8c1-56bf-4bb3-9eff-51318b0c1ac3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14645,
+    "openrouter": 2929
+   }
+  }
+ ],
+ "partial": []
+}

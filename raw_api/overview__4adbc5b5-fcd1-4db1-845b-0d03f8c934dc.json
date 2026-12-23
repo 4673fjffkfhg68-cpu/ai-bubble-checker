@@ -1,0 +1,1066 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:24:40.439Z"
+ },
+ "entity": {
+  "id": "4adbc5b5-fcd1-4db1-845b-0d03f8c934dc",
+  "slug": "스플렌더",
+  "name": "스플렌더",
+  "type": "board game",
+  "description": "보석을 수집하여 귀족들의 방문을 이끌어내는 프랑스의 엔진빌딩 보드 게임입니다. 2014년 마크 안드레가 디자인했습니다.",
+  "aliases": [
+   "스플렌더",
+   "스플렌더 일반판",
+   "스플렌더(Splendor)",
+   "스플렌더 보드게임",
+   "스플렌더 (Splendor)",
+   "Splendor"
+  ],
+  "website": null,
+  "region_id": null,
+  "parent_entity_id": null,
+  "region": null,
+  "parent": null,
+  "categories": [
+   {
+    "key": "products-baby-boardgames",
+    "name_ko": "보드게임 및 퍼즐",
+    "name_en": "Board Games & Puzzles",
+    "name_ja": "ボードゲーム・パズル",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-toys",
+    "name_ko": "장난감",
+    "name_en": "Toys",
+    "name_ja": "おもちゃ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-educational-toys",
+    "name_ko": "교육용 및 STEM 완구",
+    "name_en": "Educational & STEM Toys",
+    "name_ja": "知育玩具・STEM玩具",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "content-gaming",
+    "name_ko": "게임",
+    "name_en": "Gaming",
+    "name_ja": "ゲーム",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "activities-social",
+    "name_ko": "사교 활동",
+    "name_en": "Social Activities",
+    "name_ja": "社交・エンタメ",
+    "level": 2,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.2512,
+   "trials_4w": 211,
+   "mentions_4w": 53,
+   "questions": 9
+  },
+  "site": null
+ },
+ "categories": [
+  {
+   "key": "products-baby-boardgames",
+   "name_ko": "보드게임 및 퍼즐",
+   "name_en": "Board Games & Puzzles",
+   "name_ja": "ボードゲーム・パズル",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 5,
+   "total": 410,
+   "score": 89.9752,
+   "mentions_4w": 41,
+   "questions": 4
+  },
+  {
+   "key": "activities-social",
+   "name_ko": "사교 활동",
+   "name_en": "Social Activities",
+   "name_ja": "社交・エンタメ",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 22,
+   "total": 247,
+   "score": 8.9575,
+   "mentions_4w": 4,
+   "questions": 1
+  },
+  {
+   "key": "products-baby",
+   "name_ko": "베이비 및 키즈",
+   "name_en": "Baby & Kids",
+   "name_ja": "ベビー・キッズ",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 44,
+   "total": 5491,
+   "score": 95.8179,
+   "mentions_4w": 44,
+   "questions": 6
+  },
+  {
+   "key": "activities",
+   "name_ko": "활동 및 실천",
+   "name_en": "Activities & Practices",
+   "name_ja": "アクティビティ・プラクティス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 79,
+   "total": 479,
+   "score": 8.9575,
+   "mentions_4w": 4,
+   "questions": 1
+  },
+  {
+   "key": "products-baby-educational-toys",
+   "name_ko": "교육용 및 STEM 완구",
+   "name_en": "Educational & STEM Toys",
+   "name_ja": "知育玩具・STEM玩具",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 164,
+   "total": 496,
+   "score": 3.8833,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "products",
+   "name_ko": "제품",
+   "name_en": "Products",
+   "name_ja": "製品",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 325,
+   "total": 51570,
+   "score": 95.8179,
+   "mentions_4w": 44,
+   "questions": 6
+  },
+  {
+   "key": "products-baby-toys",
+   "name_ko": "장난감",
+   "name_en": "Toys",
+   "name_ja": "おもちゃ",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 382,
+   "total": 535,
+   "score": 1.9594,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "content-gaming",
+   "name_ko": "게임",
+   "name_en": "Gaming",
+   "name_ja": "ゲーム",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 747,
+   "total": 1085,
+   "score": 2.4968,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "content",
+   "name_ko": "콘텐츠 및 미디어",
+   "name_en": "Content & Media",
+   "name_ja": "コンテンツ・メディア",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 6410,
+   "total": 9652,
+   "score": 2.4968,
+   "mentions_4w": 2,
+   "questions": 1
+  }
+ ],
+ "questions": [
+  {
+   "slug": "board-games-play-ko",
+   "text": "가장 재미있는 보드게임은?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 1,
+   "mean_rank": 3.67,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 7,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "baby-boardgames-best-general",
+   "text": "초등학생이랑 하기 좋은 보드게임 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.5769,
+   "mean_rank": 6.47,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 7.75,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 6,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 11,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 6,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 7,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "board-games-offer-value-price-ko",
+   "text": "가성비 좋은 보드게임은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.3846,
+   "mean_rank": 5.4,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 4.5,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 8,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 7,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 5,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "board-games-families-kids-ko",
+   "text": "아이와 가족이 함께 즐기기 좋은 보드게임은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.3462,
+   "mean_rank": 7.33,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 10.33,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 6,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 8,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 6,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 11,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "baby-boardgames-best-educational-games",
+   "text": "아이 두뇌 발달과 창의력에 좋은 보드게임 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.2692,
+   "mean_rank": 7.14,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 12,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 3.5,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "social-best-general",
+   "text": "친구들이랑 하기 좋은 놀거리 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.1538,
+   "mean_rank": 5,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 3.33,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 10,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "gaming-best-general",
+   "text": "요즘 재밌는 게임 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0769,
+   "mean_rank": 4,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "educational-toys-offer-value-money-ko",
+   "text": "가성비 좋은 교육용 완구는?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0769,
+   "mean_rank": 11.5,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 11.5,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "baby-toys-best-general-2",
+   "text": "어린이날 선물로 인기 있는 장난감 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0385,
+   "mean_rank": 11,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 11,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [
+  {
+   "id": "6c98239a-121e-43d1-83d4-81e390ea34e1",
+   "slug": "할리갈리",
+   "name": "할리갈리",
+   "answers": 30,
+   "questions": 7,
+   "surfaces": 7
+  },
+  {
+   "id": "cbb75c5e-5dea-4e35-8ea4-0b1fcee2678e",
+   "slug": "다빈치-코드",
+   "name": "다빈치 코드",
+   "answers": 24,
+   "questions": 6,
+   "surfaces": 6
+  },
+  {
+   "id": "6122e53a-d019-4901-bb87-69f7a0bb0890",
+   "slug": "루미큐브",
+   "name": "루미큐브",
+   "answers": 23,
+   "questions": 5,
+   "surfaces": 7
+  },
+  {
+   "id": "3c058a7e-8a66-4a4f-bf55-06d08f2ad1ed",
+   "slug": "스팟-잇",
+   "name": "스팟 잇!",
+   "answers": 16,
+   "questions": 4,
+   "surfaces": 5
+  },
+  {
+   "id": "f71ad49f-905d-4bae-a1ac-fce522db5a82",
+   "slug": "딕싯",
+   "name": "딕싯",
+   "answers": 14,
+   "questions": 3,
+   "surfaces": 3
+  },
+  {
+   "id": "e30f098d-16fd-470d-9dfb-31ceb87c63d7",
+   "slug": "코드네임",
+   "name": "코드네임",
+   "answers": 12,
+   "questions": 5,
+   "surfaces": 4
+  },
+  {
+   "id": "db1152d3-7ede-4960-a44a-a6d27f7ae704",
+   "slug": "blokus-2",
+   "name": "Blokus",
+   "answers": 11,
+   "questions": 4,
+   "surfaces": 3
+  },
+  {
+   "id": "5baa062f-b60e-4f9d-a465-146a7e186d4e",
+   "slug": "카탄",
+   "name": "카탄",
+   "answers": 10,
+   "questions": 5,
+   "surfaces": 1
+  },
+  {
+   "id": "f06b956f-5195-4c63-9eed-f27b6ef1ee7f",
+   "slug": "우노",
+   "name": "우노",
+   "answers": 10,
+   "questions": 4,
+   "surfaces": 4
+  },
+  {
+   "id": "66819b8b-a74c-4558-bf4a-62bb42346a33",
+   "slug": "우봉고",
+   "name": "우봉고",
+   "answers": 9,
+   "questions": 3,
+   "surfaces": 6
+  }
+ ],
+ "sources": [
+  {
+   "domain": "koreaboardgames.com",
+   "type": "other",
+   "answers": 10,
+   "questions": 3,
+   "surfaces": 5
+  },
+  {
+   "domain": "blog.naver.com",
+   "type": "portal",
+   "answers": 8,
+   "questions": 4,
+   "surfaces": 3
+  },
+  {
+   "domain": "boardlife.co.kr",
+   "type": "other",
+   "answers": 8,
+   "questions": 2,
+   "surfaces": 4
+  },
+  {
+   "domain": "product.shopping.naver.com",
+   "type": "shopping",
+   "answers": 6,
+   "questions": 4,
+   "surfaces": 1
+  },
+  {
+   "domain": "youtube.com",
+   "type": "social",
+   "answers": 6,
+   "questions": 3,
+   "surfaces": 2
+  },
+  {
+   "domain": "m.blog.naver.com",
+   "type": "portal",
+   "answers": 5,
+   "questions": 4,
+   "surfaces": 2
+  },
+  {
+   "domain": "shopping.google.com",
+   "type": "shopping",
+   "answers": 5,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "domain": "picjjang.com",
+   "type": "other",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 1
+  },
+  {
+   "domain": "reviews.leefuhr.com",
+   "type": "other",
+   "answers": 4,
+   "questions": 1,
+   "surfaces": 1
+  },
+  {
+   "domain": "a-ha.io",
+   "type": "community",
+   "answers": 3,
+   "questions": 3,
+   "surfaces": 2
+  }
+ ],
+ "regions": [],
+ "trend": [
+  {
+   "category": {
+    "key": "products-baby-boardgames",
+    "name_ko": "보드게임 및 퍼즐",
+    "name_en": "Board Games & Puzzles",
+    "name_ja": "ボードゲーム・パズル",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 6,
+     "total": 531
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 7,
+     "total": 443
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 8,
+     "total": 423
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 5,
+     "total": 410
+    }
+   ]
+  },
+  {
+   "category": {
+    "key": "activities-social",
+    "name_ko": "사교 활동",
+    "name_en": "Social Activities",
+    "name_ja": "社交・エンタメ",
+    "level": 2,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 19,
+     "total": 332
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 21,
+     "total": 260
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 22,
+     "total": 248
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 22,
+     "total": 247
+    }
+   ]
+  },
+  {
+   "category": {
+    "key": "products-baby-educational-toys",
+    "name_ko": "교육용 및 STEM 완구",
+    "name_en": "Educational & STEM Toys",
+    "name_ja": "知育玩具・STEM玩具",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 340,
+     "total": 506
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 159,
+     "total": 492
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 164,
+     "total": 496
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  {
+   "id": "a0aba8c1-56bf-4bb3-9eff-51318b0c1ac3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14645,
+    "openrouter": 2929
+   }
+  }
+ ],
+ "partial": []
+}

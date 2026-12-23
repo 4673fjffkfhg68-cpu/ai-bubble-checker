@@ -1,0 +1,31 @@
+# ── 비밀·환경 파일 (API 키는 절대 저장소에 들어오면 안 됩니다) ──
+.env
+.env.*
+!.env.example
+*.key
+secrets*
+!secrets.example*
+*.pem
+
+# ── 로컬 산출물 ──
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+.venv/
+venv/
+node_modules/
+
+# ── 검증 스크린샷 (저장소에는 넣지 않고 로컬에만 둡니다) ──
+screenshots/
+
+# ── 편집기 ──
+.idea/
+.vscode/
+
+# 참고: data/genrank_snapshot.json · raw_api/ · dist/ · assets/ 는 공개 데이터와 빌드 결과라 저장소에 포함합니다.
+# API 키는 어디에도 저장하지 않으며, 셸 환경변수 GENRANK_API_KEY 로만 읽습니다.
+
+# ── 시연 영상 제작 작업 폴더 (공모전 제출 영상용 로컬 작업물, 저장소 제외) ──
+demo/

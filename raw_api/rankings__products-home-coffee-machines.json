@@ -1,0 +1,107 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:23:52.815Z"
+ },
+ "category": {
+  "key": "products-home-coffee-machines",
+  "name_ko": "커피머신",
+  "name_en": "Coffee & Espresso Machines",
+  "name_ja": "コーヒーメーカー・エスプレッソマシン",
+  "level": 3,
+  "geo_mode": null
+ },
+ "week_start": "2026-12-20",
+ "previous_week": "2026-12-13",
+ "methodology_version": "7.2",
+ "total": 389,
+ "offset": 0,
+ "rankings": [
+  {
+   "id": "65c576f3-3a1d-41be-a558-19b9a60aec31",
+   "slug": "breville-barista-express",
+   "name": "Breville Barista Express",
+   "rank": 1,
+   "score": 109.3939,
+   "previous_rank": 1
+  },
+  {
+   "id": "72c038fb-383c-46a4-83a0-8c5b2597c901",
+   "slug": "breville-bambino-plus-2",
+   "name": "Breville Bambino Plus",
+   "rank": 2,
+   "score": 108.4362,
+   "previous_rank": 2
+  },
+  {
+   "id": "3458ce70-8b55-4dff-8a05-c86dde9551a3",
+   "slug": "필립스-1200-시리즈",
+   "name": "필립스 1200 시리즈",
+   "rank": 3,
+   "score": 95.5657,
+   "previous_rank": 6
+  },
+  {
+   "id": "cef634e1-d452-4d09-85cc-0e6a80b660a3",
+   "slug": "드롱기-데디카",
+   "name": "드롱기 데디카",
+   "rank": 4,
+   "score": 92.7133,
+   "previous_rank": 5
+  },
+  {
+   "id": "447b915c-f042-4275-951a-5d6c60ba799d",
+   "slug": "네스카페-돌체구스토-지니오s",
+   "name": "네스카페 돌체구스토 지니오S",
+   "rank": 5,
+   "score": 91.6693,
+   "previous_rank": 3
+  },
+  {
+   "id": "0621d871-9159-44b9-8cfe-7b11d27c643e",
+   "slug": "네스프레소-에센자-미니",
+   "name": "네스프레소 에센자 미니",
+   "rank": 6,
+   "score": 87.3051,
+   "previous_rank": 4
+  },
+  {
+   "id": "6183e55b-642d-48d1-857b-f0be97401c25",
+   "slug": "breville-barista-express-impress-2",
+   "name": "Breville Barista Express Impress",
+   "rank": 7,
+   "score": 59.9806,
+   "previous_rank": 7
+  },
+  {
+   "id": "64e4ec20-948a-473b-a70c-331bbf7d6d9e",
+   "slug": "breville-bambino-및-bambino-plus",
+   "name": "Breville Bambino 및 Bambino Plus",
+   "rank": 8,
+   "score": 49.1863,
+   "previous_rank": 9
+  },
+  {
+   "id": "89e02790-c76d-4add-9186-4d81aef6cad1",
+   "slug": "드롱기-마그니피카-s",
+   "name": "드롱기 마그니피카 S",
+   "rank": 9,
+   "score": 44.9432,
+   "previous_rank": 8
+  },
+  {
+   "id": "f7ebff75-1c6f-422b-bcee-25e79c78c13c",
+   "slug": "브레빌-bes878",
+   "name": "브레빌 BES878",
+   "rank": 10,
+   "score": 38.8904,
+   "previous_rank": 10
+  }
+ ]
+}

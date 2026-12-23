@@ -1,0 +1,256 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": null,
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:26:45.213Z"
+ },
+ "category": {
+  "key": "software-ecommerce-pos",
+  "name_ko": "POS 및 리테일 소프트웨어",
+  "name_en": "POS & Retail Software",
+  "name_ja": "POSレジ・店舗システム",
+  "level": 3,
+  "geo_mode": null,
+  "priority": null,
+  "t": "product"
+ },
+ "total": 6,
+ "questions": [
+  {
+   "id": "bf4f14cd-6f4d-4dd9-bb40-ceb57c4894cd",
+   "slug": "pos-systems-restaurants-cafes-ko",
+   "text": "식당과 카페에 가장 좋은 POS 시스템은?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 90,
+    "search_component": 100,
+    "estimate_component": 80,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:32:29.914+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 4
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 2
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 12,
+   "gate": null
+  },
+  {
+   "id": "0312a5a5-c639-4777-9d77-9ff12d426b04",
+   "slug": "pos-systems-retail-stores-ko",
+   "text": "매장 운영에 가장 좋은 POS 소프트웨어는?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 62.5,
+    "search_component": 25,
+    "estimate_component": 100,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:21:40.986+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 4
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 1
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 13,
+   "gate": null
+  },
+  {
+   "id": "e150d12e-a307-49c4-8381-cebad3f86ed0",
+   "slug": "pos-systems-offer-value-small-budgets-ko",
+   "text": "가성비 좋은 POS 시스템은?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 42.5,
+    "search_component": 25,
+    "estimate_component": 60,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:33:37.647+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 5
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 3
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 12,
+   "gate": null
+  },
+  {
+   "id": "315d0aa3-dc56-4884-9954-cd8f83dc4e5f",
+   "slug": "ecommerce-pos-best-general",
+   "text": "식당 테이블오더 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 40,
+    "search_component": null,
+    "estimate_component": 40,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 1
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 5
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 5
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "d8698007-02f0-4c99-8e70-820d8ef70152",
+   "slug": "ecommerce-pos-best-general-3",
+   "text": "휴대폰으로 카드 결제 받을 수 있는 앱 있어?",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 20,
+    "search_component": null,
+    "estimate_component": 20,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 6
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 3
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 4
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "92a22455-e903-4db2-b9a7-412c1c5bdd6f",
+   "slug": "ecommerce-pos-best-general-2",
+   "text": "무인 매장 키오스크 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 0,
+    "search_component": null,
+    "estimate_component": 0,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 3
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 6
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 6
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  }
+ ]
+}

@@ -1,0 +1,630 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:24:43.240Z"
+ },
+ "entity": {
+  "id": "92380cac-9412-4012-8023-8fb7060ea9af",
+  "slug": "봇리-2-0-botley-2-0",
+  "name": "봇리 2.0 (Botley 2.0)",
+  "type": "toy",
+  "description": "Learning Resources에서 출시한 코딩 로봇으로, 화면 없이 코딩을 배우는 데 적합합니다.",
+  "aliases": [
+   "Learning Resources Botley 2.0",
+   "Botley 2.0 코딩 로봇",
+   "봇리 2.0 (Botley 2.0)",
+   "러닝리소스 봇레이 (Botley 2.0)",
+   "Botley 2.0 (Learning Resources)",
+   "Learning Resources Botley 2.0 Coding Robot",
+   "봇리 2.0",
+   "러닝리소스 봇리 (Botley the Coding Robot)",
+   "보틀리 2.0",
+   "러닝리소스 봇리 2.0",
+   "Botley 2.0",
+   "봇레이",
+   "러닝 리소스 봇리 2.0",
+   "봇레이 2.0"
+  ],
+  "website": null,
+  "region_id": null,
+  "parent_entity_id": null,
+  "region": null,
+  "parent": null,
+  "categories": [
+   {
+    "key": "products-baby-educational-toys",
+    "name_ko": "교육용 및 STEM 완구",
+    "name_en": "Educational & STEM Toys",
+    "name_ja": "知育玩具・STEM玩具",
+    "level": 3,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.1869,
+   "trials_4w": 107,
+   "mentions_4w": 20,
+   "questions": 5
+  },
+  "site": null
+ },
+ "categories": [
+  {
+   "key": "products-baby-educational-toys",
+   "name_ko": "교육용 및 STEM 완구",
+   "name_en": "Educational & STEM Toys",
+   "name_ja": "知育玩具・STEM玩具",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 3,
+   "total": 496,
+   "score": 65.1688,
+   "mentions_4w": 19,
+   "questions": 4
+  },
+  {
+   "key": "products-baby",
+   "name_ko": "베이비 및 키즈",
+   "name_en": "Baby & Kids",
+   "name_ja": "ベビー・キッズ",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 87,
+   "total": 5491,
+   "score": 65.1688,
+   "mentions_4w": 19,
+   "questions": 4
+  },
+  {
+   "key": "products",
+   "name_ko": "제품",
+   "name_en": "Products",
+   "name_ja": "製品",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 679,
+   "total": 51570,
+   "score": 65.1688,
+   "mentions_4w": 19,
+   "questions": 4
+  }
+ ],
+ "questions": [
+  {
+   "slug": "stem-toys-preschoolers-ko",
+   "text": "미취학 아동에게 가장 좋은 STEM 완구는?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 0.3333,
+   "mean_rank": 11,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 11,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "baby-educational-toys-best-coding-toys-2",
+   "text": "유아용 코딩 완구 뭐가 좋아?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.2692,
+   "mean_rank": 5.43,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 6.5,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "baby-educational-toys-best-coding-toys",
+   "text": "초등학생 코딩 학습용으로 제일 인기 있는 완구 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.1538,
+   "mean_rank": 1,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "stem-toys-kids-ko",
+   "text": "아이 STEM 교육에 가장 좋은 완구는?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.1538,
+   "mean_rank": 4.25,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 3.5,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "baby-educational-toys-best-robot-toys",
+   "text": "어린이 교육용 로봇 완구 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.1538,
+   "mean_rank": 4.75,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 4.75,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [
+  {
+   "id": "07f387f7-514e-4a95-8c22-8ac93b585568",
+   "slug": "code-go-robot-mouse",
+   "name": "Code & Go Robot Mouse",
+   "answers": 14,
+   "questions": 4,
+   "surfaces": 3
+  },
+  {
+   "id": "12db38f3-191f-4172-803b-9d1617056ae3",
+   "slug": "엠봇",
+   "name": "엠봇",
+   "answers": 8,
+   "questions": 3,
+   "surfaces": 2
+  },
+  {
+   "id": "62cbc11b-42ac-4838-832f-5d77d756a92a",
+   "slug": "dash-wonder-workshop-robot",
+   "name": "Dash (로봇)",
+   "answers": 7,
+   "questions": 3,
+   "surfaces": 1
+  },
+  {
+   "id": "80016291-c7d0-4a80-b56b-61bd8ed25016",
+   "slug": "큐보-cubetto",
+   "name": "큐보 (Cubetto)",
+   "answers": 7,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "id": "0ae6ca40-a780-409a-bf07-8f5495f8bd14",
+   "slug": "mbot2",
+   "name": "mBot2",
+   "answers": 5,
+   "questions": 3,
+   "surfaces": 1
+  },
+  {
+   "id": "9cbca8e7-a1dc-494e-a7da-588892247a93",
+   "slug": "sphero-mini-2",
+   "name": "Sphero Mini",
+   "answers": 5,
+   "questions": 3,
+   "surfaces": 1
+  },
+  {
+   "id": "0b3d0a29-394b-40d0-a265-7a599bab85d1",
+   "slug": "sphero-bolt",
+   "name": "Sphero BOLT",
+   "answers": 4,
+   "questions": 3,
+   "surfaces": 1
+  },
+  {
+   "id": "4b7fecb5-e6dc-43b9-9135-b747cd122e52",
+   "slug": "coding-critters-2",
+   "name": "Coding Critters",
+   "answers": 4,
+   "questions": 1,
+   "surfaces": 1
+  },
+  {
+   "id": "7cd402b0-bf8d-4457-8a17-db2893d166f3",
+   "slug": "그래비트랙스-gravitrax",
+   "name": "그래비트랙스 (GraviTrax)",
+   "answers": 4,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "id": "19395aaa-29fe-42a0-8a2b-8d007d0dc000",
+   "slug": "마그네타일-magna-tiles",
+   "name": "마그네타일 (Magna-Tiles)",
+   "answers": 4,
+   "questions": 1,
+   "surfaces": 2
+  }
+ ],
+ "sources": [
+  {
+   "domain": "ipadapps4school.com",
+   "type": "other",
+   "answers": 8,
+   "questions": 3,
+   "surfaces": 1
+  },
+  {
+   "domain": "shop.ugee.com",
+   "type": "other",
+   "answers": 4,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "domain": "kivios.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 2,
+   "surfaces": 1
+  },
+  {
+   "domain": "learningresources.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 1,
+   "surfaces": 1
+  },
+  {
+   "domain": "mylyconet.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 2,
+   "surfaces": 1
+  },
+  {
+   "domain": "peggyomara.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 2,
+   "surfaces": 1
+  },
+  {
+   "domain": "smashingrobotics.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 1,
+   "surfaces": 1
+  },
+  {
+   "domain": "techagekids.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 1,
+   "surfaces": 1
+  },
+  {
+   "domain": "top10tierproducts.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 2,
+   "surfaces": 1
+  },
+  {
+   "domain": "toybrands.org",
+   "type": "other",
+   "answers": 3,
+   "questions": 1,
+   "surfaces": 1
+  }
+ ],
+ "regions": [],
+ "trend": [
+  {
+   "category": {
+    "key": "products-baby-educational-toys",
+    "name_ko": "교육용 및 STEM 완구",
+    "name_en": "Educational & STEM Toys",
+    "name_ja": "知育玩具・STEM玩具",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 5,
+     "total": 655
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 4,
+     "total": 506
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 4,
+     "total": 492
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 3,
+     "total": 496
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  {
+   "id": "a0aba8c1-56bf-4bb3-9eff-51318b0c1ac3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14645,
+    "openrouter": 2929
+   }
+  }
+ ],
+ "partial": []
+}

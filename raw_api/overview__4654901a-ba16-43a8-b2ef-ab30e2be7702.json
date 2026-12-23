@@ -1,0 +1,795 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:26:39.579Z"
+ },
+ "entity": {
+  "id": "4654901a-ba16-43a8-b2ef-ab30e2be7702",
+  "slug": "멘토즈-스터디카페",
+  "name": "멘토즈 스터디카페",
+  "type": "study cafe franchise",
+  "description": "2018년 시작된 스터디카페 프랜차이즈로, 멘토링 시스템과 학습 관리 서비스를 결합하여 차별화된 학습 경험을 제공합니다.",
+  "aliases": [
+   "멘토즈 스터디카페",
+   "멘토즈스터디카페",
+   "멘토즈"
+  ],
+  "website": "mentors-studycafe.com",
+  "region_id": null,
+  "parent_entity_id": null,
+  "region": null,
+  "parent": null,
+  "categories": [
+   {
+    "key": "places-study-cafes",
+    "name_ko": "스터디카페 및 독서실",
+    "name_en": "Study Cafes",
+    "name_ja": "スタディカフェ・自習室",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "places-cafes",
+    "name_ko": "카페 및 베이커리",
+    "name_en": "Cafes & Bakeries",
+    "name_ja": "カフェ・ベーカリー",
+    "level": 2,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.1923,
+   "trials_4w": 156,
+   "mentions_4w": 30,
+   "questions": 6
+  },
+  "site": {
+   "host": "mentors-studycafe.com",
+   "cited_answers": 3,
+   "reading": {
+    "read_at": "2026-12-21T05:48:07.345Z",
+    "status": 200,
+    "https": true,
+    "robots": "found",
+    "crawlers": {
+     "daum": "open",
+     "yeti": "open",
+     "ccbot": "open",
+     "gptbot": "open",
+     "bingbot": "open",
+     "applebot": "open",
+     "amazonbot": "open",
+     "claudebot": "open",
+     "googlebot": "open",
+     "bytespider": "open",
+     "claude-user": "open",
+     "chatgpt-user": "open",
+     "oai-searchbot": "open",
+     "perplexitybot": "open",
+     "google-extended": "open",
+     "perplexity-user": "open",
+     "claude-searchbot": "open",
+     "applebot-extended": "open",
+     "meta-externalagent": "open"
+    },
+    "sitemap": true,
+    "llms_txt": false
+   },
+   "links": {
+    "release": "cc-main-2026-oct-nov-dec",
+    "domain": "mentors-studycafe.com",
+    "linking_domains": 1,
+    "rank": {
+     "harmonic": 103160540,
+     "pagerank": 55771601,
+     "of": 126131366
+    },
+    "top": [],
+    "cited": {
+     "count": 0,
+     "top": []
+    }
+   },
+   "cited_pages": null
+  }
+ },
+ "categories": [
+  {
+   "key": "places-study-cafes",
+   "name_ko": "스터디카페 및 독서실",
+   "name_en": "Study Cafes",
+   "name_ja": "スタディカフェ・自習室",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 5,
+   "total": 167,
+   "score": 74.3327,
+   "mentions_4w": 29,
+   "questions": 5
+  },
+  {
+   "key": "places-cafes",
+   "name_ko": "카페 및 베이커리",
+   "name_en": "Cafes & Bakeries",
+   "name_ja": "カフェ・ベーカリー",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 276,
+   "total": 361,
+   "score": 1.5372,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "services",
+   "name_ko": "서비스",
+   "name_en": "Services",
+   "name_ja": "サービス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 631,
+   "total": 28356,
+   "score": 75.8699,
+   "mentions_4w": 30,
+   "questions": 6
+  }
+ ],
+ "questions": [
+  {
+   "slug": "study-cafes-best-general",
+   "text": "유명한 스터디카페 프랜차이즈 뭐 있어?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.6154,
+   "mean_rank": 5.06,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 9.75,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2.5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 4.5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "study-cafes-best-general-4",
+   "text": "스터디룸 있는 스터디카페 브랜드 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.2692,
+   "mean_rank": 3,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 3.67,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 2.5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "study-cafes-best-general-3",
+   "text": "노트북 쓰기 편한 스터디카페 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.1154,
+   "mean_rank": 3.33,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 3.33,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "study-cafes-best-general-2",
+   "text": "수험생이 다니기 좋은 프리미엄 독서실 브랜드 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0769,
+   "mean_rank": 4,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "cafes-best-general",
+   "text": "카페 프랜차이즈 순위 알려줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0385,
+   "mean_rank": 2,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "study-cafes-transactional-general",
+   "text": "이용권 저렴한 스터디카페 어디야?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0385,
+   "mean_rank": 3,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [
+  {
+   "id": "f4a5f76a-c11e-4472-8c04-22757dd9c599",
+   "slug": "jaksim-study-cafe",
+   "name": "Jaksim Study Cafe",
+   "answers": 30,
+   "questions": 6,
+   "surfaces": 6
+  },
+  {
+   "id": "db3ce02f-be0d-4afd-b465-cd64209dbc54",
+   "slug": "르하임스터디카페",
+   "name": "르하임스터디카페",
+   "answers": 21,
+   "questions": 4,
+   "surfaces": 6
+  },
+  {
+   "id": "5869ff1c-0523-45db-b75e-f8c1102d1ce1",
+   "slug": "chosim-study-cafe",
+   "name": "Chosim Study Cafe",
+   "answers": 17,
+   "questions": 5,
+   "surfaces": 6
+  },
+  {
+   "id": "7c001e0c-10ba-4069-bcd1-2ea01f917ae2",
+   "slug": "toz-study-cafe",
+   "name": "TOZ Study Cafe",
+   "answers": 17,
+   "questions": 4,
+   "surfaces": 5
+  },
+  {
+   "id": "93f96799-4910-4e46-98f4-6a759a40ede9",
+   "slug": "화이트펜슬-스터디카페",
+   "name": "화이트펜슬 스터디카페",
+   "answers": 13,
+   "questions": 3,
+   "surfaces": 4
+  },
+  {
+   "id": "b912b7b2-7513-4cde-a681-c3875b112c93",
+   "slug": "랭스터디카페",
+   "name": "랭스터디카페",
+   "answers": 10,
+   "questions": 3,
+   "surfaces": 3
+  },
+  {
+   "id": "b51b1930-f75b-4e71-b4cf-5d4c31afbe82",
+   "slug": "플랜트-스터디카페",
+   "name": "플랜트 스터디카페",
+   "answers": 10,
+   "questions": 2,
+   "surfaces": 4
+  },
+  {
+   "id": "e06feeb7-2966-4610-8b33-3c0f4f4d6b25",
+   "slug": "커피랑도서관",
+   "name": "커피랑도서관",
+   "answers": 7,
+   "questions": 1,
+   "surfaces": 3
+  },
+  {
+   "id": "56bd6643-c6ec-45d1-9eab-c0275d03faf9",
+   "slug": "토즈",
+   "name": "토즈",
+   "answers": 5,
+   "questions": 3,
+   "surfaces": 3
+  },
+  {
+   "id": "dbbfef36-1fdb-41ca-85e4-150a3cacb547",
+   "slug": "공부하는사람들",
+   "name": "공부하는사람들",
+   "answers": 5,
+   "questions": 2,
+   "surfaces": 2
+  }
+ ],
+ "sources": [
+  {
+   "domain": "mystudycafe.com",
+   "type": "other",
+   "answers": 11,
+   "questions": 3,
+   "surfaces": 3
+  },
+  {
+   "domain": "blog.naver.com",
+   "type": "portal",
+   "answers": 8,
+   "questions": 4,
+   "surfaces": 3
+  },
+  {
+   "domain": "youtube.com",
+   "type": "social",
+   "answers": 7,
+   "questions": 3,
+   "surfaces": 3
+  },
+  {
+   "domain": "maninpost.com",
+   "type": "other",
+   "answers": 6,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "domain": "wheat23.tistory.com",
+   "type": "portal",
+   "answers": 6,
+   "questions": 3,
+   "surfaces": 2
+  },
+  {
+   "domain": "zaksim.co.kr",
+   "type": "other",
+   "answers": 6,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "domain": "lawforest.co.kr",
+   "type": "other",
+   "answers": 5,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "domain": "magazine.hankyung.com",
+   "type": "media",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "domain": "rankmin.com",
+   "type": "other",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "domain": "rankmoa.com",
+   "type": "other",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 2
+  }
+ ],
+ "regions": [],
+ "trend": [
+  {
+   "category": {
+    "key": "places-study-cafes",
+    "name_ko": "스터디카페 및 독서실",
+    "name_en": "Study Cafes",
+    "name_ja": "スタディカフェ・自習室",
+    "level": 2,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 7,
+     "total": 303
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 6,
+     "total": 219
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 5,
+     "total": 178
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 5,
+     "total": 167
+    }
+   ]
+  },
+  {
+   "category": {
+    "key": "places-cafes",
+    "name_ko": "카페 및 베이커리",
+    "name_en": "Cafes & Bakeries",
+    "name_ja": "カフェ・ベーカリー",
+    "level": 2,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 276,
+     "total": 361
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  {
+   "id": "a0aba8c1-56bf-4bb3-9eff-51318b0c1ac3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14645,
+    "openrouter": 2929
+   }
+  }
+ ],
+ "partial": []
+}

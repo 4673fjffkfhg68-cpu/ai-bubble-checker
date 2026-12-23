@@ -1,0 +1,140 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": null,
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:26:37.492Z"
+ },
+ "category": {
+  "key": "places-study-cafes",
+  "name_ko": "스터디카페 및 독서실",
+  "name_en": "Study Cafes",
+  "name_ja": "スタディカフェ・自習室",
+  "level": 2,
+  "geo_mode": null,
+  "priority": null,
+  "t": "place"
+ },
+ "total": 5,
+ "questions": [
+  {
+   "id": "3c3e0e6a-6d5f-4273-92a0-af30d5bbb92d",
+   "slug": "study-cafes-best-general",
+   "text": "유명한 스터디카페 프랜차이즈 뭐 있어?",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": null,
+    "search_component": null,
+    "estimate_component": null,
+    "basis": "none",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "ccce2cdb-b571-465e-81fc-b5b1e51864c3",
+   "slug": "study-cafes-best-general-2",
+   "text": "수험생이 다니기 좋은 프리미엄 독서실 브랜드 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": null,
+    "search_component": null,
+    "estimate_component": null,
+    "basis": "none",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "3b064fb4-7b7e-4781-9c18-676de99cd024",
+   "slug": "study-cafes-best-general-3",
+   "text": "노트북 쓰기 편한 스터디카페 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": null,
+    "search_component": null,
+    "estimate_component": null,
+    "basis": "none",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "a1419a89-6ed6-4f47-9680-0b034b88a2fe",
+   "slug": "study-cafes-best-general-4",
+   "text": "스터디룸 있는 스터디카페 브랜드 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": null,
+    "search_component": null,
+    "estimate_component": null,
+    "basis": "none",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "9ed920d8-28ae-466c-afda-c0024d9d0bf0",
+   "slug": "study-cafes-transactional-general",
+   "text": "이용권 저렴한 스터디카페 어디야?",
+   "intent": "transactional",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": null,
+    "search_component": null,
+    "estimate_component": null,
+    "basis": "none",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  }
+ ]
+}

@@ -1,0 +1,593 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:26:48.254Z"
+ },
+ "entity": {
+  "id": "16d4b85d-6344-4aef-9785-6b2733031a3a",
+  "slug": "티오더",
+  "name": "티오더",
+  "type": "pos system",
+  "description": "테이블에 비치되는 주문 태블릿 기반의 솔루션으로, 고객이 직접 주문, 결제할 수 있는 비대면 서비스를 제공합니다.",
+  "aliases": [
+   "티오더",
+   "T order",
+   "티오더 (t'order)",
+   "t'order"
+  ],
+  "website": null,
+  "region_id": null,
+  "parent_entity_id": null,
+  "region": null,
+  "parent": null,
+  "categories": [
+   {
+    "key": "software-ecommerce-pos",
+    "name_ko": "POS 및 리테일 소프트웨어",
+    "name_en": "POS & Retail Software",
+    "name_ja": "POSレジ・店舗システム",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-industry",
+    "name_ko": "산업별 전문 소프트웨어",
+    "name_en": "Vertical Industry Software",
+    "name_ja": "業種別ソフトウェア",
+    "level": 2,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.3452,
+   "trials_4w": 84,
+   "mentions_4w": 29,
+   "questions": 5
+  },
+  "site": null
+ },
+ "categories": [
+  {
+   "key": "software-ecommerce-pos",
+   "name_ko": "POS 및 리테일 소프트웨어",
+   "name_en": "POS & Retail Software",
+   "name_ja": "POSレジ・店舗システム",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 5,
+   "total": 218,
+   "score": 86.8441,
+   "mentions_4w": 27,
+   "questions": 3
+  },
+  {
+   "key": "software-ecommerce",
+   "name_ko": "이커머스 및 쇼핑",
+   "name_en": "E-commerce & Shopping",
+   "name_ja": "EC・ショッピング",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 36,
+   "total": 797,
+   "score": 86.8441,
+   "mentions_4w": 27,
+   "questions": 3
+  },
+  {
+   "key": "software",
+   "name_ko": "소프트웨어 및 디지털 제품",
+   "name_en": "Software & Digital Products",
+   "name_ja": "ソフトウェア・デジタルサービス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 483,
+   "total": 8352,
+   "score": 86.8441,
+   "mentions_4w": 27,
+   "questions": 3
+  }
+ ],
+ "questions": [
+  {
+   "slug": "ecommerce-pos-best-general",
+   "text": "식당 테이블오더 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.8462,
+   "mean_rank": 2,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.75,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1.67,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 4.5,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "industry-specific-software-offers-value-money-ko",
+   "text": "가성비 좋은 산업별 전문 소프트웨어는?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 0.3333,
+   "mean_rank": 2,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "vertical-industry-software-works-small-businesses-ko",
+   "text": "소상공인에게 가장 좋은 산업별 전문 소프트웨어는?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 0.3333,
+   "mean_rank": 3,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "pos-systems-restaurants-cafes-ko",
+   "text": "식당과 카페에 가장 좋은 POS 시스템은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.1154,
+   "mean_rank": 5.33,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 6,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "pos-systems-retail-stores-ko",
+   "text": "매장 운영에 가장 좋은 POS 소프트웨어는?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0769,
+   "mean_rank": 4.5,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 4.5,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [
+  {
+   "id": "87480a1a-550d-496d-b189-9e097d627118",
+   "slug": "kt-하이오더",
+   "name": "KT 하이오더",
+   "answers": 23,
+   "questions": 3,
+   "surfaces": 8
+  },
+  {
+   "id": "d5cded09-20de-403e-9eaf-610cb0a2af1a",
+   "slug": "페이히어",
+   "name": "페이히어",
+   "answers": 13,
+   "questions": 3,
+   "surfaces": 5
+  },
+  {
+   "id": "90ad6968-55eb-49af-b321-871352431897",
+   "slug": "메뉴잇",
+   "name": "메뉴잇",
+   "answers": 10,
+   "questions": 1,
+   "surfaces": 5
+  },
+  {
+   "id": "0f509e3c-76e7-470b-91dc-610c23c756c5",
+   "slug": "토스플레이스",
+   "name": "토스플레이스",
+   "answers": 8,
+   "questions": 3,
+   "surfaces": 3
+  },
+  {
+   "id": "754a2f45-e532-4772-81f6-a0345f0209dd",
+   "slug": "토스-테이블오더",
+   "name": "토스 테이블오더",
+   "answers": 6,
+   "questions": 1,
+   "surfaces": 4
+  },
+  {
+   "id": "9a075461-a9e0-4df3-945e-796c62fbd968",
+   "slug": "오케이포스",
+   "name": "오케이포스",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "id": "04b3c787-5376-424e-a0c3-589f68e90803",
+   "slug": "토스-포스",
+   "name": "토스 포스",
+   "answers": 3,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "id": "099f5324-e91c-4ab0-ad0d-33b01ac01d46",
+   "slug": "더오더",
+   "name": "더오더",
+   "answers": 2,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "id": "94e29cfa-777f-4d7c-92c8-dc4419140144",
+   "slug": "유니온오더",
+   "name": "유니온오더",
+   "answers": 2,
+   "questions": 1,
+   "surfaces": 1
+  },
+  {
+   "id": "a1b94be6-4e20-4f7b-a27a-f0425b365c3b",
+   "slug": "토스오더",
+   "name": "토스오더",
+   "answers": 2,
+   "questions": 1,
+   "surfaces": 1
+  }
+ ],
+ "sources": [
+  {
+   "domain": "tossplace.com",
+   "type": "other",
+   "answers": 12,
+   "questions": 2,
+   "surfaces": 5
+  },
+  {
+   "domain": "torder.com",
+   "type": "other",
+   "answers": 9,
+   "questions": 1,
+   "surfaces": 5
+  },
+  {
+   "domain": "blog.naver.com",
+   "type": "portal",
+   "answers": 8,
+   "questions": 2,
+   "surfaces": 5
+  },
+  {
+   "domain": "hello.matetech.co.kr",
+   "type": "other",
+   "answers": 8,
+   "questions": 2,
+   "surfaces": 4
+  },
+  {
+   "domain": "payhere.in",
+   "type": "other",
+   "answers": 8,
+   "questions": 1,
+   "surfaces": 4
+  },
+  {
+   "domain": "ishopcare.co.kr",
+   "type": "other",
+   "answers": 7,
+   "questions": 3,
+   "surfaces": 4
+  },
+  {
+   "domain": "blog-genieone.com",
+   "type": "other",
+   "answers": 5,
+   "questions": 2,
+   "surfaces": 4
+  },
+  {
+   "domain": "kt-genieone.co.kr",
+   "type": "other",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "domain": "youtube.com",
+   "type": "social",
+   "answers": 4,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "domain": "kt-b2b.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 1,
+   "surfaces": 3
+  }
+ ],
+ "regions": [],
+ "trend": [
+  {
+   "category": {
+    "key": "software-ecommerce-pos",
+    "name_ko": "POS 및 리테일 소프트웨어",
+    "name_en": "POS & Retail Software",
+    "name_ja": "POSレジ・店舗システム",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 5,
+     "total": 268
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 5,
+     "total": 203
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 5,
+     "total": 205
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 5,
+     "total": 218
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  {
+   "id": "a0aba8c1-56bf-4bb3-9eff-51318b0c1ac3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14645,
+    "openrouter": 2929
+   }
+  }
+ ],
+ "partial": []
+}

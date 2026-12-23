@@ -1,0 +1,1200 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:24:36.700Z"
+ },
+ "entity": {
+  "id": "e210ccd0-a8e7-49f2-944c-76f049e2c973",
+  "slug": "하페",
+  "name": "하페",
+  "type": "toy brand",
+  "description": "1986년 독일에서 설립된 친환경 원목 장난감 브랜드로, 교육적이고 지속 가능한 제품을 지향합니다.",
+  "aliases": [
+   "하페",
+   "하페(Hape)",
+   "하페 (Hape)",
+   "Hape (하페)",
+   "HAPE",
+   "헤이프",
+   "Hape"
+  ],
+  "website": "hape.com",
+  "region_id": null,
+  "parent_entity_id": null,
+  "region": null,
+  "parent": null,
+  "categories": [
+   {
+    "key": "products-baby-toys",
+    "name_ko": "장난감",
+    "name_en": "Toys",
+    "name_ja": "おもちゃ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-care-childcare",
+    "name_ko": "어린이집 및 유치원",
+    "name_en": "Daycare & Preschools",
+    "name_ja": "保育園・幼稚園",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-educational-toys",
+    "name_ko": "교육용 및 STEM 완구",
+    "name_en": "Educational & STEM Toys",
+    "name_ja": "知育玩具・STEM玩具",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-boardgames",
+    "name_ko": "보드게임 및 퍼즐",
+    "name_en": "Board Games & Puzzles",
+    "name_ja": "ボードゲーム・パズル",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby",
+    "name_ko": "베이비 및 키즈",
+    "name_en": "Baby & Kids",
+    "name_ja": "ベビー・キッズ",
+    "level": 2,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.2151,
+   "trials_4w": 172,
+   "mentions_4w": 37,
+   "questions": 8
+  },
+  "site": {
+   "host": "hape.com",
+   "cited_answers": 4,
+   "reading": {
+    "read_at": "2026-12-21T06:29:54.517Z",
+    "status": 200,
+    "https": true,
+    "robots": "none",
+    "crawlers": null,
+    "sitemap": true,
+    "llms_txt": false
+   },
+   "links": {
+    "release": "cc-main-2026-oct-nov-dec",
+    "domain": "hape.com",
+    "linking_domains": 476,
+    "rank": {
+     "harmonic": 1868601,
+     "pagerank": 340655,
+     "of": 126131366
+    },
+    "top": [
+     {
+      "domain": "bit.ly",
+      "rank": 37
+     },
+     {
+      "domain": "blogspot.com",
+      "rank": 39
+     },
+     {
+      "domain": "latimes.com",
+      "rank": 181
+     },
+     {
+      "domain": "purdue.edu",
+      "rank": 391
+     },
+     {
+      "domain": "elmundo.es",
+      "rank": 573
+     },
+     {
+      "domain": "shareasale.com",
+      "rank": 1754
+     },
+     {
+      "domain": "zona.media",
+      "rank": 3064
+     },
+     {
+      "domain": "apartmenttherapy.com",
+      "rank": 3837
+     },
+     {
+      "domain": "uoc.edu",
+      "rank": 7147
+     },
+     {
+      "domain": "lazada.com.my",
+      "rank": 8286
+     },
+     {
+      "domain": "lazada.com.ph",
+      "rank": 9189
+     },
+     {
+      "domain": "lazada.co.th",
+      "rank": 13279
+     },
+     {
+      "domain": "idealo.de",
+      "rank": 13665
+     },
+     {
+      "domain": "fox6now.com",
+      "rank": 15680
+     },
+     {
+      "domain": "romper.com",
+      "rank": 18878
+     },
+     {
+      "domain": "intelmarketresearch.com",
+      "rank": 21512
+     },
+     {
+      "domain": "shelf-awareness.com",
+      "rank": 22084
+     },
+     {
+      "domain": "fft.fr",
+      "rank": 23040
+     },
+     {
+      "domain": "thetoyinsider.com",
+      "rank": 25416
+     },
+     {
+      "domain": "nachhaltigkeitspreis.de",
+      "rank": 27861
+     },
+     {
+      "domain": "brack.ch",
+      "rank": 29079
+     },
+     {
+      "domain": "emagazines.com",
+      "rank": 30543
+     },
+     {
+      "domain": "toydirectory.com",
+      "rank": 68935
+     },
+     {
+      "domain": "wonderbaby.org",
+      "rank": 69267
+     },
+     {
+      "domain": "s-kaupat.fi",
+      "rank": 69381
+     },
+     {
+      "domain": "peanut-app.io",
+      "rank": 70182
+     },
+     {
+      "domain": "inven.ai",
+      "rank": 71591
+     },
+     {
+      "domain": "suchscience.net",
+      "rank": 77187
+     },
+     {
+      "domain": "dejan.ai",
+      "rank": 91434
+     },
+     {
+      "domain": "skidos.com",
+      "rank": 92872
+     },
+     {
+      "domain": "paroledemamans.com",
+      "rank": 99542
+     },
+     {
+      "domain": "teachingmama.org",
+      "rank": 104911
+     },
+     {
+      "domain": "donnons.org",
+      "rank": 131353
+     },
+     {
+      "domain": "moralscore.org",
+      "rank": 142402
+     },
+     {
+      "domain": "malimo.no",
+      "rank": 144546
+     },
+     {
+      "domain": "goodplayguide.com",
+      "rank": 159417
+     },
+     {
+      "domain": "shopscan.app",
+      "rank": 192683
+     },
+     {
+      "domain": "catchevo.ai",
+      "rank": 195038
+     },
+     {
+      "domain": "safes.so",
+      "rank": 207540
+     },
+     {
+      "domain": "wisheezy.de",
+      "rank": 228989
+     }
+    ],
+    "cited": {
+     "count": 11,
+     "top": [
+      {
+       "domain": "blogspot.com",
+       "answers": 512
+      },
+      {
+       "domain": "lefttable.com",
+       "answers": 168
+      },
+      {
+       "domain": "accio.com",
+       "answers": 69
+      },
+      {
+       "domain": "toybrands.org",
+       "answers": 7
+      },
+      {
+       "domain": "pendium.ai",
+       "answers": 5
+      },
+      {
+       "domain": "apartmenttherapy.com",
+       "answers": 1
+      },
+      {
+       "domain": "ezvid.com",
+       "answers": 1
+      },
+      {
+       "domain": "shipthedeal.com",
+       "answers": 1
+      },
+      {
+       "domain": "tscentral.com",
+       "answers": 1
+      },
+      {
+       "domain": "bit.ly",
+       "answers": 1
+      },
+      {
+       "domain": "shinenyc.net",
+       "answers": 1
+      }
+     ]
+    }
+   },
+   "cited_pages": null
+  }
+ },
+ "categories": [
+  {
+   "key": "products-baby-toys",
+   "name_ko": "장난감",
+   "name_en": "Toys",
+   "name_ja": "おもちゃ",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 5,
+   "total": 535,
+   "score": 75.1932,
+   "mentions_4w": 28,
+   "questions": 4
+  },
+  {
+   "key": "services-care-childcare",
+   "name_ko": "어린이집 및 유치원",
+   "name_en": "Daycare & Preschools",
+   "name_ja": "保育園・幼稚園",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 68,
+   "total": 346,
+   "score": 6.4314,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "products-baby",
+   "name_ko": "베이비 및 키즈",
+   "name_en": "Baby & Kids",
+   "name_ja": "ベビー・キッズ",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 68,
+   "total": 5491,
+   "score": 77.52,
+   "mentions_4w": 29,
+   "questions": 5
+  },
+  {
+   "key": "services-care",
+   "name_ko": "돌봄 서비스",
+   "name_en": "Family & Senior Care Services",
+   "name_ja": "介護・子育て支援サービス",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 391,
+   "total": 1540,
+   "score": 6.4314,
+   "mentions_4w": 2,
+   "questions": 1
+  },
+  {
+   "key": "products",
+   "name_ko": "제품",
+   "name_en": "Products",
+   "name_ja": "製品",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 493,
+   "total": 51570,
+   "score": 77.52,
+   "mentions_4w": 29,
+   "questions": 5
+  },
+  {
+   "key": "services",
+   "name_ko": "서비스",
+   "name_en": "Services",
+   "name_ja": "サービス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 8045,
+   "total": 28356,
+   "score": 6.4314,
+   "mentions_4w": 2,
+   "questions": 1
+  }
+ ],
+ "questions": [
+  {
+   "slug": "baby-toys-best-wooden-toys",
+   "text": "원목 장난감 유명한 브랜드 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.6923,
+   "mean_rank": 2.95,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2.25,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 2.67,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "baby-boardgames-best-jigsaw-puzzles",
+   "text": "아기 원목 퍼즐 좋은 브랜드 추천해 줘",
+   "status": "retired",
+   "from_week": "2026-10-04",
+   "to_week": "2026-10-25",
+   "inclusion_rate_4w": 0.625,
+   "mean_rank": 4.4,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.6-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "toy-brands-trusted-parents-ko",
+   "text": "부모들이 가장 신뢰하는 장난감 브랜드는?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.1923,
+   "mean_rank": 4.6,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 6,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 4.67,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "baby-educational-toys-transactional-block-construction",
+   "text": "가성비 좋은 교육용 블록 완구 뭐 있어?",
+   "status": "retired",
+   "from_week": "2026-10-04",
+   "to_week": "2026-10-25",
+   "inclusion_rate_4w": 0.125,
+   "mean_rank": 4,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.6-flash",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "budget-friendly-toy-brands-ko",
+   "text": "가성비 좋은 장난감 브랜드는?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.1154,
+   "mean_rank": 3.67,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 6,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "care-childcare-best-play-school",
+   "text": "유명한 놀이학교 브랜드 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0769,
+   "mean_rank": 3,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "baby-toys-best-educational-blocks",
+   "text": "돌 아기 블록 교구 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0769,
+   "mean_rank": 6,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 6,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "baby-best-general-2",
+   "text": "믿을 만한 유아용품 브랜드 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0385,
+   "mean_rank": 11,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 11,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [
+  {
+   "id": "c97ed280-3484-418f-8fd4-e6858fed011d",
+   "slug": "플랜토이즈-plantoys",
+   "name": "플랜토이즈 (PlanToys)",
+   "answers": 20,
+   "questions": 2,
+   "surfaces": 6
+  },
+  {
+   "id": "86937e9a-fc8e-47a0-a0c8-eaa688f8d21b",
+   "slug": "grimm-s-그림스",
+   "name": "Grimm’s (그림스)",
+   "answers": 15,
+   "questions": 2,
+   "surfaces": 5
+  },
+  {
+   "id": "bbc6718c-f6b9-4089-8088-a47f07b8dfd3",
+   "slug": "brio",
+   "name": "Brio",
+   "answers": 14,
+   "questions": 2,
+   "surfaces": 5
+  },
+  {
+   "id": "c8b0a789-1858-4b58-8ac2-494241a74b3a",
+   "slug": "숲소리",
+   "name": "숲소리",
+   "answers": 10,
+   "questions": 1,
+   "surfaces": 4
+  },
+  {
+   "id": "4dada018-b6f5-4fe8-8637-e4171bb13be5",
+   "slug": "피셔프라이스",
+   "name": "피셔프라이스",
+   "answers": 9,
+   "questions": 4,
+   "surfaces": 4
+  },
+  {
+   "id": "5999146a-4789-4812-9506-2115e754c122",
+   "slug": "레고",
+   "name": "레고",
+   "answers": 8,
+   "questions": 3,
+   "surfaces": 4
+  },
+  {
+   "id": "89ae6d5c-cb9a-43b9-b40e-271df638b393",
+   "slug": "haba-2",
+   "name": "HABA",
+   "answers": 8,
+   "questions": 2,
+   "surfaces": 6
+  },
+  {
+   "id": "038123c3-012f-4371-b925-a7b032a07af5",
+   "slug": "멜리사-더그",
+   "name": "멜리사 & 더그",
+   "answers": 7,
+   "questions": 2,
+   "surfaces": 4
+  },
+  {
+   "id": "438773d0-616d-40a3-a217-c3c68fa00ba2",
+   "slug": "ostheimer-2",
+   "name": "Ostheimer",
+   "answers": 6,
+   "questions": 1,
+   "surfaces": 3
+  },
+  {
+   "id": "4e6a6b40-608a-49e8-8fce-de554b9c1c95",
+   "slug": "텐더리프-토이즈",
+   "name": "텐더리프 토이즈",
+   "answers": 6,
+   "questions": 1,
+   "surfaces": 4
+  }
+ ],
+ "sources": [
+  {
+   "domain": "blog.naver.com",
+   "type": "portal",
+   "answers": 11,
+   "questions": 3,
+   "surfaces": 3
+  },
+  {
+   "domain": "ibabynews.com",
+   "type": "media",
+   "answers": 5,
+   "questions": 1,
+   "surfaces": 3
+  },
+  {
+   "domain": "jungtoys.com",
+   "type": "other",
+   "answers": 5,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "domain": "m.blog.naver.com",
+   "type": "portal",
+   "answers": 5,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "domain": "plantoys.com",
+   "type": "other",
+   "answers": 5,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "domain": "reddit.com",
+   "type": "community",
+   "answers": 5,
+   "questions": 3,
+   "surfaces": 3
+  },
+  {
+   "domain": "foretforet.com",
+   "type": "other",
+   "answers": 4,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "domain": "grimms.eu",
+   "type": "other",
+   "answers": 4,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "domain": "mom-mom.net",
+   "type": "other",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "domain": "shopping.google.com",
+   "type": "shopping",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 2
+  }
+ ],
+ "regions": [],
+ "trend": [
+  {
+   "category": {
+    "key": "products-baby-toys",
+    "name_ko": "장난감",
+    "name_en": "Toys",
+    "name_ja": "おもちゃ",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 5,
+     "total": 743
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 4,
+     "total": 567
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 5,
+     "total": 547
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 5,
+     "total": 535
+    }
+   ]
+  },
+  {
+   "category": {
+    "key": "services-care-childcare",
+    "name_ko": "어린이집 및 유치원",
+    "name_en": "Daycare & Preschools",
+    "name_ja": "保育園・幼稚園",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 55,
+     "total": 483
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 69,
+     "total": 328
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 143,
+     "total": 346
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 68,
+     "total": 346
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  {
+   "id": "a0aba8c1-56bf-4bb3-9eff-51318b0c1ac3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14645,
+    "openrouter": 2929
+   }
+  }
+ ],
+ "partial": []
+}

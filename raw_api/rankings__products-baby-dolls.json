@@ -1,0 +1,107 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:24:44.689Z"
+ },
+ "category": {
+  "key": "products-baby-dolls",
+  "name_ko": "인형 및 피규어",
+  "name_en": "Dolls & Action Figures",
+  "name_ja": "人形・ぬいぐるみ・フィギュア",
+  "level": 3,
+  "geo_mode": null
+ },
+ "week_start": "2026-12-20",
+ "previous_week": "2026-12-13",
+ "methodology_version": "7.2",
+ "total": 870,
+ "offset": 0,
+ "rankings": [
+  {
+   "id": "df325b6e-4450-4f0b-b07b-51d339f813d5",
+   "slug": "sanrio-characters",
+   "name": "Sanrio characters",
+   "rank": 1,
+   "score": 95.3362,
+   "previous_rank": 1
+  },
+  {
+   "id": "d9631a27-9e47-46e9-8dea-51cc24f561c1",
+   "slug": "젤리캣",
+   "name": "젤리캣",
+   "rank": 2,
+   "score": 89.9265,
+   "previous_rank": 2
+  },
+  {
+   "id": "1fc40ed6-8259-4464-984c-666f3360c9ab",
+   "slug": "팝마트",
+   "name": "팝마트",
+   "rank": 3,
+   "score": 84.6076,
+   "previous_rank": 3
+  },
+  {
+   "id": "6d2ef495-252c-4ba4-ad99-bfb5895dc9ec",
+   "slug": "포켓몬",
+   "name": "포켓몬",
+   "rank": 4,
+   "score": 70.6596,
+   "previous_rank": 7
+  },
+  {
+   "id": "4139a34f-14a0-4d15-9c26-68f87eded3b4",
+   "slug": "good-smile-company",
+   "name": "Good Smile Company",
+   "rank": 5,
+   "score": 64.1242,
+   "previous_rank": 6
+  },
+  {
+   "id": "e1e13b60-1b94-4a4d-8b3a-a89997870c29",
+   "slug": "캐치-티니핑",
+   "name": "캐치! 티니핑",
+   "rank": 6,
+   "score": 63.6571,
+   "previous_rank": 8
+  },
+  {
+   "id": "e47a9683-0054-4391-853a-9ca82dce81f6",
+   "slug": "banpresto",
+   "name": "Banpresto",
+   "rank": 7,
+   "score": 58.0297,
+   "previous_rank": 4
+  },
+  {
+   "id": "5ec367f6-9c25-4b51-ae4e-274781b561d0",
+   "slug": "라부부",
+   "name": "라부부",
+   "rank": 8,
+   "score": 56.0112,
+   "previous_rank": 5
+  },
+  {
+   "id": "5d7e3533-a831-4eaf-a21d-9f0ba1c25872",
+   "slug": "barbie-fashion-doll-line",
+   "name": "Barbie fashion doll line",
+   "rank": 9,
+   "score": 45.2264,
+   "previous_rank": 9
+  },
+  {
+   "id": "c7903cea-5fb7-43fb-be27-acfddfd4ba77",
+   "slug": "반다이",
+   "name": "반다이",
+   "rank": 10,
+   "score": 43.9575,
+   "previous_rank": 12
+  }
+ ]
+}

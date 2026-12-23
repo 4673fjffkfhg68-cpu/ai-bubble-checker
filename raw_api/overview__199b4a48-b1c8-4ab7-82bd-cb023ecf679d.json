@@ -1,0 +1,558 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:26:41.961Z"
+ },
+ "entity": {
+  "id": "199b4a48-b1c8-4ab7-82bd-cb023ecf679d",
+  "slug": "삼성카드-mileage-platinum-스카이패스",
+  "name": "삼성카드 & MILEAGE PLATINUM (스카이패스)",
+  "type": "credit card",
+  "description": "삼성카드에서 발급하는 항공 마일리지 적립 카드입니다. 대한항공 스카이패스 마일리지 적립에 특화되어 있습니다.",
+  "aliases": [
+   "삼성카드 & MILEAGE PLATINUM (스카이패스)",
+   "삼성카드 & 마일리지 플래티넘(스카이패스)",
+   "삼성카드 & MILEAGE PLATINUM (스카이패스) (삼성카드)",
+   "삼성 & 마일리지 플래티넘",
+   "삼성카드 MILEAGE PLATINUM",
+   "삼성카드 & MILEAGE PLATINUM",
+   "Samsung Card & MILEAGE PLATINUM (SKYPASS)",
+   "삼성 & MILEAGE PLATINUM",
+   "삼성카드 마일리지 플래티넘 (스카이패스)"
+  ],
+  "website": null,
+  "region_id": null,
+  "parent_entity_id": null,
+  "region": null,
+  "parent": null,
+  "categories": [
+   {
+    "key": "services-financial-creditcards",
+    "name_ko": "신용카드",
+    "name_en": "Credit Cards",
+    "name_ja": "クレジットカード",
+    "level": 3,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.4444,
+   "trials_4w": 81,
+   "mentions_4w": 36,
+   "questions": 4
+  },
+  "site": null
+ },
+ "categories": [
+  {
+   "key": "services-financial-creditcards",
+   "name_ko": "신용카드",
+   "name_en": "Credit Cards",
+   "name_ja": "クレジットカード",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 3,
+   "total": 179,
+   "score": 99.7888,
+   "mentions_4w": 35,
+   "questions": 3
+  },
+  {
+   "key": "services-financial",
+   "name_ko": "금융 서비스",
+   "name_en": "Financial Services",
+   "name_ja": "金融サービス",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 42,
+   "total": 650,
+   "score": 99.7888,
+   "mentions_4w": 35,
+   "questions": 3
+  },
+  {
+   "key": "services",
+   "name_ko": "서비스",
+   "name_en": "Services",
+   "name_ja": "サービス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 420,
+   "total": 28356,
+   "score": 99.7888,
+   "mentions_4w": 35,
+   "questions": 3
+  }
+ ],
+ "questions": [
+  {
+   "slug": "financial-creditcards-best-general-3",
+   "text": "항공 마일리지 잘 쌓이는 신용카드 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.9231,
+   "mean_rank": 1.33,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2.25,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.5,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.25,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "credit-cards-travel-ko",
+   "text": "여행에 가장 좋은 신용카드는?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 0.3333,
+   "mean_rank": 1,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "credit-cards-offer-rewards-ko",
+   "text": "혜택이 가장 좋은 신용카드는?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.3077,
+   "mean_rank": 5.13,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 6,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 4.5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "financial-creditcards-best-general-4",
+   "text": "전월 실적 조건 없는 신용카드 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.1154,
+   "mean_rank": 4.33,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 3.5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 6,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [
+  {
+   "id": "9ce8e41b-2a60-4505-9aaa-cf04e714fb12",
+   "slug": "우리-카드의정석-every-mile-skypass",
+   "name": "우리 카드의정석 EVERY MILE SKYPASS",
+   "answers": 22,
+   "questions": 1,
+   "surfaces": 8
+  },
+  {
+   "id": "84ae87c7-0ac1-448f-9d98-bdb69d76276c",
+   "slug": "신한카드-air-one",
+   "name": "신한카드 Air One",
+   "answers": 18,
+   "questions": 1,
+   "surfaces": 6
+  },
+  {
+   "id": "0555bc1e-11a7-44ff-b76c-03781ce6e6da",
+   "slug": "현대카드-대한항공카드-300",
+   "name": "현대카드 대한항공카드 300",
+   "answers": 9,
+   "questions": 1,
+   "surfaces": 4
+  },
+  {
+   "id": "bb92b6f5-b6d4-45b6-84a8-00deaf2edbd0",
+   "slug": "신한카드-mr-life",
+   "name": "신한카드 Mr.Life",
+   "answers": 8,
+   "questions": 1,
+   "surfaces": 4
+  },
+  {
+   "id": "8c1e0758-aab4-4b81-8ac7-6679f7ba3b9a",
+   "slug": "신한-air-1-5",
+   "name": "신한 Air 1.5",
+   "answers": 7,
+   "questions": 1,
+   "surfaces": 3
+  },
+  {
+   "id": "12019c10-2664-4613-94d5-65ee518e4ddc",
+   "slug": "현대카드-the-first-edition2",
+   "name": "현대카드 the First Edition2",
+   "answers": 7,
+   "questions": 1,
+   "surfaces": 3
+  },
+  {
+   "id": "dec553c8-7998-4e5f-aca6-e05c8846970a",
+   "slug": "삼성-id-select-all-카드",
+   "name": "삼성 iD SELECT ALL 카드",
+   "answers": 6,
+   "questions": 1,
+   "surfaces": 3
+  },
+  {
+   "id": "5f99e001-9a8e-4a01-8ef6-b907b83fff37",
+   "slug": "롯데카드-loca-likit-1-5",
+   "name": "롯데카드 LOCA LIKIT 1.5",
+   "answers": 5,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "id": "fe562ac1-c5fa-460c-ae3d-c78496404cf1",
+   "slug": "현대카드-대한항공카드-060",
+   "name": "현대카드 대한항공카드 060",
+   "answers": 5,
+   "questions": 1,
+   "surfaces": 5
+  },
+  {
+   "id": "9a90819c-4133-456f-ad36-076786825508",
+   "slug": "우리-카드의정석-2-super",
+   "name": "우리 카드의정석 2 SUPER",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 3
+  }
+ ],
+ "sources": [
+  {
+   "domain": "m.card-gorilla.com",
+   "type": "other",
+   "answers": 17,
+   "questions": 2,
+   "surfaces": 4
+  },
+  {
+   "domain": "banksalad.com",
+   "type": "other",
+   "answers": 16,
+   "questions": 2,
+   "surfaces": 5
+  },
+  {
+   "domain": "blog.naver.com",
+   "type": "portal",
+   "answers": 14,
+   "questions": 3,
+   "surfaces": 5
+  },
+  {
+   "domain": "kr.trip.com",
+   "type": "directory",
+   "answers": 5,
+   "questions": 1,
+   "surfaces": 3
+  },
+  {
+   "domain": "ajd.co.kr",
+   "type": "other",
+   "answers": 4,
+   "questions": 1,
+   "surfaces": 3
+  },
+  {
+   "domain": "card-gorilla.com",
+   "type": "other",
+   "answers": 4,
+   "questions": 3,
+   "surfaces": 3
+  },
+  {
+   "domain": "kmoney101.com",
+   "type": "other",
+   "answers": 4,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "domain": "koreanair.com",
+   "type": "other",
+   "answers": 4,
+   "questions": 1,
+   "surfaces": 2
+  },
+  {
+   "domain": "m.blog.naver.com",
+   "type": "portal",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 1
+  },
+  {
+   "domain": "m.wooricard.com",
+   "type": "other",
+   "answers": 4,
+   "questions": 1,
+   "surfaces": 3
+  }
+ ],
+ "regions": [],
+ "trend": [
+  {
+   "category": {
+    "key": "services-financial-creditcards",
+    "name_ko": "신용카드",
+    "name_en": "Credit Cards",
+    "name_ja": "クレジットカード",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 3,
+     "total": 210
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 3,
+     "total": 184
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 3,
+     "total": 178
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 3,
+     "total": 179
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  {
+   "id": "a0aba8c1-56bf-4bb3-9eff-51318b0c1ac3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14645,
+    "openrouter": 2929
+   }
+  }
+ ],
+ "partial": []
+}

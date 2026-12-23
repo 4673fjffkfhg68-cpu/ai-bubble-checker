@@ -1,0 +1,1615 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:27:37.531Z"
+ },
+ "entity": {
+  "id": "bf96402c-cbc0-49fe-8046-cbb3e2024129",
+  "slug": "cafe24",
+  "name": "Cafe24",
+  "type": "web hosting service",
+  "description": "2000년에 설립된 대한민국의 웹 호스팅 및 전자상거래 플랫폼 제공 기업입니다.",
+  "aliases": [
+   "Cafe24",
+   "카페24 (Cafe24) 해외몰",
+   "cafe24.com",
+   "Cafe24 (카페24)",
+   "카페24 (Cafe24 해외몰)",
+   "카페24(Cafe24)",
+   "카페24 글로벌",
+   "카페24 (Cafe24) 글로벌",
+   "카페24",
+   "카페24 (Cafe24)"
+  ],
+  "website": "cafe24.com",
+  "region_id": null,
+  "parent_entity_id": null,
+  "region": null,
+  "parent": null,
+  "categories": [
+   {
+    "key": "services-hosting",
+    "name_ko": "호스팅, 클라우드 및 도메인",
+    "name_en": "Hosting, Cloud & Domains",
+    "name_ja": "レンタルサーバー・クラウド・ドメイン",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "software-ecommerce-sitebuilders",
+    "name_ko": "웹사이트 빌더",
+    "name_en": "Website Builders",
+    "name_ja": "ホームページ作成ツール",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-ecommerce-platforms",
+    "name_ko": "이커머스 플랫폼",
+    "name_en": "E-commerce Platforms",
+    "name_ja": "ネットショップ作成・ECプラットフォーム",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-professional-it",
+    "name_ko": "IT 서비스 및 지원",
+    "name_en": "IT Services & Support",
+    "name_ja": "ITサービス・システム開発",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-ecommerce",
+    "name_ko": "이커머스 및 쇼핑",
+    "name_en": "E-commerce & Shopping",
+    "name_ja": "EC・ショッピング",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "services-financial-payments",
+    "name_ko": "결제 서비스",
+    "name_en": "Payment Services",
+    "name_ja": "決済サービス",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-logistics",
+    "name_ko": "이사 및 물류 서비스",
+    "name_en": "Moving & Logistics Services",
+    "name_ja": "引越し・物流",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "services-logistics-courier",
+    "name_ko": "택배 및 퀵서비스",
+    "name_en": "Courier & Parcel Delivery",
+    "name_ja": "宅配便・配送サービス",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-ecommerce-multichannel",
+    "name_ko": "쇼핑몰 통합관리",
+    "name_en": "Multichannel Seller Tools",
+    "name_ja": "EC一元管理システム",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-finance-erp",
+    "name_ko": "ERP",
+    "name_en": "ERP Software",
+    "name_ja": "ERP・基幹業務システム",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-marketing-ads",
+    "name_ko": "디지털 광고 플랫폼",
+    "name_en": "Digital Advertising Platforms",
+    "name_ja": "Web広告・広告プラットフォーム",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-marketing-messaging",
+    "name_ko": "문자 및 알림톡 발송",
+    "name_en": "SMS & Messaging Services",
+    "name_ja": "SMS・メッセージ配信サービス",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-professional",
+    "name_ko": "전문 서비스",
+    "name_en": "Professional Services",
+    "name_ja": "専門サービス",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "software-industry",
+    "name_ko": "산업별 전문 소프트웨어",
+    "name_en": "Vertical Industry Software",
+    "name_ja": "業種別ソフトウェア",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "services-freelance",
+    "name_ko": "프리랜서 및 긱 플랫폼",
+    "name_en": "Freelance & Gig Platforms",
+    "name_ja": "クラウドソーシング・フリーランス",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "software-marketing",
+    "name_ko": "마케팅 및 영업 소프트웨어",
+    "name_en": "Marketing & Sales Software",
+    "name_ja": "マーケティング・営業支援ソフト",
+    "level": 2,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.3073,
+   "trials_4w": 794,
+   "mentions_4w": 244,
+   "questions": 39
+  },
+  "site": {
+   "host": "cafe24.com",
+   "cited_answers": 33,
+   "reading": {
+    "read_at": "2026-12-21T06:00:12.994Z",
+    "status": 200,
+    "https": true,
+    "robots": "none",
+    "crawlers": null,
+    "sitemap": false,
+    "llms_txt": false
+   },
+   "links": {
+    "release": "cc-main-2026-oct-nov-dec",
+    "domain": "cafe24.com",
+    "linking_domains": 21770,
+    "rank": {
+     "harmonic": 3743,
+     "pagerank": 2130,
+     "of": 126131366
+    },
+    "top": [
+     {
+      "domain": "google.com",
+      "rank": 3
+     },
+     {
+      "domain": "apple.com",
+      "rank": 13
+     },
+     {
+      "domain": "wikipedia.org",
+      "rank": 14
+     },
+     {
+      "domain": "wordpress.org",
+      "rank": 16
+     },
+     {
+      "domain": "tiktok.com",
+      "rank": 21
+     },
+     {
+      "domain": "microsoft.com",
+      "rank": 25
+     },
+     {
+      "domain": "github.com",
+      "rank": 30
+     },
+     {
+      "domain": "amazonaws.com",
+      "rank": 32
+     },
+     {
+      "domain": "shopify.com",
+      "rank": 34
+     },
+     {
+      "domain": "bit.ly",
+      "rank": 37
+     },
+     {
+      "domain": "blogspot.com",
+      "rank": 39
+     },
+     {
+      "domain": "squarespace.com",
+      "rank": 40
+     },
+     {
+      "domain": "github.io",
+      "rank": 43
+     },
+     {
+      "domain": "w3.org",
+      "rank": 48
+     },
+     {
+      "domain": "harvard.edu",
+      "rank": 86
+     },
+     {
+      "domain": "weebly.com",
+      "rank": 101
+     },
+     {
+      "domain": "linktr.ee",
+      "rank": 111
+     },
+     {
+      "domain": "prnewswire.com",
+      "rank": 120
+     },
+     {
+      "domain": "netlify.app",
+      "rank": 141
+     },
+     {
+      "domain": "tinyurl.com",
+      "rank": 144
+     },
+     {
+      "domain": "myshopify.com",
+      "rank": 151
+     },
+     {
+      "domain": "googleblog.com",
+      "rank": 154
+     },
+     {
+      "domain": "windows.net",
+      "rank": 188
+     },
+     {
+      "domain": "mdpi.com",
+      "rank": 252
+     },
+     {
+      "domain": "samsung.com",
+      "rank": 262
+     },
+     {
+      "domain": "cutt.ly",
+      "rank": 314
+     },
+     {
+      "domain": "buymeacoffee.com",
+      "rank": 338
+     },
+     {
+      "domain": "zendesk.com",
+      "rank": 339
+     },
+     {
+      "domain": "utoronto.ca",
+      "rank": 348
+     },
+     {
+      "domain": "wikiquote.org",
+      "rank": 425
+     },
+     {
+      "domain": "telegra.ph",
+      "rank": 426
+     },
+     {
+      "domain": "lg.com",
+      "rank": 439
+     },
+     {
+      "domain": "atlassian.net",
+      "rank": 476
+     },
+     {
+      "domain": "wikibooks.org",
+      "rank": 490
+     },
+     {
+      "domain": "wixsite.com",
+      "rank": 530
+     },
+     {
+      "domain": "einpresswire.com",
+      "rank": 553
+     },
+     {
+      "domain": "frontiersin.org",
+      "rank": 663
+     },
+     {
+      "domain": "ualberta.ca",
+      "rank": 725
+     },
+     {
+      "domain": "line.me",
+      "rank": 739
+     },
+     {
+      "domain": "w3techs.com",
+      "rank": 820
+     }
+    ],
+    "cited": {
+     "count": 1276,
+     "top": [
+      {
+       "domain": "naver.com",
+       "answers": 93851
+      },
+      {
+       "domain": "tistory.com",
+       "answers": 29182
+      },
+      {
+       "domain": "daangn.com",
+       "answers": 11766
+      },
+      {
+       "domain": "genrank.com",
+       "answers": 8522
+      },
+      {
+       "domain": "google.com",
+       "answers": 4581
+      },
+      {
+       "domain": "kakao.com",
+       "answers": 3291
+      },
+      {
+       "domain": "daum.net",
+       "answers": 1953
+      },
+      {
+       "domain": "wikipedia.org",
+       "answers": 1897
+      },
+      {
+       "domain": "apple.com",
+       "answers": 1418
+      },
+      {
+       "domain": "doctornow.co.kr",
+       "answers": 1284
+      },
+      {
+       "domain": "danawa.com",
+       "answers": 1021
+      },
+      {
+       "domain": "tilnote.io",
+       "answers": 1020
+      },
+      {
+       "domain": "imweb.me",
+       "answers": 732
+      },
+      {
+       "domain": "drivingplus.me",
+       "answers": 730
+      },
+      {
+       "domain": "drivingteacher.co.kr",
+       "answers": 697
+      },
+      {
+       "domain": "seoul.go.kr",
+       "answers": 627
+      },
+      {
+       "domain": "mom-mom.net",
+       "answers": 619
+      },
+      {
+       "domain": "bemypet.kr",
+       "answers": 607
+      },
+      {
+       "domain": "chamc.co.kr",
+       "answers": 602
+      },
+      {
+       "domain": "visitkorea.or.kr",
+       "answers": 523
+      }
+     ]
+    }
+   },
+   "cited_pages": {
+    "week": "2026-12-20",
+    "pages": 87,
+    "marked": 26,
+    "list": [
+     {
+      "url": "https://en.wikipedia.org/wiki/Cafe24",
+      "answers": 4,
+      "links": 3,
+      "marked": true
+     },
+     {
+      "url": "https://humuson.com/blog/115",
+      "answers": 4,
+      "links": 1,
+      "marked": false
+     },
+     {
+      "url": "https://blog.notifly.tech/crm-marketing-top5/",
+      "answers": 3,
+      "links": 2,
+      "marked": false
+     },
+     {
+      "url": "https://brunch.co.kr/@thrill-lancer/87",
+      "answers": 3,
+      "links": 1,
+      "marked": false
+     },
+     {
+      "url": "https://tlog.kr/theme/tlog-new/html/shoppingmall_platform.php",
+      "answers": 3,
+      "links": 1,
+      "marked": false
+     },
+     {
+      "url": "https://blog.naver.com/lifelab_24/224462711111",
+      "answers": 2,
+      "links": 2,
+      "marked": false
+     },
+     {
+      "url": "https://drby.kr/product/%EB%8B%A5%ED%84%B0%EB%B0%94%EC%9D%B4-%EC%95%84%EC%9D%B4%EC%A6%88-50/19/",
+      "answers": 2,
+      "links": 2,
+      "marked": false
+     },
+     {
+      "url": "https://drby.kr/product/%EC%8A%A4%ED%82%A8%EC%95%A4%EC%BD%94%ED%8A%B8-30/34/",
+      "answers": 2,
+      "links": 2,
+      "marked": false
+     }
+    ]
+   }
+  }
+ },
+ "categories": [
+  {
+   "key": "software-ecommerce",
+   "name_ko": "이커머스 및 쇼핑",
+   "name_en": "E-commerce & Shopping",
+   "name_ja": "EC・ショッピング",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 1,
+   "total": 797,
+   "score": 429.8074,
+   "mentions_4w": 143,
+   "questions": 12
+  },
+  {
+   "key": "services-hosting",
+   "name_ko": "호스팅, 클라우드 및 도메인",
+   "name_en": "Hosting, Cloud & Domains",
+   "name_ja": "レンタルサーバー・クラウド・ドメイン",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 1,
+   "total": 77,
+   "score": 167.4203,
+   "mentions_4w": 56,
+   "questions": 4
+  },
+  {
+   "key": "software-ecommerce-platforms",
+   "name_ko": "이커머스 플랫폼",
+   "name_en": "E-commerce Platforms",
+   "name_ja": "ネットショップ作成・ECプラットフォーム",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 2,
+   "total": 102,
+   "score": 244.6658,
+   "mentions_4w": 86,
+   "questions": 5
+  },
+  {
+   "key": "software-ecommerce-sitebuilders",
+   "name_ko": "웹사이트 빌더",
+   "name_en": "Website Builders",
+   "name_ja": "ホームページ作成ツール",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 5,
+   "total": 107,
+   "score": 114.4007,
+   "mentions_4w": 38,
+   "questions": 5
+  },
+  {
+   "key": "services-financial-payments",
+   "name_ko": "결제 서비스",
+   "name_en": "Payment Services",
+   "name_ja": "決済サービス",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 20,
+   "total": 96,
+   "score": 18.8659,
+   "mentions_4w": 8,
+   "questions": 1
+  },
+  {
+   "key": "software",
+   "name_ko": "소프트웨어 및 디지털 제품",
+   "name_en": "Software & Digital Products",
+   "name_ja": "ソフトウェア・デジタルサービス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 24,
+   "total": 8352,
+   "score": 441.3361,
+   "mentions_4w": 149,
+   "questions": 16
+  },
+  {
+   "key": "services-logistics-courier",
+   "name_ko": "택배 및 퀵서비스",
+   "name_en": "Courier & Parcel Delivery",
+   "name_ja": "宅配便・配送サービス",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 41,
+   "total": 109,
+   "score": 6.4585,
+   "mentions_4w": 3,
+   "questions": 1
+  },
+  {
+   "key": "services-freelance",
+   "name_ko": "프리랜서 및 긱 플랫폼",
+   "name_en": "Freelance & Gig Platforms",
+   "name_ja": "クラウドソーシング・フリーランス",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 42,
+   "total": 67,
+   "score": 2.9423,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "software-marketing-messaging",
+   "name_ko": "문자 및 알림톡 발송",
+   "name_en": "SMS & Messaging Services",
+   "name_ja": "SMS・メッセージ配信サービス",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 60,
+   "total": 110,
+   "score": 4.5775,
+   "mentions_4w": 3,
+   "questions": 1
+  },
+  {
+   "key": "software-ecommerce-multichannel",
+   "name_ko": "쇼핑몰 통합관리",
+   "name_en": "Multichannel Seller Tools",
+   "name_ja": "EC一元管理システム",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 76,
+   "total": 84,
+   "score": 1.2194,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "software-finance-erp",
+   "name_ko": "ERP",
+   "name_en": "ERP Software",
+   "name_ja": "ERP・基幹業務システム",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 101,
+   "total": 137,
+   "score": 2.4959,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "services-professional-it",
+   "name_ko": "IT 서비스 및 지원",
+   "name_en": "IT Services & Support",
+   "name_ja": "ITサービス・システム開発",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 120,
+   "total": 402,
+   "score": 6.4922,
+   "mentions_4w": 4,
+   "questions": 2
+  },
+  {
+   "key": "software-marketing-ads",
+   "name_ko": "디지털 광고 플랫폼",
+   "name_en": "Digital Advertising Platforms",
+   "name_ja": "Web広告・広告プラットフォーム",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 122,
+   "total": 155,
+   "score": 1.9594,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "services-logistics",
+   "name_ko": "이사 및 물류 서비스",
+   "name_en": "Moving & Logistics Services",
+   "name_ja": "引越し・物流",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 133,
+   "total": 363,
+   "score": 6.4585,
+   "mentions_4w": 3,
+   "questions": 1
+  },
+  {
+   "key": "services",
+   "name_ko": "서비스",
+   "name_en": "Services",
+   "name_ja": "サービス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 140,
+   "total": 28356,
+   "score": 205.4129,
+   "mentions_4w": 73,
+   "questions": 10
+  },
+  {
+   "key": "services-financial",
+   "name_ko": "금융 서비스",
+   "name_en": "Financial Services",
+   "name_ja": "金融サービス",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 163,
+   "total": 650,
+   "score": 18.8659,
+   "mentions_4w": 8,
+   "questions": 1
+  },
+  {
+   "key": "software-marketing",
+   "name_ko": "마케팅 및 영업 소프트웨어",
+   "name_en": "Marketing & Sales Software",
+   "name_ja": "マーケティング・営業支援ソフト",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 212,
+   "total": 616,
+   "score": 9.0328,
+   "mentions_4w": 5,
+   "questions": 3
+  },
+  {
+   "key": "software-finance",
+   "name_ko": "재무 및 회계 소프트웨어",
+   "name_en": "Finance & Accounting Software",
+   "name_ja": "会計・財務ソフト",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 321,
+   "total": 428,
+   "score": 2.4959,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "services-professional",
+   "name_ko": "전문 서비스",
+   "name_en": "Professional Services",
+   "name_ja": "専門サービス",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 485,
+   "total": 2273,
+   "score": 9.7259,
+   "mentions_4w": 5,
+   "questions": 3
+  }
+ ],
+ "questions": [
+  {
+   "slug": "e-commerce-platforms-online-stores-ko",
+   "text": "온라인 쇼핑몰에 가장 좋은 이커머스 플랫폼은?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 1,
+   "mean_rank": 1.33,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "e-commerce-platforms-budget-friendly-run-store-ko",
+   "text": "적은 비용으로 운영하기 좋은 이커머스 플랫폼은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 1,
+   "mean_rank": 2.42,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2.25,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "tools-running-online-business-ko",
+   "text": "온라인 사업 운영에 가장 좋은 도구는?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 1,
+   "mean_rank": 2.67,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "e-commerce-platforms-ko",
+   "text": "온라인 쇼핑몰을 만들기에 가장 좋은 이커머스 플랫폼은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.9615,
+   "mean_rank": 1.96,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.75,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 6,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1.67,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2.25,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "hosting-best-general-2",
+   "text": "저렴한 웹호스팅 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.9231,
+   "mean_rank": 2.33,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 6.75,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1.33,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "e-commerce-platforms-easiest-beginners-launching-first-store-ko",
+   "text": "초보자가 온라인 스토어 열기 가장 좋은 이커머스 플랫폼은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.8846,
+   "mean_rank": 2.96,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2.5,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 3.25,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 7,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2.75,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 3.5,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "web-hosting-providers-ko",
+   "text": "가장 좋은 웹 호스팅 업체는?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.7692,
+   "mean_rank": 3.1,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 8.75,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.5,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 2.67,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 2,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "website-builders-small-businesses-ko",
+   "text": "소상공인에게 가장 좋은 웹사이트 빌더는?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.7308,
+   "mean_rank": 3.11,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 5.25,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2.25,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 3.5,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "ecommerce-best-general-4",
+   "text": "쇼핑몰 운영할 때 필요한 프로그램 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.6923,
+   "mean_rank": 1.56,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.25,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.25,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.75,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 3,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "hosting-services-small-websites-ko",
+   "text": "소규모 웹사이트에 가장 좋은 호스팅 서비스는?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 0.6667,
+   "mean_rank": 4,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [
+  {
+   "id": "f54cc26f-1c5c-4cfb-b5c8-ef8e0997e847",
+   "slug": "아임웹",
+   "name": "아임웹",
+   "answers": 111,
+   "questions": 18,
+   "surfaces": 8
+  },
+  {
+   "id": "2d626e8d-1a7d-4a44-9542-db90f373b2f0",
+   "slug": "shopify-2",
+   "name": "Shopify",
+   "answers": 83,
+   "questions": 9,
+   "surfaces": 8
+  },
+  {
+   "id": "29ee5ff4-41fd-46ca-9eb0-12f4c92c5a68",
+   "slug": "스마트스토어",
+   "name": "스마트스토어",
+   "answers": 70,
+   "questions": 6,
+   "surfaces": 7
+  },
+  {
+   "id": "7720095d-6188-47b0-b31c-9a2fe452d185",
+   "slug": "wix-2",
+   "name": "Wix",
+   "answers": 38,
+   "questions": 9,
+   "surfaces": 7
+  },
+  {
+   "id": "2acaac82-2ac5-46b4-98ba-cdd80ae5d2c1",
+   "slug": "hostinger-2",
+   "name": "Hostinger",
+   "answers": 38,
+   "questions": 3,
+   "surfaces": 6
+  },
+  {
+   "id": "4437b2a3-e70e-4b04-81d7-54fe9fd6b7e9",
+   "slug": "gabia",
+   "name": "Gabia",
+   "answers": 34,
+   "questions": 4,
+   "surfaces": 7
+  },
+  {
+   "id": "dcd6d76d-d6ed-4579-b071-0c638b437f60",
+   "slug": "woocommerce-2",
+   "name": "WooCommerce",
+   "answers": 27,
+   "questions": 7,
+   "surfaces": 7
+  },
+  {
+   "id": "6a0c52e5-ea39-4827-8b5d-0fc66c5e0b54",
+   "slug": "고도몰",
+   "name": "고도몰",
+   "answers": 26,
+   "questions": 6,
+   "surfaces": 6
+  },
+  {
+   "id": "de5dceeb-cf31-4baa-96f6-3a3c5e390fa3",
+   "slug": "식스샵",
+   "name": "식스샵",
+   "answers": 22,
+   "questions": 9,
+   "surfaces": 5
+  },
+  {
+   "id": "78c0df99-474b-4a0c-8bdd-b8caa55e5c46",
+   "slug": "dothome",
+   "name": "Dothome",
+   "answers": 22,
+   "questions": 2,
+   "surfaces": 7
+  }
+ ],
+ "sources": [
+  {
+   "domain": "blog.naver.com",
+   "type": "portal",
+   "answers": 61,
+   "questions": 18,
+   "surfaces": 4
+  },
+  {
+   "domain": "shopify.com",
+   "type": "other",
+   "answers": 47,
+   "questions": 12,
+   "surfaces": 8
+  },
+  {
+   "domain": "cafe24.com",
+   "type": "other",
+   "answers": 24,
+   "questions": 9,
+   "surfaces": 4
+  },
+  {
+   "domain": "imweb.me",
+   "type": "other",
+   "answers": 23,
+   "questions": 8,
+   "surfaces": 4
+  },
+  {
+   "domain": "reddit.com",
+   "type": "community",
+   "answers": 17,
+   "questions": 8,
+   "surfaces": 3
+  },
+  {
+   "domain": "youtube.com",
+   "type": "social",
+   "answers": 17,
+   "questions": 9,
+   "surfaces": 2
+  },
+  {
+   "domain": "cybernews.com",
+   "type": "other",
+   "answers": 14,
+   "questions": 6,
+   "surfaces": 4
+  },
+  {
+   "domain": "marketpilot.it",
+   "type": "other",
+   "answers": 14,
+   "questions": 5,
+   "surfaces": 4
+  },
+  {
+   "domain": "brunch.co.kr",
+   "type": "portal",
+   "answers": 13,
+   "questions": 11,
+   "surfaces": 2
+  },
+  {
+   "domain": "ko.wix.com",
+   "type": "other",
+   "answers": 13,
+   "questions": 7,
+   "surfaces": 4
+  }
+ ],
+ "regions": [],
+ "trend": [
+  {
+   "category": {
+    "key": "services-hosting",
+    "name_ko": "호스팅, 클라우드 및 도메인",
+    "name_en": "Hosting, Cloud & Domains",
+    "name_ja": "レンタルサーバー・クラウド・ドメイン",
+    "level": 2,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 1,
+     "total": 86
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 1,
+     "total": 72
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 1,
+     "total": 71
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 1,
+     "total": 77
+    }
+   ]
+  },
+  {
+   "category": {
+    "key": "software-ecommerce-platforms",
+    "name_ko": "이커머스 플랫폼",
+    "name_en": "E-commerce Platforms",
+    "name_ja": "ネットショップ作成・ECプラットフォーム",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 2,
+     "total": 123
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 2,
+     "total": 93
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 2,
+     "total": 91
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 2,
+     "total": 102
+    }
+   ]
+  },
+  {
+   "category": {
+    "key": "software-ecommerce-sitebuilders",
+    "name_ko": "웹사이트 빌더",
+    "name_en": "Website Builders",
+    "name_ja": "ホームページ作成ツール",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 7,
+     "total": 142
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 7,
+     "total": 127
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 6,
+     "total": 120
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 5,
+     "total": 107
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  {
+   "id": "a0aba8c1-56bf-4bb3-9eff-51318b0c1ac3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14645,
+    "openrouter": 2929
+   }
+  }
+ ],
+ "partial": []
+}

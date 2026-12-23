@@ -1,0 +1,256 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": null,
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:27:36.453Z"
+ },
+ "category": {
+  "key": "software-ecommerce-platforms",
+  "name_ko": "이커머스 플랫폼",
+  "name_en": "E-commerce Platforms",
+  "name_ja": "ネットショップ作成・ECプラットフォーム",
+  "level": 3,
+  "geo_mode": null,
+  "priority": null,
+  "t": "product"
+ },
+ "total": 6,
+ "questions": [
+  {
+   "id": "0c6020c6-f0c1-4ba2-8f15-a0b4b240557f",
+   "slug": "e-commerce-platforms-easiest-beginners-launching-first-store-ko",
+   "text": "초보자가 온라인 스토어 열기 가장 좋은 이커머스 플랫폼은?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 80,
+    "search_component": 100,
+    "estimate_component": 60,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 3,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:21:40.987+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 3
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 2
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 12,
+   "gate": null
+  },
+  {
+   "id": "3a7d54ca-07c8-4cab-b901-e9d832978962",
+   "slug": "ecommerce-platforms-best-general",
+   "text": "처음 온라인 판매할 때 입점하기 좋은 오픈마켓은?",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 80,
+    "search_component": null,
+    "estimate_component": 80,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 4
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 1
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "fd4018d7-971d-4d70-85d5-5cd6e734b77c",
+   "slug": "e-commerce-platforms-ko",
+   "text": "온라인 쇼핑몰을 만들기에 가장 좋은 이커머스 플랫폼은?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 62.5,
+    "search_component": 25,
+    "estimate_component": 100,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:35:24.829+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 1
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 3
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 12,
+   "gate": null
+  },
+  {
+   "id": "e448e674-2d78-48db-95a3-b74636846b50",
+   "slug": "e-commerce-platforms-budget-friendly-run-store-ko",
+   "text": "적은 비용으로 운영하기 좋은 이커머스 플랫폼은?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 32.5,
+    "search_component": 25,
+    "estimate_component": 40,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:33:37.647+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 5
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 3
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 4
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 12,
+   "gate": null
+  },
+  {
+   "id": "84a5f369-1a87-46a7-8790-711b3d59a37c",
+   "slug": "ecommerce-platforms-best-general-2",
+   "text": "해외 판매하기 좋은 쇼핑몰 플랫폼 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 20,
+    "search_component": null,
+    "estimate_component": 20,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 4
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 5
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 6
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "63cb9105-4c0f-4f94-b116-fcd50aabd8f3",
+   "slug": "ecommerce-platforms-best-general-3",
+   "text": "라이브커머스 하기 좋은 플랫폼 뭐가 있어?",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 0,
+    "search_component": null,
+    "estimate_component": 0,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 6
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 6
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 5
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  }
+ ]
+}

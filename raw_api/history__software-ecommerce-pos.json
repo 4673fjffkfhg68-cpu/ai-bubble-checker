@@ -1,0 +1,402 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:26:44.755Z"
+ },
+ "category": {
+  "key": "software-ecommerce-pos",
+  "name_ko": "POS 및 리테일 소프트웨어",
+  "name_en": "POS & Retail Software",
+  "name_ja": "POSレジ・店舗システム",
+  "level": 3,
+  "geo_mode": null
+ },
+ "weeks": [
+  {
+   "week_start": "2026-11-29",
+   "methodology_version": "4.3"
+  },
+  {
+   "week_start": "2026-12-06",
+   "methodology_version": "7.0"
+  },
+  {
+   "week_start": "2026-12-13",
+   "methodology_version": "7.1"
+  },
+  {
+   "week_start": "2026-12-20",
+   "methodology_version": "7.2"
+  }
+ ],
+ "entities": [
+  {
+   "id": "d5cded09-20de-403e-9eaf-610cb0a2af1a",
+   "slug": "페이히어",
+   "name": "페이히어",
+   "current_rank": 1
+  },
+  {
+   "id": "04b3c787-5376-424e-a0c3-589f68e90803",
+   "slug": "토스-포스",
+   "name": "토스 포스",
+   "current_rank": 2
+  },
+  {
+   "id": "0f509e3c-76e7-470b-91dc-610c23c756c5",
+   "slug": "토스플레이스",
+   "name": "토스플레이스",
+   "current_rank": 3
+  },
+  {
+   "id": "9a075461-a9e0-4df3-945e-796c62fbd968",
+   "slug": "오케이포스",
+   "name": "오케이포스",
+   "current_rank": 4
+  },
+  {
+   "id": "16d4b85d-6344-4aef-9785-6b2733031a3a",
+   "slug": "티오더",
+   "name": "티오더",
+   "current_rank": 5
+  },
+  {
+   "id": "87480a1a-550d-496d-b189-9e097d627118",
+   "slug": "kt-하이오더",
+   "name": "KT 하이오더",
+   "current_rank": 6
+  },
+  {
+   "id": "6632bee3-a736-44b7-b077-e52efbc9bd28",
+   "slug": "shopify-pos",
+   "name": "Shopify POS",
+   "current_rank": 7
+  },
+  {
+   "id": "0b29c4d7-e3ad-4d09-baca-79ea929f32c0",
+   "slug": "square-point-of-sale",
+   "name": "Square Point of Sale",
+   "current_rank": 8
+  },
+  {
+   "id": "8e59da11-29e5-4dad-add0-104e30b51dd1",
+   "slug": "페이앱",
+   "name": "페이앱",
+   "current_rank": 9
+  },
+  {
+   "id": "993754b2-4118-4c3f-9da2-52838895597d",
+   "slug": "toast",
+   "name": "Toast",
+   "current_rank": 10
+  },
+  {
+   "id": "ab1d210e-245e-48bd-a6c7-3cc4a35f5549",
+   "slug": "토스-프론트",
+   "name": "토스 프론트",
+   "current_rank": 11
+  },
+  {
+   "id": "90ad6968-55eb-49af-b321-871352431897",
+   "slug": "메뉴잇",
+   "name": "메뉴잇",
+   "current_rank": 12
+  }
+ ],
+ "points": [
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "d5cded09-20de-403e-9eaf-610cb0a2af1a",
+   "rank": 1,
+   "score": 185.0738
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "04b3c787-5376-424e-a0c3-589f68e90803",
+   "rank": 2,
+   "score": 123.2097
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "9a075461-a9e0-4df3-945e-796c62fbd968",
+   "rank": 3,
+   "score": 100.6533
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "0f509e3c-76e7-470b-91dc-610c23c756c5",
+   "rank": 4,
+   "score": 84.9062
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "16d4b85d-6344-4aef-9785-6b2733031a3a",
+   "rank": 5,
+   "score": 73.9681
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "0b29c4d7-e3ad-4d09-baca-79ea929f32c0",
+   "rank": 6,
+   "score": 63.8467
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "87480a1a-550d-496d-b189-9e097d627118",
+   "rank": 7,
+   "score": 63.2155
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "6632bee3-a736-44b7-b077-e52efbc9bd28",
+   "rank": 8,
+   "score": 46.8599
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "8e59da11-29e5-4dad-add0-104e30b51dd1",
+   "rank": 9,
+   "score": 45.8942
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "ab1d210e-245e-48bd-a6c7-3cc4a35f5549",
+   "rank": 10,
+   "score": 40.6693
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "993754b2-4118-4c3f-9da2-52838895597d",
+   "rank": 11,
+   "score": 36.8686
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "90ad6968-55eb-49af-b321-871352431897",
+   "rank": 12,
+   "score": 30.1571
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "d5cded09-20de-403e-9eaf-610cb0a2af1a",
+   "rank": 1,
+   "score": 193.5797
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "04b3c787-5376-424e-a0c3-589f68e90803",
+   "rank": 2,
+   "score": 128.0722
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "9a075461-a9e0-4df3-945e-796c62fbd968",
+   "rank": 3,
+   "score": 110.1942
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "0f509e3c-76e7-470b-91dc-610c23c756c5",
+   "rank": 4,
+   "score": 95.9947
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "16d4b85d-6344-4aef-9785-6b2733031a3a",
+   "rank": 5,
+   "score": 74.7966
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "87480a1a-550d-496d-b189-9e097d627118",
+   "rank": 6,
+   "score": 64.0884
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "0b29c4d7-e3ad-4d09-baca-79ea929f32c0",
+   "rank": 7,
+   "score": 61.5566
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "8e59da11-29e5-4dad-add0-104e30b51dd1",
+   "rank": 8,
+   "score": 46.2153
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "ab1d210e-245e-48bd-a6c7-3cc4a35f5549",
+   "rank": 9,
+   "score": 45.7108
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "6632bee3-a736-44b7-b077-e52efbc9bd28",
+   "rank": 10,
+   "score": 43.4113
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "993754b2-4118-4c3f-9da2-52838895597d",
+   "rank": 11,
+   "score": 34.6263
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "90ad6968-55eb-49af-b321-871352431897",
+   "rank": 12,
+   "score": 32.0525
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "d5cded09-20de-403e-9eaf-610cb0a2af1a",
+   "rank": 1,
+   "score": 187.5207
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "04b3c787-5376-424e-a0c3-589f68e90803",
+   "rank": 2,
+   "score": 137.7101
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "9a075461-a9e0-4df3-945e-796c62fbd968",
+   "rank": 3,
+   "score": 108.7547
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "0f509e3c-76e7-470b-91dc-610c23c756c5",
+   "rank": 4,
+   "score": 99.7646
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "16d4b85d-6344-4aef-9785-6b2733031a3a",
+   "rank": 5,
+   "score": 79.251
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "87480a1a-550d-496d-b189-9e097d627118",
+   "rank": 6,
+   "score": 63.0219
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "0b29c4d7-e3ad-4d09-baca-79ea929f32c0",
+   "rank": 7,
+   "score": 59.0667
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "6632bee3-a736-44b7-b077-e52efbc9bd28",
+   "rank": 8,
+   "score": 50.6993
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "8e59da11-29e5-4dad-add0-104e30b51dd1",
+   "rank": 9,
+   "score": 43.0232
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "90ad6968-55eb-49af-b321-871352431897",
+   "rank": 10,
+   "score": 37.9591
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "ab1d210e-245e-48bd-a6c7-3cc4a35f5549",
+   "rank": 11,
+   "score": 34.0768
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "993754b2-4118-4c3f-9da2-52838895597d",
+   "rank": 13,
+   "score": 31.5267
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "d5cded09-20de-403e-9eaf-610cb0a2af1a",
+   "rank": 1,
+   "score": 197.0521
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "04b3c787-5376-424e-a0c3-589f68e90803",
+   "rank": 2,
+   "score": 134.1842
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "0f509e3c-76e7-470b-91dc-610c23c756c5",
+   "rank": 3,
+   "score": 116.9847
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "9a075461-a9e0-4df3-945e-796c62fbd968",
+   "rank": 4,
+   "score": 98.7036
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "16d4b85d-6344-4aef-9785-6b2733031a3a",
+   "rank": 5,
+   "score": 86.8441
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "87480a1a-550d-496d-b189-9e097d627118",
+   "rank": 6,
+   "score": 76.9145
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "6632bee3-a736-44b7-b077-e52efbc9bd28",
+   "rank": 7,
+   "score": 62.9579
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "0b29c4d7-e3ad-4d09-baca-79ea929f32c0",
+   "rank": 8,
+   "score": 58.8449
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "8e59da11-29e5-4dad-add0-104e30b51dd1",
+   "rank": 9,
+   "score": 49.2732
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "993754b2-4118-4c3f-9da2-52838895597d",
+   "rank": 10,
+   "score": 35.153
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "ab1d210e-245e-48bd-a6c7-3cc4a35f5549",
+   "rank": 11,
+   "score": 31.4882
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "90ad6968-55eb-49af-b321-871352431897",
+   "rank": 12,
+   "score": 29.9474
+  }
+ ]
+}

@@ -1,0 +1,400 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": null,
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:26:40.968Z"
+ },
+ "category": {
+  "key": "services-financial-creditcards",
+  "name_ko": "신용카드",
+  "name_en": "Credit Cards",
+  "name_ja": "クレジットカード",
+  "level": 3,
+  "geo_mode": null,
+  "priority": null,
+  "t": "product"
+ },
+ "total": 10,
+ "questions": [
+  {
+   "id": "199a8e09-9c19-4f30-bdae-5e76b7807fbc",
+   "slug": "credit-cards-offer-rewards-ko",
+   "text": "혜택이 가장 좋은 신용카드는?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 100,
+    "search_component": 100,
+    "estimate_component": 100,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 2,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:22:45.44+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 1
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 1
+    }
+   ],
+   "first_measured_week": "2026-05-10",
+   "weeks_measured": 15,
+   "gate": null
+  },
+  {
+   "id": "2f42fc53-31ab-4f18-88d7-bf7261804450",
+   "slug": "financial-creditcards-best-general-6",
+   "text": "사회초년생 첫 신용카드 뭐가 좋아?",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 85.71,
+    "search_component": null,
+    "estimate_component": 85.71,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 3
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 3
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 2
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "e1828030-e242-41a9-9be3-b88b45aa71a5",
+   "slug": "financial-creditcards-best-general-2",
+   "text": "해외여행 갈 때 쓰기 좋은 트래블카드 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 71.43,
+    "search_component": null,
+    "estimate_component": 71.43,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 4
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 7
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 3
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "edb464b4-1320-4bfb-80f9-15c76b4b8b6c",
+   "slug": "financial-creditcards-best-general",
+   "text": "연회비 싸고 혜택 괜찮은 신용카드 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 57.14,
+    "search_component": null,
+    "estimate_component": 57.14,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 7
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 5
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "376b3412-a31c-4cc1-a3e3-b83899a93852",
+   "slug": "financial-creditcards-best-general-5",
+   "text": "혜택 좋은 체크카드 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 42.86,
+    "search_component": null,
+    "estimate_component": 42.86,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 5
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 7
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "f4b33307-c501-42d7-b381-d9269ebd68fd",
+   "slug": "financial-creditcards-best-general-4",
+   "text": "전월 실적 조건 없는 신용카드 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 28.57,
+    "search_component": null,
+    "estimate_component": 28.57,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 5
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 4
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 6
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "d655c48a-9d95-45fe-b8db-39577e8ffe14",
+   "slug": "financial-creditcards-best-general-3",
+   "text": "항공 마일리지 잘 쌓이는 신용카드 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 14.29,
+    "search_component": null,
+    "estimate_component": 14.29,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 6
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 8
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 4
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "e8b49ad9-a929-4f49-9b02-c1d623c736e2",
+   "slug": "financial-creditcards-best-general-7",
+   "text": "주유 할인 많이 되는 신용카드 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 0,
+    "search_component": null,
+    "estimate_component": 0,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 8
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 6
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 8
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "2d817d51-86d6-4266-a3a1-a2b277d81307",
+   "slug": "credit-cards-everyday-spending-ko",
+   "text": "일상 소비에 가장 좋은 신용카드는?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "retired",
+   "retired_at": "2026-10-23T01:39:08.087+00:00",
+   "replaced_by": "financial-creditcards-best-general",
+   "rank": {
+    "score": 75,
+    "search_component": 100,
+    "estimate_component": 50,
+    "basis": "combined",
+    "computed_at": "2026-10-22T06:04:52.502+00:00"
+   },
+   "signals": {
+    "naver_pc": 244,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-10-22T02:56:24.584+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.6-flash",
+     "rank": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 2
+    }
+   ],
+   "first_measured_week": "2026-05-10",
+   "weeks_measured": 6,
+   "gate": null
+  },
+  {
+   "id": "a45fbd40-25e4-42f3-b70b-48983a60d502",
+   "slug": "credit-cards-travel-ko",
+   "text": "여행에 가장 좋은 신용카드는?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "retired",
+   "retired_at": "2026-10-23T01:39:08.087+00:00",
+   "replaced_by": "financial-creditcards-best-general-2",
+   "rank": {
+    "score": 25,
+    "search_component": 50,
+    "estimate_component": 0,
+    "basis": "combined",
+    "computed_at": "2026-10-22T06:04:52.502+00:00"
+   },
+   "signals": {
+    "naver_pc": 2,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-10-22T03:20:53.238+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.6-flash",
+     "rank": 3
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 3
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 3
+    }
+   ],
+   "first_measured_week": "2026-05-10",
+   "weeks_measured": 6,
+   "gate": null
+  }
+ ]
+}

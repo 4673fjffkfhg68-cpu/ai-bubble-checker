@@ -1,0 +1,860 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:26:13.051Z"
+ },
+ "entity": {
+  "id": "04b3c787-5376-424e-a0c3-589f68e90803",
+  "slug": "토스-포스",
+  "name": "토스 포스",
+  "type": "software",
+  "description": "대한민국의 핀테크 기업 토스(Toss)가 제공하는 POS(판매 시점 정보 관리) 솔루션으로, 매장 운영 및 결제 관리를 지원합니다.",
+  "aliases": [
+   "토스 포스",
+   "토스 POS",
+   "토스",
+   "토스포스",
+   "토스 사장님(포스)",
+   "토스 포스 예약관리",
+   "토스 포스 (Toss POS)",
+   "태블릿형 토스 포스",
+   "Toss POS",
+   "토스플레이스 토스 포스",
+   "토스 포스(Toss POS) 모바일 앱"
+  ],
+  "website": null,
+  "region_id": null,
+  "parent_entity_id": null,
+  "region": null,
+  "parent": null,
+  "categories": [
+   {
+    "key": "software-ecommerce-pos",
+    "name_ko": "POS 및 리테일 소프트웨어",
+    "name_en": "POS & Retail Software",
+    "name_ja": "POSレジ・店舗システム",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-industry",
+    "name_ko": "산업별 전문 소프트웨어",
+    "name_en": "Vertical Industry Software",
+    "name_ja": "業種別ソフトウェア",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "software-industry-booking",
+    "name_ko": "매장 예약 및 고객관리",
+    "name_en": "Booking & Customer Management",
+    "name_ja": "店舗向け予約・顧客管理システム",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-marketing",
+    "name_ko": "마케팅 및 영업 소프트웨어",
+    "name_en": "Marketing & Sales Software",
+    "name_ja": "マーケティング・営業支援ソフト",
+    "level": 2,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.3333,
+   "trials_4w": 159,
+   "mentions_4w": 53,
+   "questions": 7
+  },
+  "site": null
+ },
+ "categories": [
+  {
+   "key": "software-ecommerce-pos",
+   "name_ko": "POS 및 리테일 소프트웨어",
+   "name_en": "POS & Retail Software",
+   "name_ja": "POSレジ・店舗システム",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 2,
+   "total": 218,
+   "score": 134.1842,
+   "mentions_4w": 42,
+   "questions": 3
+  },
+  {
+   "key": "software-ecommerce",
+   "name_ko": "이커머스 및 쇼핑",
+   "name_en": "E-commerce & Shopping",
+   "name_ja": "EC・ショッピング",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 22,
+   "total": 797,
+   "score": 134.1842,
+   "mentions_4w": 42,
+   "questions": 3
+  },
+  {
+   "key": "software-industry",
+   "name_ko": "산업별 전문 소프트웨어",
+   "name_en": "Vertical Industry Software",
+   "name_ja": "業種別ソフトウェア",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 106,
+   "total": 859,
+   "score": 21.0927,
+   "mentions_4w": 8,
+   "questions": 2
+  },
+  {
+   "key": "software-industry-booking",
+   "name_ko": "매장 예약 및 고객관리",
+   "name_en": "Booking & Customer Management",
+   "name_ja": "店舗向け予約・顧客管理システム",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 150,
+   "total": 173,
+   "score": 1.5232,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "software",
+   "name_ko": "소프트웨어 및 디지털 제품",
+   "name_en": "Software & Digital Products",
+   "name_ja": "ソフトウェア・デジタルサービス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 243,
+   "total": 8352,
+   "score": 156.6309,
+   "mentions_4w": 51,
+   "questions": 6
+  },
+  {
+   "key": "software-marketing",
+   "name_ko": "마케팅 및 영업 소프트웨어",
+   "name_en": "Marketing & Sales Software",
+   "name_ja": "マーケティング・営業支援ソフト",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 535,
+   "total": 616,
+   "score": 1.354,
+   "mentions_4w": 1,
+   "questions": 1
+  }
+ ],
+ "questions": [
+  {
+   "slug": "vertical-industry-software-works-small-businesses-ko",
+   "text": "소상공인에게 가장 좋은 산업별 전문 소프트웨어는?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 0.6667,
+   "mean_rank": 3.5,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "pos-systems-retail-stores-ko",
+   "text": "매장 운영에 가장 좋은 POS 소프트웨어는?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.6538,
+   "mean_rank": 2.29,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 5.5,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 3.5,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 2.5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 2.67,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "pos-systems-restaurants-cafes-ko",
+   "text": "식당과 카페에 가장 좋은 POS 시스템은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.5385,
+   "mean_rank": 2.07,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1.33,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 7,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "pos-systems-offer-value-small-budgets-ko",
+   "text": "가성비 좋은 POS 시스템은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.4231,
+   "mean_rank": 2,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 1.5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 1.5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "industry-best-general-4",
+   "text": "자영업자가 가게 운영할 때 많이 쓰는 앱 뭐 있어?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.2692,
+   "mean_rank": 6.86,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 5.33,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 17,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 3.5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 8,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "marketing-sales-software-small-businesses-ko",
+   "text": "소상공인에게 가장 좋은 마케팅이나 영업 소프트웨어는?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0385,
+   "mean_rank": 3,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "industry-best-general-2",
+   "text": "미용실 예약과 고객 관리 프로그램 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0385,
+   "mean_rank": 3,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [
+  {
+   "id": "d5cded09-20de-403e-9eaf-610cb0a2af1a",
+   "slug": "페이히어",
+   "name": "페이히어",
+   "answers": 27,
+   "questions": 4,
+   "surfaces": 7
+  },
+  {
+   "id": "9a075461-a9e0-4df3-945e-796c62fbd968",
+   "slug": "오케이포스",
+   "name": "오케이포스",
+   "answers": 22,
+   "questions": 3,
+   "surfaces": 7
+  },
+  {
+   "id": "6632bee3-a736-44b7-b077-e52efbc9bd28",
+   "slug": "shopify-pos",
+   "name": "Shopify POS",
+   "answers": 10,
+   "questions": 3,
+   "surfaces": 5
+  },
+  {
+   "id": "0f509e3c-76e7-470b-91dc-610c23c756c5",
+   "slug": "토스플레이스",
+   "name": "토스플레이스",
+   "answers": 9,
+   "questions": 4,
+   "surfaces": 5
+  },
+  {
+   "id": "0b29c4d7-e3ad-4d09-baca-79ea929f32c0",
+   "slug": "square-point-of-sale",
+   "name": "Square Point of Sale",
+   "answers": 8,
+   "questions": 4,
+   "surfaces": 4
+  },
+  {
+   "id": "230e64ce-3cfe-4587-8a98-d4ef1c891cae",
+   "slug": "배민포스-baemin-pos",
+   "name": "배민포스 (Baemin POS)",
+   "answers": 7,
+   "questions": 4,
+   "surfaces": 4
+  },
+  {
+   "id": "e8e5701d-ce3d-46ad-a430-434755d4037a",
+   "slug": "나이스포스",
+   "name": "나이스포스",
+   "answers": 7,
+   "questions": 3,
+   "surfaces": 4
+  },
+  {
+   "id": "e570b2ef-fd35-46e5-b2ee-36e634e1f3f3",
+   "slug": "naver-스마트플레이스",
+   "name": "Naver 스마트플레이스",
+   "answers": 7,
+   "questions": 2,
+   "surfaces": 4
+  },
+  {
+   "id": "41d72a05-f10c-4732-b1ad-e3d8b22ad341",
+   "slug": "캐시노트",
+   "name": "캐시노트",
+   "answers": 7,
+   "questions": 1,
+   "surfaces": 4
+  },
+  {
+   "id": "58a59d28-f259-4a3c-b5fd-5f1217b71106",
+   "slug": "포스뱅크",
+   "name": "포스뱅크",
+   "answers": 6,
+   "questions": 3,
+   "surfaces": 4
+  }
+ ],
+ "sources": [
+  {
+   "domain": "shopify.com",
+   "type": "other",
+   "answers": 17,
+   "questions": 4,
+   "surfaces": 7
+  },
+  {
+   "domain": "tossplace.com",
+   "type": "other",
+   "answers": 17,
+   "questions": 4,
+   "surfaces": 4
+  },
+  {
+   "domain": "payhere.in",
+   "type": "other",
+   "answers": 13,
+   "questions": 3,
+   "surfaces": 4
+  },
+  {
+   "domain": "blog.naver.com",
+   "type": "portal",
+   "answers": 12,
+   "questions": 4,
+   "surfaces": 4
+  },
+  {
+   "domain": "ishopcare.co.kr",
+   "type": "other",
+   "answers": 11,
+   "questions": 3,
+   "surfaces": 3
+  },
+  {
+   "domain": "guide.tossplace.com",
+   "type": "other",
+   "answers": 6,
+   "questions": 3,
+   "surfaces": 1
+  },
+  {
+   "domain": "reddit.com",
+   "type": "community",
+   "answers": 6,
+   "questions": 4,
+   "surfaces": 1
+  },
+  {
+   "domain": "youtube.com",
+   "type": "social",
+   "answers": 6,
+   "questions": 3,
+   "surfaces": 2
+  },
+  {
+   "domain": "global.it-trend.jp",
+   "type": "other",
+   "answers": 5,
+   "questions": 3,
+   "surfaces": 4
+  },
+  {
+   "domain": "cafe.naver.com",
+   "type": "community",
+   "answers": 4,
+   "questions": 3,
+   "surfaces": 1
+  }
+ ],
+ "regions": [],
+ "trend": [
+  {
+   "category": {
+    "key": "software-ecommerce-pos",
+    "name_ko": "POS 및 리테일 소프트웨어",
+    "name_en": "POS & Retail Software",
+    "name_ja": "POSレジ・店舗システム",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 2,
+     "total": 268
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 2,
+     "total": 203
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 2,
+     "total": 205
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 2,
+     "total": 218
+    }
+   ]
+  },
+  {
+   "category": {
+    "key": "software-industry-booking",
+    "name_ko": "매장 예약 및 고객관리",
+    "name_en": "Booking & Customer Management",
+    "name_ja": "店舗向け予約・顧客管理システム",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 59,
+     "total": 203
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 79,
+     "total": 167
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 105,
+     "total": 167
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 150,
+     "total": 173
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  {
+   "id": "a0aba8c1-56bf-4bb3-9eff-51318b0c1ac3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14645,
+    "openrouter": 2929
+   }
+  }
+ ],
+ "partial": []
+}

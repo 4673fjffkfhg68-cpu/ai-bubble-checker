@@ -1,0 +1,1244 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:27:36.938Z"
+ },
+ "entity": {
+  "id": "29ee5ff4-41fd-46ca-9eb0-12f4c92c5a68",
+  "slug": "스마트스토어",
+  "name": "스마트스토어",
+  "type": "e-commerce platform",
+  "description": "네이버가 2014년에 출시한 개인 및 소상공인을 위한 온라인 쇼핑몰 구축 및 운영 플랫폼입니다.",
+  "aliases": [
+   "네이버 (스마트스토어)",
+   "스마트스토어",
+   "스마트스마트",
+   "네이버 스마트스토어",
+   "네이버 스마트 스토어",
+   "Naver Smart Store",
+   "스마트스토어 (네이버)",
+   "네이버스마트스토어",
+   "Naver Smartstore"
+  ],
+  "website": null,
+  "region_id": null,
+  "parent_entity_id": null,
+  "region": null,
+  "parent": null,
+  "categories": [
+   {
+    "key": "software-ecommerce-platforms",
+    "name_ko": "이커머스 플랫폼",
+    "name_en": "E-commerce Platforms",
+    "name_ja": "ネットショップ作成・ECプラットフォーム",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-ecommerce",
+    "name_ko": "이커머스 및 쇼핑",
+    "name_en": "E-commerce & Shopping",
+    "name_ja": "EC・ショッピング",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "software-ecommerce-shopping",
+    "name_ko": "쇼핑 앱 및 오픈마켓",
+    "name_en": "Shopping Apps & Marketplaces",
+    "name_ja": "通販サイト・ショッピングアプリ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-events-catering",
+    "name_ko": "케이터링 업체",
+    "name_en": "Catering Services",
+    "name_ja": "ケータリング",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-events-florists",
+    "name_ko": "꽃집",
+    "name_en": "Florists",
+    "name_ja": "花屋・フラワーギフト",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-industry",
+    "name_ko": "산업별 전문 소프트웨어",
+    "name_en": "Vertical Industry Software",
+    "name_ja": "業種別ソフトウェア",
+    "level": 2,
+    "geo_mode": null
+   },
+   {
+    "key": "products-home-decor",
+    "name_ko": "홈 데코 및 인테리어 소품",
+    "name_en": "Home Décor",
+    "name_ja": "インテリア雑貨・ホームデコ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-marketing-ads",
+    "name_ko": "디지털 광고 플랫폼",
+    "name_en": "Digital Advertising Platforms",
+    "name_ja": "Web広告・広告プラットフォーム",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-home-security",
+    "name_ko": "홈시큐리티 업체",
+    "name_en": "Home Security Providers",
+    "name_ja": "ホームセキュリティ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-marketing-messaging",
+    "name_ko": "문자 및 알림톡 발송",
+    "name_en": "SMS & Messaging Services",
+    "name_ja": "SMS・メッセージ配信サービス",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-baby-dolls",
+    "name_ko": "인형 및 피규어",
+    "name_en": "Dolls & Action Figures",
+    "name_ja": "人形・ぬいぐるみ・フィギュア",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-food-tea",
+    "name_ko": "차(티)",
+    "name_en": "Tea",
+    "name_ja": "お茶・紅茶",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-industry-booking",
+    "name_ko": "매장 예약 및 고객관리",
+    "name_en": "Booking & Customer Management",
+    "name_ja": "店舗向け予約・顧客管理システム",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-financial-payments",
+    "name_ko": "결제 서비스",
+    "name_en": "Payment Services",
+    "name_ja": "決済サービス",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "products-pets-toys",
+    "name_ko": "반려동물 장난감",
+    "name_en": "Pet Toys",
+    "name_ja": "ペット用おもちゃ",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "software-ai-automation",
+    "name_ko": "자동화 도구",
+    "name_en": "Automation Tools",
+    "name_ja": "業務自動化ツール",
+    "level": 3,
+    "geo_mode": null
+   },
+   {
+    "key": "services-logistics",
+    "name_ko": "이사 및 물류 서비스",
+    "name_en": "Moving & Logistics Services",
+    "name_ja": "引越し・物流",
+    "level": 2,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.2245,
+   "trials_4w": 588,
+   "mentions_4w": 132,
+   "questions": 30
+  },
+  "site": null
+ },
+ "categories": [
+  {
+   "key": "software-ecommerce-platforms",
+   "name_ko": "이커머스 플랫폼",
+   "name_en": "E-commerce Platforms",
+   "name_ja": "ネットショップ作成・ECプラットフォーム",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 1,
+   "total": 102,
+   "score": 316.263,
+   "mentions_4w": 88,
+   "questions": 4
+  },
+  {
+   "key": "software-ecommerce",
+   "name_ko": "이커머스 및 쇼핑",
+   "name_en": "E-commerce & Shopping",
+   "name_ja": "EC・ショッピング",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 4,
+   "total": 797,
+   "score": 351.3338,
+   "mentions_4w": 106,
+   "questions": 9
+  },
+  {
+   "key": "software",
+   "name_ko": "소프트웨어 및 디지털 제품",
+   "name_en": "Software & Digital Products",
+   "name_ja": "ソフトウェア・デジタルサービス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 43,
+   "total": 8352,
+   "score": 359.5831,
+   "mentions_4w": 110,
+   "questions": 13
+  },
+  {
+   "key": "software-ecommerce-shopping",
+   "name_ko": "쇼핑 앱 및 오픈마켓",
+   "name_en": "Shopping Apps & Marketplaces",
+   "name_ja": "通販サイト・ショッピングアプリ",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 73,
+   "total": 198,
+   "score": 7.8694,
+   "mentions_4w": 5,
+   "questions": 3
+  },
+  {
+   "key": "services-financial-payments",
+   "name_ko": "결제 서비스",
+   "name_en": "Payment Services",
+   "name_ja": "決済サービス",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 94,
+   "total": 96,
+   "score": 1.1513,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "services-events-catering",
+   "name_ko": "케이터링 업체",
+   "name_en": "Catering Services",
+   "name_ja": "ケータリング",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 96,
+   "total": 293,
+   "score": 5.5018,
+   "mentions_4w": 2,
+   "questions": 2
+  },
+  {
+   "key": "software-marketing-messaging",
+   "name_ko": "문자 및 알림톡 발송",
+   "name_en": "SMS & Messaging Services",
+   "name_ja": "SMS・メッセージ配信サービス",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 110,
+   "total": 110,
+   "score": 1.1022,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "software-marketing-ads",
+   "name_ko": "디지털 광고 플랫폼",
+   "name_en": "Digital Advertising Platforms",
+   "name_ja": "Web広告・広告プラットフォーム",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 120,
+   "total": 155,
+   "score": 2.1018,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "software-industry-booking",
+   "name_ko": "매장 예약 및 고객관리",
+   "name_en": "Booking & Customer Management",
+   "name_ja": "店舗向け予約・顧客管理システム",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 137,
+   "total": 173,
+   "score": 2.2495,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "services-events-florists",
+   "name_ko": "꽃집",
+   "name_en": "Florists",
+   "name_ja": "花屋・フラワーギフト",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 289,
+   "total": 379,
+   "score": 2.1679,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "software-industry",
+   "name_ko": "산업별 전문 소프트웨어",
+   "name_en": "Vertical Industry Software",
+   "name_ja": "業種別ソフトウェア",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 331,
+   "total": 859,
+   "score": 5.0453,
+   "mentions_4w": 2,
+   "questions": 2
+  },
+  {
+   "key": "software-marketing",
+   "name_ko": "마케팅 및 영업 소프트웨어",
+   "name_en": "Marketing & Sales Software",
+   "name_ja": "マーケティング・営業支援ソフト",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 375,
+   "total": 616,
+   "score": 3.204,
+   "mentions_4w": 2,
+   "questions": 2
+  },
+  {
+   "key": "services-events",
+   "name_ko": "웨딩 및 이벤트 서비스",
+   "name_en": "Wedding & Event Services",
+   "name_ja": "ウェディング・イベント",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 428,
+   "total": 1860,
+   "score": 7.6697,
+   "mentions_4w": 3,
+   "questions": 3
+  },
+  {
+   "key": "services-financial",
+   "name_ko": "금융 서비스",
+   "name_en": "Financial Services",
+   "name_ja": "金融サービス",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 620,
+   "total": 650,
+   "score": 1.1513,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "products-baby-dolls",
+   "name_ko": "인형 및 피규어",
+   "name_en": "Dolls & Action Figures",
+   "name_ja": "人形・ぬいぐるみ・フィギュア",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 633,
+   "total": 870,
+   "score": 1.8148,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "products-baby",
+   "name_ko": "베이비 및 키즈",
+   "name_en": "Baby & Kids",
+   "name_ja": "ベビー・キッズ",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 4248,
+   "total": 5491,
+   "score": 1.8148,
+   "mentions_4w": 1,
+   "questions": 1
+  },
+  {
+   "key": "services",
+   "name_ko": "서비스",
+   "name_en": "Services",
+   "name_ja": "サービス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 6047,
+   "total": 28356,
+   "score": 8.821,
+   "mentions_4w": 4,
+   "questions": 4
+  },
+  {
+   "key": "products",
+   "name_ko": "제품",
+   "name_en": "Products",
+   "name_ja": "製品",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 40071,
+   "total": 51570,
+   "score": 1.8148,
+   "mentions_4w": 1,
+   "questions": 1
+  }
+ ],
+ "questions": [
+  {
+   "slug": "e-commerce-platforms-online-stores-ko",
+   "text": "온라인 쇼핑몰에 가장 좋은 이커머스 플랫폼은?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 1,
+   "mean_rank": 4.67,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 8,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 5,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "ecommerce-platforms-best-general",
+   "text": "처음 온라인 판매할 때 입점하기 좋은 오픈마켓은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.9615,
+   "mean_rank": 1.12,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.75,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "e-commerce-platforms-easiest-beginners-launching-first-store-ko",
+   "text": "초보자가 온라인 스토어 열기 가장 좋은 이커머스 플랫폼은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.9615,
+   "mean_rank": 1.32,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2.5,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.5,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "e-commerce-platforms-budget-friendly-run-store-ko",
+   "text": "적은 비용으로 운영하기 좋은 이커머스 플랫폼은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.8462,
+   "mean_rank": 1.27,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "tools-running-online-business-ko",
+   "text": "온라인 사업 운영에 가장 좋은 도구는?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 0.6667,
+   "mean_rank": 1.5,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "e-commerce-platforms-ko",
+   "text": "온라인 쇼핑몰을 만들기에 가장 좋은 이커머스 플랫폼은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.6154,
+   "mean_rank": 3.63,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 6.5,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 5.5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2.5,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "ecommerce-best-general-4",
+   "text": "쇼핑몰 운영할 때 필요한 프로그램 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.4231,
+   "mean_rank": 6,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 4.5,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 10,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 7,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "logistics-providers-small-online-businesses-ko",
+   "text": "온라인 쇼핑몰 운영자에게 가장 좋은 물류 업체는?",
+   "status": "retired",
+   "from_week": "2026-10-04",
+   "to_week": "2026-10-25",
+   "inclusion_rate_4w": 0.375,
+   "mean_rank": 8.33,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.6-flash",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 9,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 7,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 9,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "vertical-industry-software-works-small-businesses-ko",
+   "text": "소상공인에게 가장 좋은 산업별 전문 소프트웨어는?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 0.3333,
+   "mean_rank": 5,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 5,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "automation-tools-small-businesses-ko",
+   "text": "소상공인에게 가장 좋은 자동화 도구는?",
+   "status": "retired",
+   "from_week": "2026-09-06",
+   "to_week": "2026-09-27",
+   "inclusion_rate_4w": 0.3333,
+   "mean_rank": 10,
+   "models": [
+    {
+     "model_id": "anthropic/claude-sonnet-5",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 10,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.7-flash",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-5.6-luna",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [
+  {
+   "id": "bf96402c-cbc0-49fe-8046-cbb3e2024129",
+   "slug": "cafe24",
+   "name": "Cafe24",
+   "answers": 70,
+   "questions": 6,
+   "surfaces": 7
+  },
+  {
+   "id": "a312e8a9-4880-4b92-a68d-1a26cd068ac4",
+   "slug": "쿠팡",
+   "name": "쿠팡",
+   "answers": 48,
+   "questions": 9,
+   "surfaces": 8
+  },
+  {
+   "id": "2d626e8d-1a7d-4a44-9542-db90f373b2f0",
+   "slug": "shopify-2",
+   "name": "Shopify",
+   "answers": 48,
+   "questions": 4,
+   "surfaces": 7
+  },
+  {
+   "id": "f54cc26f-1c5c-4cfb-b5c8-ef8e0997e847",
+   "slug": "아임웹",
+   "name": "아임웹",
+   "answers": 47,
+   "questions": 6,
+   "surfaces": 7
+  },
+  {
+   "id": "99b221f6-42a0-4aa3-b2d4-a1790c4128ff",
+   "slug": "11번가",
+   "name": "11번가",
+   "answers": 31,
+   "questions": 6,
+   "surfaces": 8
+  },
+  {
+   "id": "7de75a06-cba1-47db-b1f6-43252ead402a",
+   "slug": "g마켓",
+   "name": "G마켓",
+   "answers": 28,
+   "questions": 5,
+   "surfaces": 8
+  },
+  {
+   "id": "f32c5b88-207c-4b15-8495-a5c8a9cbbfde",
+   "slug": "옥션",
+   "name": "옥션",
+   "answers": 19,
+   "questions": 2,
+   "surfaces": 7
+  },
+  {
+   "id": "6a0c52e5-ea39-4827-8b5d-0fc66c5e0b54",
+   "slug": "고도몰",
+   "name": "고도몰",
+   "answers": 14,
+   "questions": 4,
+   "surfaces": 5
+  },
+  {
+   "id": "bfa5b8f2-81d7-467b-b6e8-e5b627fe6c48",
+   "slug": "사방넷",
+   "name": "사방넷",
+   "answers": 13,
+   "questions": 3,
+   "surfaces": 6
+  },
+  {
+   "id": "dcd6d76d-d6ed-4579-b071-0c638b437f60",
+   "slug": "woocommerce-2",
+   "name": "WooCommerce",
+   "answers": 12,
+   "questions": 2,
+   "surfaces": 6
+  }
+ ],
+ "sources": [
+  {
+   "domain": "blog.naver.com",
+   "type": "portal",
+   "answers": 37,
+   "questions": 12,
+   "surfaces": 4
+  },
+  {
+   "domain": "shopify.com",
+   "type": "other",
+   "answers": 29,
+   "questions": 5,
+   "surfaces": 7
+  },
+  {
+   "domain": "help.sell.smartstore.naver.com",
+   "type": "shopping",
+   "answers": 13,
+   "questions": 4,
+   "surfaces": 1
+  },
+  {
+   "domain": "imweb.me",
+   "type": "other",
+   "answers": 13,
+   "questions": 4,
+   "surfaces": 4
+  },
+  {
+   "domain": "marketpilot.it",
+   "type": "other",
+   "answers": 13,
+   "questions": 3,
+   "surfaces": 4
+  },
+  {
+   "domain": "sellingbooster.io",
+   "type": "other",
+   "answers": 13,
+   "questions": 3,
+   "surfaces": 6
+  },
+  {
+   "domain": "youtube.com",
+   "type": "social",
+   "answers": 11,
+   "questions": 6,
+   "surfaces": 3
+  },
+  {
+   "domain": "allra.co.kr",
+   "type": "other",
+   "answers": 10,
+   "questions": 5,
+   "surfaces": 3
+  },
+  {
+   "domain": "m.blog.naver.com",
+   "type": "portal",
+   "answers": 10,
+   "questions": 7,
+   "surfaces": 2
+  },
+  {
+   "domain": "cafe24.com",
+   "type": "other",
+   "answers": 9,
+   "questions": 3,
+   "surfaces": 3
+  }
+ ],
+ "regions": [],
+ "trend": [
+  {
+   "category": {
+    "key": "software-ecommerce-platforms",
+    "name_ko": "이커머스 플랫폼",
+    "name_en": "E-commerce Platforms",
+    "name_ja": "ネットショップ作成・ECプラットフォーム",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 1,
+     "total": 123
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 1,
+     "total": 93
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 1,
+     "total": 91
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 1,
+     "total": 102
+    }
+   ]
+  },
+  {
+   "category": {
+    "key": "software-ecommerce-shopping",
+    "name_ko": "쇼핑 앱 및 오픈마켓",
+    "name_en": "Shopping Apps & Marketplaces",
+    "name_ja": "通販サイト・ショッピングアプリ",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 80,
+     "total": 298
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 82,
+     "total": 213
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 68,
+     "total": 206
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 73,
+     "total": 198
+    }
+   ]
+  },
+  {
+   "category": {
+    "key": "services-financial-payments",
+    "name_ko": "결제 서비스",
+    "name_en": "Payment Services",
+    "name_ja": "決済サービス",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 90,
+     "total": 94
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 94,
+     "total": 95
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 94,
+     "total": 96
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  {
+   "id": "a0aba8c1-56bf-4bb3-9eff-51318b0c1ac3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14645,
+    "openrouter": 2929
+   }
+  }
+ ],
+ "partial": []
+}

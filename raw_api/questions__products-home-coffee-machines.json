@@ -1,0 +1,435 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": null,
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:25:38.237Z"
+ },
+ "category": {
+  "key": "products-home-coffee-machines",
+  "name_ko": "커피머신",
+  "name_en": "Coffee & Espresso Machines",
+  "name_ja": "コーヒーメーカー・エスプレッソマシン",
+  "level": 3,
+  "geo_mode": null,
+  "priority": null,
+  "t": "product"
+ },
+ "total": 10,
+ "questions": [
+  {
+   "id": "1db4aaea-b3c0-41ed-b21a-a6afaa9f0d12",
+   "slug": "home-coffee-machines-best-fully-automatic",
+   "text": "관리 쉬운 전자동 커피머신 추천해 줘",
+   "intent": "best",
+   "topic": "fully-automatic",
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 92.85,
+    "search_component": 100,
+    "estimate_component": 85.71,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 102,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:22:45.44+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 3
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 3
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "2c4355ec-a01b-40fd-9599-9026e6fb9f16",
+   "slug": "budget-coffee-machines-ko",
+   "text": "가성비 좋은 커피머신은?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 89.29,
+    "search_component": 78.57,
+    "estimate_component": 100,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 28,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:23:46.645+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 1
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 1
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 12,
+   "gate": null
+  },
+  {
+   "id": "60895467-d6a0-43eb-bf35-39f27ef75a31",
+   "slug": "coffee-machines-overall-ko",
+   "text": "가장 좋은 커피머신은?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 64.29,
+    "search_component": 57.14,
+    "estimate_component": 71.43,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 15,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:25:56.877+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 7
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 4
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 2
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 12,
+   "gate": null
+  },
+  {
+   "id": "746922fc-47fb-4b88-b0d2-3ebdc247e6d5",
+   "slug": "espresso-machines-home-baristas-ko",
+   "text": "홈바리스타에게 좋은 에스프레소 머신은?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 39.28,
+    "search_component": 78.57,
+    "estimate_component": 0,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 28,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:27:02.136+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 8
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 6
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 8
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 12,
+   "gate": null
+  },
+  {
+   "id": "0ae84d15-b7d5-40f8-ac02-cb009baf0352",
+   "slug": "home-coffee-machines-best-drip-filter",
+   "text": "드립 커피머신 괜찮은 거 추천해 줘",
+   "intent": "best",
+   "topic": "drip-filter",
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 35.72,
+    "search_component": 42.86,
+    "estimate_component": 28.57,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 9,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:21:40.987+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 4
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 8
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 5
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "de313564-31b7-4bac-ab0c-e546650d32fc",
+   "slug": "home-coffee-machines-transactional-capsule",
+   "text": "캡슐값 부담 적은 캡슐 커피머신 추천해 줘",
+   "intent": "transactional",
+   "topic": "capsule",
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 28.58,
+    "search_component": 14.29,
+    "estimate_component": 42.86,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:33:37.647+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 5
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 5
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 4
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "0970729f-dd5a-4263-b7c8-a8dba34cb7af",
+   "slug": "home-coffee-machines-best-semi-automatic",
+   "text": "입문용 반자동 에스프레소 머신 추천해 줘",
+   "intent": "best",
+   "topic": "semi-automatic",
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 28.57,
+    "search_component": 0,
+    "estimate_component": 57.14,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:21:40.987+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 3
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 7
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "17968ce1-6c2c-4d5d-ba97-5b60ec1b56a3",
+   "slug": "home-coffee-machines-best-office-use",
+   "text": "사무실용 커피머신 추천해 줘",
+   "intent": "best",
+   "topic": "office-use",
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 21.43,
+    "search_component": 28.57,
+    "estimate_component": 14.29,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 1,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:22:45.439+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "rank": 6
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 7
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 6
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "a24faad5-5a0a-4723-9810-00781f7ba64b",
+   "slug": "home-coffee-machines-transactional-fully-automatic",
+   "text": "우유 거품 자동으로 되는 가성비 전자동 커피머신 추천해 줘",
+   "intent": "transactional",
+   "topic": "fully-automatic",
+   "region_id": null,
+   "status": "retired",
+   "retired_at": "2026-10-27T05:23:48.924+00:00",
+   "replaced_by": null,
+   "rank": {
+    "score": 49.31,
+    "search_component": 87.5,
+    "estimate_component": 11.11,
+    "basis": "combined",
+    "computed_at": "2026-10-22T06:04:52.502+00:00"
+   },
+   "signals": {
+    "naver_pc": 61,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-10-22T04:43:56.67+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.6-flash",
+     "rank": 9
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 10
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 1,
+   "gate": null
+  },
+  {
+   "id": "ecba2a79-8126-4753-b15c-60eeac7c928d",
+   "slug": "home-coffee-machines-best-capsule",
+   "text": "원룸에서 쓰기 좋은 소형 캡슐 커피머신 추천해 줘",
+   "intent": "best",
+   "topic": "capsule",
+   "region_id": null,
+   "status": "retired",
+   "retired_at": "2026-10-27T05:23:48.924+00:00",
+   "replaced_by": null,
+   "rank": {
+    "score": 29.17,
+    "search_component": 25,
+    "estimate_component": 33.33,
+    "basis": "combined",
+    "computed_at": "2026-10-22T06:04:52.502+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-10-22T04:43:56.672+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "google/gemini-3.6-flash",
+     "rank": 2
+    },
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 7
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 8
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 1,
+   "gate": null
+  }
+ ]
+}

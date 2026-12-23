@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://4673fjffkfhg68-cpu.github.io/ai-bubble-checker/sitemap.xml

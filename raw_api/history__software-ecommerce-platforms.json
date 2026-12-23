@@ -1,0 +1,372 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:27:35.015Z"
+ },
+ "category": {
+  "key": "software-ecommerce-platforms",
+  "name_ko": "이커머스 플랫폼",
+  "name_en": "E-commerce Platforms",
+  "name_ja": "ネットショップ作成・ECプラットフォーム",
+  "level": 3,
+  "geo_mode": null
+ },
+ "weeks": [
+  {
+   "week_start": "2026-11-29",
+   "methodology_version": "4.3"
+  },
+  {
+   "week_start": "2026-12-06",
+   "methodology_version": "7.0"
+  },
+  {
+   "week_start": "2026-12-13",
+   "methodology_version": "7.1"
+  },
+  {
+   "week_start": "2026-12-20",
+   "methodology_version": "7.2"
+  }
+ ],
+ "entities": [
+  {
+   "id": "29ee5ff4-41fd-46ca-9eb0-12f4c92c5a68",
+   "slug": "스마트스토어",
+   "name": "스마트스토어",
+   "current_rank": 1
+  },
+  {
+   "id": "bf96402c-cbc0-49fe-8046-cbb3e2024129",
+   "slug": "cafe24",
+   "name": "Cafe24",
+   "current_rank": 2
+  },
+  {
+   "id": "2d626e8d-1a7d-4a44-9542-db90f373b2f0",
+   "slug": "shopify-2",
+   "name": "Shopify",
+   "current_rank": 3
+  },
+  {
+   "id": "f54cc26f-1c5c-4cfb-b5c8-ef8e0997e847",
+   "slug": "아임웹",
+   "name": "아임웹",
+   "current_rank": 4
+  },
+  {
+   "id": "a312e8a9-4880-4b92-a68d-1a26cd068ac4",
+   "slug": "쿠팡",
+   "name": "쿠팡",
+   "current_rank": 5
+  },
+  {
+   "id": "4c72d770-fee9-4a37-a9b9-0354cce22e9a",
+   "slug": "네이버-라이브-쇼핑",
+   "name": "네이버 라이브 쇼핑",
+   "current_rank": 6
+  },
+  {
+   "id": "6391f384-c6df-43ca-bf32-0e8e7866bee0",
+   "slug": "카카오-쇼핑라이브",
+   "name": "카카오 쇼핑라이브",
+   "current_rank": 7
+  },
+  {
+   "id": "dcd6d76d-d6ed-4579-b071-0c638b437f60",
+   "slug": "woocommerce-2",
+   "name": "WooCommerce",
+   "current_rank": 8
+  },
+  {
+   "id": "4ff01c69-5c0a-44ec-b794-dc036ce800d5",
+   "slug": "쇼피",
+   "name": "쇼피",
+   "current_rank": 9
+  },
+  {
+   "id": "69d70c4c-41af-4c6b-8b31-489e4590b95c",
+   "slug": "ebay-2",
+   "name": "eBay",
+   "current_rank": 10
+  },
+  {
+   "id": "be77b7f5-d071-4945-8acf-026e9b1de534",
+   "slug": "쿠팡-라이브",
+   "name": "쿠팡 라이브",
+   "current_rank": 14
+  }
+ ],
+ "points": [
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "29ee5ff4-41fd-46ca-9eb0-12f4c92c5a68",
+   "rank": 1,
+   "score": 313.6662
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "bf96402c-cbc0-49fe-8046-cbb3e2024129",
+   "rank": 2,
+   "score": 248.6225
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "2d626e8d-1a7d-4a44-9542-db90f373b2f0",
+   "rank": 3,
+   "score": 225.1625
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "f54cc26f-1c5c-4cfb-b5c8-ef8e0997e847",
+   "rank": 4,
+   "score": 151.5161
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "a312e8a9-4880-4b92-a68d-1a26cd068ac4",
+   "rank": 5,
+   "score": 96.6374
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "4c72d770-fee9-4a37-a9b9-0354cce22e9a",
+   "rank": 6,
+   "score": 84.25
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "dcd6d76d-d6ed-4579-b071-0c638b437f60",
+   "rank": 7,
+   "score": 56.1251
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "4ff01c69-5c0a-44ec-b794-dc036ce800d5",
+   "rank": 8,
+   "score": 55.1688
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "6391f384-c6df-43ca-bf32-0e8e7866bee0",
+   "rank": 9,
+   "score": 49.5163
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "be77b7f5-d071-4945-8acf-026e9b1de534",
+   "rank": 10,
+   "score": 47.6507
+  },
+  {
+   "week_start": "2026-11-29",
+   "entity_id": "69d70c4c-41af-4c6b-8b31-489e4590b95c",
+   "rank": 11,
+   "score": 47.0287
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "29ee5ff4-41fd-46ca-9eb0-12f4c92c5a68",
+   "rank": 1,
+   "score": 321.0887
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "bf96402c-cbc0-49fe-8046-cbb3e2024129",
+   "rank": 2,
+   "score": 250.555
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "2d626e8d-1a7d-4a44-9542-db90f373b2f0",
+   "rank": 3,
+   "score": 220.2289
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "f54cc26f-1c5c-4cfb-b5c8-ef8e0997e847",
+   "rank": 4,
+   "score": 145.9277
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "a312e8a9-4880-4b92-a68d-1a26cd068ac4",
+   "rank": 5,
+   "score": 93.4321
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "4c72d770-fee9-4a37-a9b9-0354cce22e9a",
+   "rank": 6,
+   "score": 82.75
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "4ff01c69-5c0a-44ec-b794-dc036ce800d5",
+   "rank": 7,
+   "score": 55.173
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "6391f384-c6df-43ca-bf32-0e8e7866bee0",
+   "rank": 8,
+   "score": 53.1631
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "69d70c4c-41af-4c6b-8b31-489e4590b95c",
+   "rank": 9,
+   "score": 50.7649
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "be77b7f5-d071-4945-8acf-026e9b1de534",
+   "rank": 10,
+   "score": 44.9855
+  },
+  {
+   "week_start": "2026-12-06",
+   "entity_id": "dcd6d76d-d6ed-4579-b071-0c638b437f60",
+   "rank": 11,
+   "score": 44.1286
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "29ee5ff4-41fd-46ca-9eb0-12f4c92c5a68",
+   "rank": 1,
+   "score": 314.9548
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "bf96402c-cbc0-49fe-8046-cbb3e2024129",
+   "rank": 2,
+   "score": 245.0664
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "2d626e8d-1a7d-4a44-9542-db90f373b2f0",
+   "rank": 3,
+   "score": 212.0125
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "f54cc26f-1c5c-4cfb-b5c8-ef8e0997e847",
+   "rank": 4,
+   "score": 141.2389
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "a312e8a9-4880-4b92-a68d-1a26cd068ac4",
+   "rank": 5,
+   "score": 90.2303
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "4c72d770-fee9-4a37-a9b9-0354cce22e9a",
+   "rank": 6,
+   "score": 88.5
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "4ff01c69-5c0a-44ec-b794-dc036ce800d5",
+   "rank": 7,
+   "score": 56.9727
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "6391f384-c6df-43ca-bf32-0e8e7866bee0",
+   "rank": 8,
+   "score": 56.8344
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "69d70c4c-41af-4c6b-8b31-489e4590b95c",
+   "rank": 9,
+   "score": 54.7222
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "dcd6d76d-d6ed-4579-b071-0c638b437f60",
+   "rank": 10,
+   "score": 50.2667
+  },
+  {
+   "week_start": "2026-12-13",
+   "entity_id": "be77b7f5-d071-4945-8acf-026e9b1de534",
+   "rank": 13,
+   "score": 48.037
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "29ee5ff4-41fd-46ca-9eb0-12f4c92c5a68",
+   "rank": 1,
+   "score": 316.263
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "bf96402c-cbc0-49fe-8046-cbb3e2024129",
+   "rank": 2,
+   "score": 244.6658
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "2d626e8d-1a7d-4a44-9542-db90f373b2f0",
+   "rank": 3,
+   "score": 212.2035
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "f54cc26f-1c5c-4cfb-b5c8-ef8e0997e847",
+   "rank": 4,
+   "score": 146.8315
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "a312e8a9-4880-4b92-a68d-1a26cd068ac4",
+   "rank": 5,
+   "score": 98.174
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "4c72d770-fee9-4a37-a9b9-0354cce22e9a",
+   "rank": 6,
+   "score": 94.25
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "6391f384-c6df-43ca-bf32-0e8e7866bee0",
+   "rank": 7,
+   "score": 62.2644
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "dcd6d76d-d6ed-4579-b071-0c638b437f60",
+   "rank": 8,
+   "score": 59.5571
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "4ff01c69-5c0a-44ec-b794-dc036ce800d5",
+   "rank": 9,
+   "score": 55.6302
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "69d70c4c-41af-4c6b-8b31-489e4590b95c",
+   "rank": 10,
+   "score": 54.9266
+  },
+  {
+   "week_start": "2026-12-20",
+   "entity_id": "be77b7f5-d071-4945-8acf-026e9b1de534",
+   "rank": 14,
+   "score": 48.1876
+  }
+ ]
+}

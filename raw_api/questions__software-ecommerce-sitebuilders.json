@@ -1,0 +1,200 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": null,
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:27:40.785Z"
+ },
+ "category": {
+  "key": "software-ecommerce-sitebuilders",
+  "name_ko": "웹사이트 빌더",
+  "name_en": "Website Builders",
+  "name_ja": "ホームページ作成ツール",
+  "level": 3,
+  "geo_mode": null,
+  "priority": null,
+  "t": "product"
+ },
+ "total": 5,
+ "questions": [
+  {
+   "id": "bdf1c2ee-0e28-4412-ab9e-80f04671513e",
+   "slug": "website-builders-offer-value-money-ko",
+   "text": "가성비 좋은 웹사이트 빌더는?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 75,
+    "search_component": 100,
+    "estimate_component": 50,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:32:29.914+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 2
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 3
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 12,
+   "gate": null
+  },
+  {
+   "id": "249d563e-01fe-4ff4-9fcc-8b3b93d01c38",
+   "slug": "website-builders-small-businesses-ko",
+   "text": "소상공인에게 가장 좋은 웹사이트 빌더는?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 62.5,
+    "search_component": 50,
+    "estimate_component": 75,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:22:45.44+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 3
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 2
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 12,
+   "gate": null
+  },
+  {
+   "id": "e1c41f66-2db0-48a2-81c2-acf0a64eea82",
+   "slug": "website-builders-ko",
+   "text": "가장 좋은 웹사이트 빌더는?",
+   "intent": null,
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 50,
+    "search_component": 0,
+    "estimate_component": 100,
+    "basis": "combined",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": {
+    "naver_pc": 0,
+    "naver_mobile": null,
+    "google": null,
+    "fetched_at": "2026-12-09T04:33:37.647+00:00"
+   },
+   "estimates": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 1
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 1
+    }
+   ],
+   "first_measured_week": "2026-07-05",
+   "weeks_measured": 12,
+   "gate": null
+  },
+  {
+   "id": "3f7cf32e-88c6-4f88-ae0e-abca238d0d3d",
+   "slug": "ecommerce-sitebuilders-best-general",
+   "text": "포트폴리오 사이트 만들기 좋은 툴 추천해 줘",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 12.5,
+    "search_component": null,
+    "estimate_component": 12.5,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 5
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 5
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  },
+  {
+   "id": "b0f98971-a82e-40dc-84fe-a097519b405b",
+   "slug": "ecommerce-sitebuilders-best-general-2",
+   "text": "AI로 홈페이지 만들어 주는 서비스 뭐가 있어?",
+   "intent": "best",
+   "topic": null,
+   "region_id": null,
+   "status": "active",
+   "retired_at": null,
+   "replaced_by": null,
+   "rank": {
+    "score": 12.5,
+    "search_component": null,
+    "estimate_component": 12.5,
+    "basis": "estimate_only",
+    "computed_at": "2026-12-09T05:02:46.076+00:00"
+   },
+   "signals": null,
+   "estimates": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "rank": 5
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "rank": 5
+    }
+   ],
+   "first_measured_week": "2026-10-25",
+   "weeks_measured": 9,
+   "gate": null
+  }
+ ]
+}

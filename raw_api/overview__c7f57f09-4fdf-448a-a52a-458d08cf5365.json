@@ -1,0 +1,525 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:22:06.727Z"
+ },
+ "entity": {
+  "id": "c7f57f09-4fdf-448a-a52a-458d08cf5365",
+  "slug": "신한카드-deep-oil",
+  "name": "신한카드 Deep Oil",
+  "type": "credit card",
+  "description": "신한카드사에서 발행하는 신용카드로, 주유소 할인 혜택에 특화되어 있습니다.",
+  "aliases": [
+   "신한 Deep Oil",
+   "신한카드 Deep Oil",
+   "Deep Oil",
+   "신한카드 Deep Oil (딥오일)",
+   "신한 딥 오일",
+   "신한카드 Deep Oil (딥 오일)",
+   "신한카드 딥오일",
+   "신한 딥 오일(Deep Oil)"
+  ],
+  "website": null,
+  "region_id": null,
+  "parent_entity_id": null,
+  "region": null,
+  "parent": null,
+  "categories": [
+   {
+    "key": "services-financial-creditcards",
+    "name_ko": "신용카드",
+    "name_en": "Credit Cards",
+    "name_ja": "クレジットカード",
+    "level": 3,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.6026,
+   "trials_4w": 78,
+   "mentions_4w": 47,
+   "questions": 3
+  },
+  "site": null
+ },
+ "categories": [
+  {
+   "key": "services-financial-creditcards",
+   "name_ko": "신용카드",
+   "name_en": "Credit Cards",
+   "name_ja": "クレジットカード",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 2,
+   "total": 179,
+   "score": 144.4681,
+   "mentions_4w": 47,
+   "questions": 3
+  },
+  {
+   "key": "services-financial",
+   "name_ko": "금융 서비스",
+   "name_en": "Financial Services",
+   "name_ja": "金融サービス",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 30,
+   "total": 650,
+   "score": 144.4681,
+   "mentions_4w": 47,
+   "questions": 3
+  },
+  {
+   "key": "services",
+   "name_ko": "서비스",
+   "name_en": "Services",
+   "name_ja": "サービス",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 264,
+   "total": 28356,
+   "score": 144.4681,
+   "mentions_4w": 47,
+   "questions": 3
+  }
+ ],
+ "questions": [
+  {
+   "slug": "financial-creditcards-best-general-7",
+   "text": "주유 할인 많이 되는 신용카드 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 1,
+   "mean_rank": 1.19,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.25,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.75,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1.25,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 1,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "credit-cards-offer-rewards-ko",
+   "text": "혜택이 가장 좋은 신용카드는?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.4231,
+   "mean_rank": 3.73,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 3.75,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 3.75,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "financial-creditcards-best-general",
+   "text": "연회비 싸고 혜택 괜찮은 신용카드 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.3846,
+   "mean_rank": 3.8,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 9,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 3.25,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 3,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 4,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [
+  {
+   "id": "bb92b6f5-b6d4-45b6-84a8-00deaf2edbd0",
+   "slug": "신한카드-mr-life",
+   "name": "신한카드 Mr.Life",
+   "answers": 23,
+   "questions": 3,
+   "surfaces": 7
+  },
+  {
+   "id": "cfcb3ffa-ccdb-4980-8fa8-6ef97de5bd00",
+   "slug": "에너지-플러스-현대카드",
+   "name": "에너지 플러스 현대카드",
+   "answers": 14,
+   "questions": 1,
+   "surfaces": 7
+  },
+  {
+   "id": "6ccb0ca9-3c09-45b5-ad50-d9ce6ef1958f",
+   "slug": "롯데카드-디지로카-auto",
+   "name": "롯데카드 디지로카 Auto",
+   "answers": 12,
+   "questions": 1,
+   "surfaces": 6
+  },
+  {
+   "id": "27406810-6f83-4abe-b203-205cbe4a2b89",
+   "slug": "삼성카드-id-energy",
+   "name": "삼성카드 iD ENERGY",
+   "answers": 12,
+   "questions": 1,
+   "surfaces": 6
+  },
+  {
+   "id": "6c660b81-f6d0-434d-b566-5a547372cb84",
+   "slug": "kb-need-oil",
+   "name": "KB NEED Oil",
+   "answers": 8,
+   "questions": 1,
+   "surfaces": 3
+  },
+  {
+   "id": "ca8a43b0-31c1-4099-86f5-a5aa5af94235",
+   "slug": "신한카드-rpm-platinum",
+   "name": "신한카드 RPM+ Platinum",
+   "answers": 8,
+   "questions": 1,
+   "surfaces": 4
+  },
+  {
+   "id": "5b7bca87-2b52-4ee4-b622-7609a4cfee92",
+   "slug": "롯데카드-디지로카-london",
+   "name": "롯데카드 디지로카 London",
+   "answers": 7,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "id": "eff17977-c236-4abf-ae96-3ddd5f2ea1b6",
+   "slug": "삼성카드-id-on",
+   "name": "삼성카드 iD ON",
+   "answers": 7,
+   "questions": 2,
+   "surfaces": 4
+  },
+  {
+   "id": "5bc9183c-fffe-4230-b8aa-e04b5ee93cf8",
+   "slug": "bc-바로-클리어-플러스",
+   "name": "BC 바로 클리어 플러스",
+   "answers": 5,
+   "questions": 2,
+   "surfaces": 1
+  },
+  {
+   "id": "29d4e738-394f-476a-a880-d59169f0ecbb",
+   "slug": "kb국민-굿데이카드",
+   "name": "KB국민 굿데이카드",
+   "answers": 5,
+   "questions": 2,
+   "surfaces": 4
+  }
+ ],
+ "sources": [
+  {
+   "domain": "m.card-gorilla.com",
+   "type": "other",
+   "answers": 22,
+   "questions": 3,
+   "surfaces": 4
+  },
+  {
+   "domain": "banksalad.com",
+   "type": "other",
+   "answers": 21,
+   "questions": 3,
+   "surfaces": 5
+  },
+  {
+   "domain": "blog.naver.com",
+   "type": "portal",
+   "answers": 16,
+   "questions": 3,
+   "surfaces": 4
+  },
+  {
+   "domain": "ajd.co.kr",
+   "type": "other",
+   "answers": 11,
+   "questions": 3,
+   "surfaces": 3
+  },
+  {
+   "domain": "shinhancard.com",
+   "type": "other",
+   "answers": 8,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "domain": "card-gorilla.com",
+   "type": "other",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "domain": "miyadoya.com",
+   "type": "other",
+   "answers": 4,
+   "questions": 1,
+   "surfaces": 1
+  },
+  {
+   "domain": "allogue.co.kr",
+   "type": "other",
+   "answers": 3,
+   "questions": 1,
+   "surfaces": 1
+  },
+  {
+   "domain": "card.kbcard.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 2,
+   "surfaces": 1
+  },
+  {
+   "domain": "goodtipinfo.com",
+   "type": "other",
+   "answers": 3,
+   "questions": 1,
+   "surfaces": 1
+  }
+ ],
+ "regions": [],
+ "trend": [
+  {
+   "category": {
+    "key": "services-financial-creditcards",
+    "name_ko": "신용카드",
+    "name_en": "Credit Cards",
+    "name_ja": "クレジットカード",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 2,
+     "total": 210
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 2,
+     "total": 184
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 2,
+     "total": 178
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 2,
+     "total": 179
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  {
+   "id": "a0aba8c1-56bf-4bb3-9eff-51318b0c1ac3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14645,
+    "openrouter": 2929
+   }
+  }
+ ],
+ "partial": []
+}

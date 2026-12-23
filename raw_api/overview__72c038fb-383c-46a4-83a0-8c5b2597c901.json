@@ -1,0 +1,596 @@
+{
+ "meta": {
+  "api_version": "v2",
+  "language": "ko",
+  "scope": "national",
+  "region_id": null,
+  "methodology_version": "7.2",
+  "week_start": "2026-12-20",
+  "measured_at": null,
+  "generated_at": "2026-12-23T01:16:53.145Z"
+ },
+ "entity": {
+  "id": "72c038fb-383c-46a4-83a0-8c5b2597c901",
+  "slug": "breville-bambino-plus-2",
+  "name": "Breville Bambino Plus",
+  "type": "espresso machine",
+  "description": "호주 브레빌사의 소형 자동 에스프레소 머신으로, 빠른 예열과 자동 우유 스티밍 기능이 특징입니다.",
+  "aliases": [
+   "밤비노 플러스",
+   "Breville Bambino Plus",
+   "브레빌 밤비노 플러스 (BES500)",
+   "세이지 밤비노 플러스",
+   "브레빌 밤비노 플러스 BES500",
+   "Bambino Plus",
+   "브레빌 밤비노 (Breville Bambino BES500)",
+   "밤비노 플러스 BES500",
+   "브레빌 Bambino Plus",
+   "BES500",
+   "브레빌 밤비노 플러스",
+   "Breville (Sage) Bambino Plus"
+  ],
+  "website": null,
+  "region_id": null,
+  "parent_entity_id": null,
+  "region": null,
+  "parent": null,
+  "categories": [
+   {
+    "key": "products-home-coffee-machines",
+    "name_ko": "커피머신",
+    "name_en": "Coffee & Espresso Machines",
+    "name_ja": "コーヒーメーカー・エスプレッソマシン",
+    "level": 3,
+    "geo_mode": null
+   }
+  ],
+  "score_summary": {
+   "inclusion_rate_4w": 0.375,
+   "trials_4w": 104,
+   "mentions_4w": 39,
+   "questions": 4
+  },
+  "site": null
+ },
+ "categories": [
+  {
+   "key": "products-home-coffee-machines",
+   "name_ko": "커피머신",
+   "name_en": "Coffee & Espresso Machines",
+   "name_ja": "コーヒーメーカー・エスプレッソマシン",
+   "level": 3,
+   "geo_mode": null,
+   "rank": 2,
+   "total": 389,
+   "score": 108.4362,
+   "mentions_4w": 39,
+   "questions": 4
+  },
+  {
+   "key": "products-home",
+   "name_ko": "홈 및 리빙",
+   "name_en": "Home & Living",
+   "name_ja": "住まい・暮らし",
+   "level": 2,
+   "geo_mode": null,
+   "rank": 23,
+   "total": 8541,
+   "score": 108.4362,
+   "mentions_4w": 39,
+   "questions": 4
+  },
+  {
+   "key": "products",
+   "name_ko": "제품",
+   "name_en": "Products",
+   "name_ja": "製品",
+   "level": 1,
+   "geo_mode": null,
+   "rank": 260,
+   "total": 51570,
+   "score": 108.4362,
+   "mentions_4w": 39,
+   "questions": 4
+  }
+ ],
+ "questions": [
+  {
+   "slug": "espresso-machines-home-baristas-ko",
+   "text": "홈바리스타에게 좋은 에스프레소 머신은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.5769,
+   "mean_rank": 2.13,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1.33,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 2.33,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 1,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 1,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 2.5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 2.67,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "home-coffee-machines-best-semi-automatic",
+   "text": "입문용 반자동 에스프레소 머신 추천해 줘",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.5769,
+   "mean_rank": 3.27,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 3.67,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 3.67,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 2.5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 4,
+     "mean_rank": 2.75,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 3.67,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "coffee-machines-overall-ko",
+   "text": "가장 좋은 커피머신은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.2692,
+   "mean_rank": 5.14,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 3,
+     "mean_rank": 5.33,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 8,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 1,
+     "mean_rank": 2,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  },
+  {
+   "slug": "budget-coffee-machines-ko",
+   "text": "가성비 좋은 커피머신은?",
+   "status": "active",
+   "from_week": "2026-11-29",
+   "to_week": "2026-12-20",
+   "inclusion_rate_4w": 0.0769,
+   "mean_rank": 5,
+   "models": [
+    {
+     "model_id": "anthropic/claude-haiku-5.5",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "google/gemini-3.5-flash-lite",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "openai/gpt-6-luna",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/bing-copilot",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-mode",
+     "trials": 1,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/google-ai-overview",
+     "trials": 4,
+     "mentions": 2,
+     "mean_rank": 5,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-mode",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    },
+    {
+     "model_id": "serpapi/naver-ai-overview",
+     "trials": 4,
+     "mentions": 0,
+     "mean_rank": null,
+     "cited": null
+    }
+   ]
+  }
+ ],
+ "co_mentions": [
+  {
+   "id": "65c576f3-3a1d-41be-a558-19b9a60aec31",
+   "slug": "breville-barista-express",
+   "name": "Breville Barista Express",
+   "answers": 21,
+   "questions": 3,
+   "surfaces": 5
+  },
+  {
+   "id": "6183e55b-642d-48d1-857b-f0be97401c25",
+   "slug": "breville-barista-express-impress-2",
+   "name": "Breville Barista Express Impress",
+   "answers": 12,
+   "questions": 3,
+   "surfaces": 5
+  },
+  {
+   "id": "cef634e1-d452-4d09-85cc-0e6a80b660a3",
+   "slug": "드롱기-데디카",
+   "name": "드롱기 데디카",
+   "answers": 12,
+   "questions": 3,
+   "surfaces": 5
+  },
+  {
+   "id": "21f3975a-a163-4d37-8129-90d3fcf16460",
+   "slug": "가찌아-클래식-프로",
+   "name": "가찌아 클래식 프로",
+   "answers": 10,
+   "questions": 3,
+   "surfaces": 3
+  },
+  {
+   "id": "f7ebff75-1c6f-422b-bcee-25e79c78c13c",
+   "slug": "브레빌-bes878",
+   "name": "브레빌 BES878",
+   "answers": 9,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "id": "64e4ec20-948a-473b-a70c-331bbf7d6d9e",
+   "slug": "breville-bambino-및-bambino-plus",
+   "name": "Breville Bambino 및 Bambino Plus",
+   "answers": 6,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "id": "617f62d4-0d52-43ed-9144-b2eb8e1c7dc9",
+   "slug": "profitec-go-2",
+   "name": "Profitec Go",
+   "answers": 5,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "id": "0cf6c95f-a833-4b35-9e26-fde06369cc3e",
+   "slug": "드롱기-데디카-듀오",
+   "name": "드롱기 데디카 듀오",
+   "answers": 4,
+   "questions": 3,
+   "surfaces": 1
+  },
+  {
+   "id": "11970590-4766-4a6b-b9d5-e07743240570",
+   "slug": "gaggia-classic-espresso-machine",
+   "name": "Gaggia Classic espresso machine",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 2
+  },
+  {
+   "id": "69ed484d-6a2c-4da2-b68b-0acc2a37540a",
+   "slug": "드롱기-스틸로사",
+   "name": "드롱기 스틸로사",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 2
+  }
+ ],
+ "sources": [
+  {
+   "domain": "youtube.com",
+   "type": "social",
+   "answers": 12,
+   "questions": 4,
+   "surfaces": 2
+  },
+  {
+   "domain": "influencenews.co.kr",
+   "type": "other",
+   "answers": 9,
+   "questions": 4,
+   "surfaces": 3
+  },
+  {
+   "domain": "coffee-gear.tistory.com",
+   "type": "portal",
+   "answers": 8,
+   "questions": 2,
+   "surfaces": 3
+  },
+  {
+   "domain": "grabitcoffee.co.kr",
+   "type": "other",
+   "answers": 7,
+   "questions": 4,
+   "surfaces": 3
+  },
+  {
+   "domain": "blog.naver.com",
+   "type": "portal",
+   "answers": 6,
+   "questions": 4,
+   "surfaces": 1
+  },
+  {
+   "domain": "product.shopping.naver.com",
+   "type": "shopping",
+   "answers": 6,
+   "questions": 2,
+   "surfaces": 1
+  },
+  {
+   "domain": "breville.com",
+   "type": "other",
+   "answers": 5,
+   "questions": 2,
+   "surfaces": 1
+  },
+  {
+   "domain": "m.blog.naver.com",
+   "type": "portal",
+   "answers": 5,
+   "questions": 3,
+   "surfaces": 1
+  },
+  {
+   "domain": "reddit.com",
+   "type": "community",
+   "answers": 5,
+   "questions": 4,
+   "surfaces": 2
+  },
+  {
+   "domain": "the-edit.co.kr",
+   "type": "other",
+   "answers": 4,
+   "questions": 2,
+   "surfaces": 2
+  }
+ ],
+ "regions": [],
+ "trend": [
+  {
+   "category": {
+    "key": "products-home-coffee-machines",
+    "name_ko": "커피머신",
+    "name_en": "Coffee & Espresso Machines",
+    "name_ja": "コーヒーメーカー・エスプレッソマシン",
+    "level": 3,
+    "geo_mode": null
+   },
+   "points": [
+    {
+     "week_start": "2026-11-29",
+     "methodology_version": "4.3",
+     "rank": 3,
+     "total": 490
+    },
+    {
+     "week_start": "2026-12-06",
+     "methodology_version": "7.0",
+     "rank": 2,
+     "total": 413
+    },
+    {
+     "week_start": "2026-12-13",
+     "methodology_version": "7.1",
+     "rank": 2,
+     "total": 406
+    },
+    {
+     "week_start": "2026-12-20",
+     "methodology_version": "7.2",
+     "rank": 2,
+     "total": 389
+    }
+   ]
+  }
+ ],
+ "runs": [
+  {
+   "id": "28667522-4104-43ce-851a-42b1b7158589",
+   "week_start": "2026-12-20",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2938,
+   "questions_completed": 2938,
+   "started_at": "2026-12-19T15:10:08.153446+00:00",
+   "completed_at": "2026-12-19T16:32:51.590323+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14690,
+    "openrouter": 2938
+   }
+  },
+  {
+   "id": "a0aba8c1-56bf-4bb3-9eff-51318b0c1ac3",
+   "week_start": "2026-12-13",
+   "scope": "national",
+   "language": "ko",
+   "trigger_type": "scheduled",
+   "status": "completed",
+   "questions_total": 2929,
+   "questions_completed": 2929,
+   "started_at": "2026-12-12T15:10:22.933869+00:00",
+   "completed_at": "2026-12-12T16:32:26.790008+00:00",
+   "routes": {
+    "batch": 0,
+    "direct": 14645,
+    "openrouter": 2929
+   }
+  }
+ ],
+ "partial": []
+}
